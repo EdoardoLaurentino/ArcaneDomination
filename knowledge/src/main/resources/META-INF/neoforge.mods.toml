@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0"
+[[mods]]
+modId="arcane_knowledge"
+version="0.1.0-alpha.1"
+displayName="Arcane Domination: Knowledge"
+authors="EdoardoLaurentino; based on Team Resourceful code"
+description='''Independent arcane discipline.'''
+[[dependencies.arcane_knowledge]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.119,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.arcane_knowledge]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.arcane_knowledge]]
+modId="resourcefullib"
+type="required"
+versionRange="[6.0.1,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.arcane_knowledge]]
+modId="arcane_core"
+type="required"
+versionRange="[0.1.0-alpha.1]"
+ordering="AFTER"
+side="BOTH"

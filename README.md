@@ -1,13 +1,15 @@
 # Arcane Domination
 
-Magic, automation and resource generation for Minecraft 26.3 / NeoForge 26.3.0.119.
+Minecraft 26.3 / NeoForge 26.3.0.119 / Java 25.
 
-This is an experimental independent project derived from Resourceful Bees via Beellionaire. Original contributors and history remain credited. Code: LGPL-3.0 (LICENSE-CODE). The inherited asset license (LICENSE-ASSETS, CC BY-NC-SA 4.0) is retained for historical assets; current prototype uses vanilla model references.
+Independent modules in one Gradle repository:
+- Core (arcane_core): shared blocks, menus, transactions, discipline types.
+- Matter (arcane_matter): cores, wand, rune altar prototype.
+- Rifts (arcane_rifts): dimensional rift and orb.
+- Knowledge (arcane_knowledge): monolith, grimoire and future personal sorcery.
 
-## Build
-Java 25, Gradle wrapper: `./gradlew build` (Windows: `gradlew.bat build`).
+Each gameplay module requires Core and ResourcefulLib 6.0.1, never another gameplay module. Four separate JARs. Do not mix with the old prototype namespace in an existing test world.
 
-## Cleanup milestone
-Only the creative-mode rune altar prototype and its required infrastructure are active. Legacy bee entities, world generation, networking, machines and assets were removed from the current tree, but are recoverable from the parent commit and Beellionaire. The old Java package and mod ID remain intentionally until the namespace migration. Do not install alongside Resourceful Bees yet. Use a fresh test world.
+Build all: `gradlew.bat build`. Build a single discipline with its core: `gradlew.bat :core:build :matter:build` (replace matter with rifts or knowledge). Outputs in each module's build/libs. Dev client: `gradlew.bat :matter:runClient` (or corresponding module). Compilation and runtime validation pending.
 
-No final recipes, mana or progression rules yet. Build and runtime tests pending.
+Code derived from Team Resourceful / Beellionaire; original authors and history credited. LGPL-3.0 (LICENSE-CODE); historical assets CC BY-NC-SA 4.0 (LICENSE-ASSETS). Current models reference vanilla assets.

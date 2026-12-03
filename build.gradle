@@ -1,28 +1,32 @@
 plugins {
-    id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'base'
+    id 'net.neoforged.moddev' version '2.0.147' apply false
 }
-version = mod_version
-group = mod_group_id
-base { archivesName = 'arcane-domination' }
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-repositories {
-    mavenCentral()
-    maven { url = "https://maven.teamresourceful.com/repository/maven-public/" }
-}
-dependencies {
-    implementation "com.teamresourceful.resourcefullib:resourcefullib-neoforge-26.3:$rlib_version"
-    implementation "com.teamresourceful:bytecodecs:1.1.2"
-}
-neoForge {
-    version = neo_version
-    runs {
-        client { client() }
-        server { server() }
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'net.neoforged.moddev'
+    group = 'com.arcanedomination'
+    version = rootProject.mod_version
+    base { archivesName = "arcane-${project.name}" }
+    java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+    repositories {
+        mavenCentral()
+        maven { url = "https://maven.teamresourceful.com/repository/maven-public/" }
     }
-    mods {
-        "${mod_id}" { sourceSet(sourceSets.main) }
+    dependencies {
+        implementation "com.teamresourceful.resourcefullib:resourcefullib-neoforge-26.3:${rootProject.rlib_version}"
+        implementation "com.teamresourceful:bytecodecs:1.1.2"
     }
+    neoForge {
+        version = rootProject.neo_version
+        mods {
+            "arcane_${project.name}" { sourceSet(project.sourceSets.main) }
+        }
+        runs {
+            client { client() }
+            server { server() }
+        }
+    }
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+    tasks.named('jar') { from(rootProject.file('LICENSE-CODE')) }
 }
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
-tasks.named('jar') { from('LICENSE-CODE') }

@@ -1,0 +1,8 @@
+dependencies {
+    implementation project(':core')
+}
+neoForge {
+    mods {
+        arcane_core { sourceSet(project(':core').sourceSets.main) }
+    }
+}
