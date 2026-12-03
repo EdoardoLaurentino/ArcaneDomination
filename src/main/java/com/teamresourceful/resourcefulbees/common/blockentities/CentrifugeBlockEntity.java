@@ -77,6 +77,8 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
     private final AnimatableInstanceCache factory = GeckoLibUtil.createInstanceCache(this);
 
     private boolean firstCheck = true;
+    private List<ItemStackTemplate> pendingItems;
+    private List<FluidStackTemplate> pendingFluids;
 
     private CentrifugeRecipe cachedRecipe;
     private int rotations = 0;
@@ -107,7 +109,7 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
 
     @Override
     public <Data> void setSyncData(DataComponentType<Data> type, Optional<Data> data) {
-        if (type == ModDataComponents.SINGLE_TANK_DATA.get()) {
+        if (type == ModDataComponents.MULTI_TANK_DATA.get()) {
             data.ifPresent(data1 -> tankData = (List<TankData>) data1);
         }
     }
@@ -154,96 +156,84 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
             return;
         }
         firstCheck = false;
-        var tempRecipe = CentrifugeRecipe.getRecipe(serverLevel, inventory.getResource(0).toStack());
-        if (tempRecipe.isEmpty()) {
-            cachedRecipe = null;
-            return;
-        }
-
-        if (tempRecipe.get().value() != cachedRecipe) {
+        var tempRecipe = CentrifugeRecipe.getRecipe(serverLevel, inventory.getResource(0).toStack(inventory.getAmountAsInt(0)));
+        CentrifugeRecipe next = tempRecipe.map(holder -> holder.value()).orElse(null);
+        if (next != cachedRecipe) {
             rotations = 0;
-            level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(CentrifugeBlock.ROTATION, 1));
-            level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(CentrifugeBlock.USABLE, true));
+            pendingItems = null;
+            pendingFluids = null;
         }
-        cachedRecipe = tempRecipe.get().value();
+        cachedRecipe = next;
+        BlockState state = getBlockState();
+        BlockState updated = state.setValue(CentrifugeBlock.USABLE, next != null);
+        if (rotations == 0 && pendingItems == null && next == null) {
+            updated = updated.setValue(CentrifugeBlock.ROTATION, 1);
+        }
+        if (updated != state) level.setBlockAndUpdate(getBlockPos(), updated);
     }
 
     /**
      * This method is the method used by other blocks to activate this block, this block does not start to initiate any of the processing itself.
      */
     public int use() {
-        if (canProcess()) {
-            BlockState state = getBlockState();
-            if (state.getValue(CentrifugeBlock.ROTATION) == 8) {
-                rotations++;
-            }
-            if (rotations >= cachedRecipe.getRotations()) {
-                finishRecipe();
-                if (level != null)
-                    level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(CentrifugeBlock.ROTATION, 1));
-                return 1;
-            } else {
-                if (level != null) {
-                    var cycle = getBlockState().cycle(CentrifugeBlock.ROTATION);
-                    level.setBlockAndUpdate(getBlockPos(), cycle);
-                    return cycle.getValue(CentrifugeBlock.ROTATION);
-                }
-            }
-        } else {
-            rotations = 0;
-            if (level != null) {
-                level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(CentrifugeBlock.ROTATION, 1));
-            }
+        if (!(level instanceof ServerLevel)) return getBlockState().getValue(CentrifugeBlock.ROTATION);
+        if (!canProcess()) return getBlockState().getValue(CentrifugeBlock.ROTATION);
+        BlockState state = getBlockState();
+        if (pendingItems != null || rotations >= cachedRecipe.getRotations()) {
+            if (finishRecipe()) updateRotation(1);
+            return getBlockState().getValue(CentrifugeBlock.ROTATION);
         }
-        return 1;
+        if (state.getValue(CentrifugeBlock.ROTATION) == 8) rotations++;
+        setChanged();
+        if (rotations >= cachedRecipe.getRotations()) {
+            if (finishRecipe()) updateRotation(1);
+        } else {
+            updateRotation(state.cycle(CentrifugeBlock.ROTATION).getValue(CentrifugeBlock.ROTATION));
+        }
+        return getBlockState().getValue(CentrifugeBlock.ROTATION);
+    }
+
+    private void updateRotation(int rotation) {
+        BlockState state = getBlockState();
+        if (level != null && state.getValue(CentrifugeBlock.ROTATION) != rotation) {
+            level.setBlockAndUpdate(getBlockPos(), state.setValue(CentrifugeBlock.ROTATION, rotation));
+        }
     }
 
     private boolean canProcess() {
-        if (cachedRecipe == null && firstCheck) updateCachedRecipe();
-        return cachedRecipe != null && (cachedRecipe.itemOutputs().isEmpty() || !inventory.isFull()) && (cachedRecipe.fluidOutputs().isEmpty() || !tank.isFull());
+        if (firstCheck) updateCachedRecipe();
+        return cachedRecipe != null && inventory.getAmountAsInt(0) >= cachedRecipe.inputAmount();
     }
 
-    private void finishRecipe() {
-        rotations = 0;
-        if (cachedRecipe != null && level != null && !level.isClientSide()) {
-            try(Transaction root = Transaction.openRoot()) {
-                try(Transaction t1 = Transaction.open(root)) {
-                    inventory.extract(0, inventory.getResource(0), cachedRecipe.inputAmount(), t1);
-                    t1.commit();
-                }
-                try(Transaction t2 = Transaction.open(root)) {
-                    cachedRecipe.itemOutputs()
-                            .stream()
-                            .limit(3)
-                            .filter(item -> level.getRandom().nextDouble() < item.chance())
-                            .map(CentrifugeRecipe.Output::getRandomResult)
-                            .map(ItemOutput::template)
-                            .forEach(itemStack -> deliverItem(itemStack, t2));
-                    t2.commit();
-                }
-                try(Transaction t3 = Transaction.open(root)) {
-                    cachedRecipe.fluidOutputs()
-                            .stream()
-                            .limit(3)
-                            .filter(fluid -> level.getRandom().nextDouble() < fluid.chance())
-                            .map(CentrifugeRecipe.Output::getRandomResult)
-                            .map(FluidOutput::fluid)
-                            .forEach(fluidStack -> deliverFluid(fluidStack, t3));
-                    t3.commit();
-                }
-                root.commit();
-            }
-            updateCachedRecipe();
-            level.playSound(null, this.worldPosition, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS);
+    private boolean finishRecipe() {
+        if (cachedRecipe == null || !(level instanceof ServerLevel serverLevel)) return false;
+        CentrifugeRecipe recipe = cachedRecipe;
+        if (pendingItems == null) {
+            pendingItems = recipe.itemOutputs().stream().limit(3)
+                    .filter(output -> serverLevel.getRandom().nextDouble() < output.chance())
+                    .map(CentrifugeRecipe.Output::getRandomResult).map(ItemOutput::template).toList();
+            pendingFluids = recipe.fluidOutputs().stream().limit(3)
+                    .filter(output -> serverLevel.getRandom().nextDouble() < output.chance())
+                    .map(CentrifugeRecipe.Output::getRandomResult).map(FluidOutput::fluid).toList();
         }
-    }
-
-    private void deliverItem(ItemStackTemplate stack, TransactionContext transactionContext) {
-        inventory.insertOutput(ItemResource.of(stack), stack.count(), transactionContext);
-    }
-
-    private void deliverFluid(FluidStackTemplate fluid, TransactionContext transactionContext) {
-        tank.internalInsert(FluidResource.of(fluid), fluid.amount(), transactionContext);
+        // One atomic transaction: never consume input if any output cannot fit.
+        try (Transaction transaction = Transaction.openRoot()) {
+            if (inventory.extract(0, inventory.getResource(0), recipe.inputAmount(), transaction) != recipe.inputAmount()) return false;
+            for (ItemStackTemplate output : pendingItems) {
+                if (inventory.insertOutput(ItemResource.of(output), output.count(), transaction) != output.count()) return false;
+            }
+            for (FluidStackTemplate output : pendingFluids) {
+                if (tank.internalInsert(FluidResource.of(output), output.amount(), transaction) != output.amount()) return false;
+            }
+            transaction.commit();
+        }
+        rotations = 0;
+        pendingItems = null;
+        pendingFluids = null;
+        updateCachedRecipe();
+        setChanged();
+        serverLevel.playSound(null, this.worldPosition, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS);
+        return true;
     }
 
     @Override
@@ -316,7 +306,7 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
         @Override
         protected void onContentsChanged(int index, @NonNull ItemStack previousContents) {
             CentrifugeBlockEntity.this.setChanged();
-            CentrifugeBlockEntity.this.updateCachedRecipe();
+            if (index == 0) firstCheck = true;
         }
 
         public boolean isFull() {
@@ -335,8 +325,8 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
             return 0;
         }
 
-        public void internalInsert(FluidResource resource, int amount, TransactionContext context) {
-            super.insert(resource, amount, context);
+        public int internalInsert(FluidResource resource, int amount, TransactionContext context) {
+            return super.insert(resource, amount, context);
         }
 
         @Override

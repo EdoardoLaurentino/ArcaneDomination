@@ -88,12 +88,12 @@ public record CentrifugeRecipe(
 
     @Override
     public boolean matches(Input input, @NonNull Level level) {
-        return ingredient.test(input.input()) && inputAmount == input.input().count();
+        return ingredient.test(input.input()) && inputAmount <= input.input().count();
     }
 
     @Override
     public ItemStack assemble(@NonNull Input input) {
-        return null;
+        return ItemStack.EMPTY;
     }
 
     @Override

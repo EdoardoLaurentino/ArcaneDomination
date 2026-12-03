@@ -100,12 +100,16 @@ public abstract class BeeHolderBlockEntity extends GUISyncedBlockEntity implemen
 
     public static <T extends BeeHolderBlockEntity> void serverTick(Level level, BlockPos pos, BlockState state, @NonNull T holder) {
         boolean dirty = false;
+        int acceleration = GeneralConfig.beekeeperHiveAcceleration;
+        boolean accelerate = !holder.bees.isEmpty() && acceleration > 0
+                && level.getGameTime() % acceleration == 0
+                && beekeeperInRange((ServerLevel) level, pos);
         ApiaryOccupant.Mutable bee;
         var iterator = holder.bees.iterator();
         while (iterator.hasNext()) {
             bee = iterator.next();
             //if beekeeper in range tick occupants one extra tick every 5 ticks
-            if (beekeeperInRange((ServerLevel) level, pos) && level.getGameTime() % GeneralConfig.beekeeperHiveAcceleration == 0) {
+            if (accelerate) {
                 bee.tick();
             }
 

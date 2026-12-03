@@ -247,7 +247,9 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
         tickOccupants(hive, state, hive.getBees());
 
         //if beekeeper in range tick occupants one extra tick every 5 ticks
-        if (beekeeperInRange((ServerLevel) level, pos) && level.getGameTime() % GeneralConfig.beekeeperHiveAcceleration == 0) {
+        if (hive.hasBees() && GeneralConfig.beekeeperHiveAcceleration > 0
+                && level.getGameTime() % GeneralConfig.beekeeperHiveAcceleration == 0
+                && beekeeperInRange((ServerLevel) level, pos)) {
             tickOccupants(hive, state, hive.getBees());
         }
 
