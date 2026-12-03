@@ -134,6 +134,17 @@ public class TieredBeehiveBlock extends BeehiveBlock implements BeeHolderBlock {
     }
 
     @Override
+    public @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
+        if (player.isShiftKeyDown() || !player.getMainHandItem().isEmpty()) {
+            return super.useWithoutItem(state, level, pos, player, hitResult);
+        }
+        if (player instanceof ServerPlayer serverPlayer && level.getBlockEntity(pos) instanceof TieredBeehiveBlockEntity hive) {
+            hive.openMenu(serverPlayer);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
     protected @NonNull InteractionResult useItemOn(@NonNull ItemStack itemstack, BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull InteractionHand hand, @NonNull BlockHitResult hitResult) {
         if (state.getValue(HONEY_LEVEL) >= 5) {
             boolean isShear = GeneralConfig.allowShears && itemstack.canPerformAction(ItemAbilities.SHEARS_HARVEST);

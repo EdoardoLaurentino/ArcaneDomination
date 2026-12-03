@@ -93,6 +93,7 @@ public class ResourcefulBeesClient {
 
     @SubscribeEvent
     public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenuTypes.NEST.get(), NestScreen::new);
         event.register(ModMenuTypes.APIARY.get(), ApiaryScreen::new);
         event.register(ModMenuTypes.CENTRIFUGE.get(), CentrifugeScreen::new);
         event.register(ModMenuTypes.BREEDER.get(), BreederScreen::new);

@@ -17,6 +17,9 @@ public class ModMenuTypes {
 //    public static final RegistryEntry<MenuType<FakeFlowerMenu>> FAKE_FLOWER = MENUS.register("fake_flower",
 //            () -> MenuContentHelper.create(FakeFlowerMenu::new, PositionContent.SERIALIZER));
 
+    public static final RegistryEntry<MenuType<NestMenu>> NEST = MENUS.register("nest_inspector",
+            () -> MenuContentHelper.create(NestMenu::new, PositionContent.SERIALIZER));
+
     public static final RegistryEntry<MenuType<ApiaryMenu>> APIARY = MENUS.register("apiary",
             () -> MenuContentHelper.create(ApiaryMenu::new, PositionContent.SERIALIZER));
 

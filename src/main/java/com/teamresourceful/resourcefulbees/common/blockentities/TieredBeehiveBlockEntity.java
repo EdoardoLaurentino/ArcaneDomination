@@ -3,6 +3,12 @@ package com.teamresourceful.resourcefulbees.common.blockentities;
 
 
 import com.google.common.collect.Lists;
+import com.teamresourceful.resourcefulbees.common.blockentities.base.ContentContainerBlock;
+import com.teamresourceful.resourcefulbees.common.menus.NestMenu;
+import com.teamresourceful.resourcefulbees.common.menus.content.PositionContent;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import com.teamresourceful.resourcefulbees.api.compat.BeeCompat;
 import com.teamresourceful.resourcefulbees.common.blockentities.base.SmokeableHive;
 import com.teamresourceful.resourcefulbees.common.blocks.TieredBeehiveBlock;
@@ -60,7 +66,7 @@ import java.util.stream.Collectors;
 import static com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants.MIN_HIVE_TIME;
 import static com.teamresourceful.resourcefulbees.common.lib.constants.BeeConstants.SMOKE_TIME;
 
-public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements SmokeableHive {
+public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements SmokeableHive, ContentContainerBlock<PositionContent> {
 
     private Queue<ItemStack> honeycombs = new LinkedList<>();
     protected boolean isSmoked = false;
@@ -75,6 +81,21 @@ public class TieredBeehiveBlockEntity extends BeehiveBlockEntity implements Smok
     @Override
     public BlockEntityType<?> getType() {
        return ModBlockEntityTypes.TIERED_BEEHIVE_ENTITY.get();
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.literal("Nest inspector");
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new NestMenu(id, inventory, this);
+    }
+
+    @Override
+    public PositionContent createContent(ServerPlayer player) {
+        return new PositionContent(getBlockPos());
     }
 
     public static void recalculateHoneyLevel(TieredBeehiveBlockEntity hive) {
