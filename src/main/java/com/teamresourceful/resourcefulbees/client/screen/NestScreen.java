@@ -3,6 +3,9 @@ package com.teamresourceful.resourcefulbees.client.screen;
 import com.teamresourceful.resourcefulbees.common.entities.CustomBeeEntityType;
 import com.teamresourceful.resourcefulbees.common.menus.NestMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.MouseButtonEvent;
+import com.teamresourceful.resourcefulbees.common.networking.NetworkHandler;
+import com.teamresourceful.resourcefulbees.common.networking.packets.client.JarHivePacket;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,6 +18,19 @@ public final class NestScreen extends AbstractContainerScreen<NestMenu> {
 
     public NestScreen(NestMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, 250, 212);
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (event.button() == 1 && event.x() >= leftPos + 8 && event.x() < leftPos + 242
+                && event.y() >= topPos + 48) {
+            int index = (int) ((event.y() - topPos - 48) / 18);
+            if (index < Math.min(menu.capacity(), NestMenu.MAX_BEES) && menu.occupied(index)) {
+                NetworkHandler.NETWORK.sendToServer(new JarHivePacket(menu.containerId, index));
+                return true;
+            }
+        }
+        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
@@ -53,7 +69,7 @@ public final class NestScreen extends AbstractContainerScreen<NestMenu> {
             g.text(font, menu.nectar(i) ? "Nectar" : "Rest", 122, y, TEXT, false);
             if (mouseX >= leftPos + 8 && mouseX < leftPos + 242
                     && mouseY >= topPos + y - 4 && mouseY < topPos + y + 12) {
-                String details = "Hive timer: " + menu.progress(i) + "%";
+                String details = "Hive timer: " + menu.progress(i) + "% | Right-click: extract with empty jar";
                 if (type instanceof CustomBeeEntityType<?> bee) {
                     var core = bee.getData().getCoreData();
                     String flowers = core.blockFlowers().unwrap().map(

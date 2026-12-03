@@ -1,6 +1,8 @@
 package com.teamresourceful.resourcefulbees.common.blocks.base;
 
 import com.teamresourceful.resourcefullib.common.menu.ContentMenuProvider;
+import com.teamresourceful.resourcefulbees.common.items.BeeJarItem;
+import com.teamresourceful.resourcefulbees.common.blockentities.ApiaryBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -65,6 +67,9 @@ public class BeeHouseTopBlock extends Block {
 
     @Override
     protected @NonNull InteractionResult useItemOn(@NonNull ItemStack itemStack, @NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull InteractionHand hand, @NonNull BlockHitResult hitResult) {
+        if (BeeJarItem.isFilled(itemStack) && level.getBlockEntity(pos.below()) instanceof ApiaryBlockEntity apiary) {
+            return BeeJarItem.interactWithHive(itemStack, apiary, player);
+        }
         if (!player.isShiftKeyDown() && !level.isClientSide()) {
             BlockPos posBelow = pos.below();
             BlockState stateBelow = level.getBlockState(posBelow);

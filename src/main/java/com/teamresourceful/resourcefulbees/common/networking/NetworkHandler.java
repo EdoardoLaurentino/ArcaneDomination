@@ -22,6 +22,7 @@ public final class NetworkHandler {
         NETWORK.register(BeeconSettingPacket.PACKET_TYPE);
         NETWORK.register(FindBeePacket.PACKET_TYPE);
         NETWORK.register(LockBeePacket.PACKET_TYPE);
+        NETWORK.register(JarHivePacket.PACKET_TYPE);
         NETWORK.register(ConfirmCourierRoutePacket.PACKET_TYPE);
         NETWORK.register(UpdateColonyRoutePacket.PACKET_TYPE);
         NETWORK.register(SetColonyControllerTabPacket.PACKET_TYPE);

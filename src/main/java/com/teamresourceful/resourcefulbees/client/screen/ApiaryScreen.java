@@ -1,6 +1,9 @@
 package com.teamresourceful.resourcefulbees.client.screen;
 
 import com.teamresourceful.resourcefulbees.client.util.ClientRenderUtils;
+import com.teamresourceful.resourcefulbees.common.items.BeeJarItem;
+import com.teamresourceful.resourcefulbees.common.networking.NetworkHandler;
+import com.teamresourceful.resourcefulbees.common.networking.packets.client.JarHivePacket;
 import com.teamresourceful.resourcefulbees.common.blockentities.ApiaryBlockEntity;
 import com.teamresourceful.resourcefulbees.common.lib.constants.ModIdentifier;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ApiaryTranslations;
@@ -89,7 +92,8 @@ public class ApiaryScreen extends AbstractContainerScreen<ApiaryMenu> {
                 List<FormattedCharSequence> beeInfo = List.of(
                         apiaryBee.displayName().getVisualOrderText(),
                         Component.translatable(ApiaryTranslations.TICKS_HIVE, ticksInHive).getVisualOrderText(),
-                        Component.translatable(ApiaryTranslations.TICKS_LEFT, Math.max(apiaryBee.minOccupationTicks() - ticksInHive, 0)).getVisualOrderText()
+                        Component.translatable(ApiaryTranslations.TICKS_LEFT, Math.max(apiaryBee.minOccupationTicks() - ticksInHive, 0)).getVisualOrderText(),
+                        Component.literal("Right-click to extract with empty Bee Jar").getVisualOrderText()
                 );
 
                 graphics.setTooltipForNextFrame(beeInfo, mouseX, mouseY);
@@ -200,7 +204,19 @@ public class ApiaryScreen extends AbstractContainerScreen<ApiaryMenu> {
         double mouseX = event.x();
         double mouseY = event.y();
         this.clickedOnScroll = false;
-        if (apiaryBlockEntity.beeCount() > 0) {
+        if (apiaryBlockEntity != null && mouseX >= leftPos + 5 && mouseX < leftPos + 43
+                && mouseY >= topPos + 34 && mouseY < topPos + 160) {
+            if (BeeJarItem.isFilled(menu.getCarried())) {
+                NetworkHandler.NETWORK.sendToServer(new JarHivePacket(menu.containerId, -1));
+                return true;
+            }
+            int index = beeIndexOffset + (int) ((mouseY - topPos - 34) / 18);
+            if (event.button() == 1 && mouseX < leftPos + 23 && index < apiaryBlockEntity.beeCount()) {
+                NetworkHandler.NETWORK.sendToServer(new JarHivePacket(menu.containerId, index));
+                return true;
+            }
+        }
+        if (apiaryBlockEntity != null && apiaryBlockEntity.beeCount() > 0) {
             int i = this.leftPos + 5;
             int j = this.topPos + 34;
             int k = this.beeIndexOffset + 7;

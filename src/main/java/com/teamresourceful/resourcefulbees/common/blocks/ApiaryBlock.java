@@ -6,6 +6,12 @@ import com.teamresourceful.resourcefulbees.common.blockentities.base.BeeHolderBl
 import com.teamresourceful.resourcefulbees.common.blocks.base.BeeHolderBlock;
 import com.teamresourceful.resourcefulbees.common.blocks.base.BeeHouseBlock;
 import net.minecraft.core.BlockPos;
+import com.teamresourceful.resourcefulbees.common.items.BeeJarItem;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -24,6 +30,14 @@ public class ApiaryBlock extends BeeHouseBlock implements BeeHolderBlock {
 
   public ApiaryTier getTier() {
     return tier;
+  }
+
+  @Override
+  protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    if (BeeJarItem.isFilled(stack) && level.getBlockEntity(pos) instanceof ApiaryBlockEntity apiary) {
+      return BeeJarItem.interactWithHive(stack, apiary, player);
+    }
+    return super.useItemOn(stack, state, level, pos, player, hand, hit);
   }
 
   @Override

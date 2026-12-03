@@ -58,7 +58,11 @@ public class ApiaryMenu extends AbstractModContainerMenu<ApiaryBlockEntity> {
 
     @Override
     public boolean stillValid(@NotNull Player playerIn) {
-        return true;
+        if (playerIn.level().isClientSide()) return true;
+        return entity != null && !entity.isRemoved() && entity.getLevel() == playerIn.level()
+                && playerIn.level().getBlockEntity(entity.getBlockPos()) == entity
+                && playerIn.distanceToSqr(entity.getBlockPos().getX() + .5, entity.getBlockPos().getY() + .5,
+                        entity.getBlockPos().getZ() + .5) <= 64;
     }
 
     @Override

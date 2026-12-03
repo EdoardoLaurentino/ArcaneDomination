@@ -1,6 +1,12 @@
 package com.teamresourceful.resourcefulbees.common.items;
 
 import com.teamresourceful.resourcefulbees.common.components.JarOccupant;
+import com.teamresourceful.resourcefulbees.common.components.ApiaryOccupant;
+import com.teamresourceful.resourcefulbees.api.compat.BeeCompat;
+import com.teamresourceful.resourcefulbees.common.blockentities.ApiaryBlockEntity;
+import com.teamresourceful.resourcefulbees.common.blockentities.TieredBeehiveBlockEntity;
+import com.teamresourceful.resourcefulbees.common.entities.entity.ResourcefulBee;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import com.teamresourceful.resourcefulbees.common.lib.constants.translations.ItemTranslations;
 import com.teamresourceful.resourcefulbees.common.lib.util.EntityUtils;
 import com.teamresourceful.resourcefulbees.common.registries.minecraft.ModDataComponents;
@@ -56,7 +62,88 @@ public class BeeJarItem extends Item {
         return InteractionResult.PASS;
     }
 
-    private static InteractionResult.Success spawnOccupant(UseOnContext context, ItemStack stack, Level level, Player player) {
+    public static boolean isEmptyJar(ItemStack stack) {
+        return stack.is(ModItems.BEE_JAR.get()) && !isFilled(stack);
+    }
+
+    // Server-side only. Validate before changing either the hive or the jar.
+    public static boolean insertIntoHive(ItemStack stack, BlockEntity target, Player player) {
+        if (target.getLevel() == null || target.getLevel().isClientSide() || !isFilled(stack)) return false;
+        if (target instanceof ApiaryBlockEntity apiary) {
+            if (!apiary.hasSpace()) return false;
+        } else if (target instanceof TieredBeehiveBlockEntity nest) {
+            if (nest.isFull()) return false;
+        } else return false;
+
+        Entity entity = getEntity(stack, target.getLevel(), target.getBlockPos());
+        if (!(entity instanceof Bee bee) || !(entity instanceof BeeCompat compat)) return false;
+        bee.setPersistenceRequired();
+        bee.setNoGravity(false);
+        bee.setHivePos(target.getBlockPos());
+        if (target instanceof ApiaryBlockEntity apiary) {
+            if (!(bee instanceof ResourcefulBee resourceful) || !apiary.isAllowedBee(resourceful)) return false;
+            apiary.storeBee(ApiaryOccupant.of(bee, compat, apiary, false));
+        } else if (target instanceof TieredBeehiveBlockEntity nest) {
+            int before = nest.getOccupantCount();
+            nest.addOccupant(bee);
+            if (nest.getOccupantCount() <= before) return false;
+        }
+        if (!player.isCreative()) {
+            stack.shrink(1);
+            giveJar(player, new ItemStack(ModItems.BEE_JAR.get()));
+        }
+        target.setChanged();
+        return true;
+    }
+
+    public static boolean extractFromHive(BlockEntity target, int index, Player player) {
+        if (target.getLevel() == null || target.getLevel().isClientSide() || index < 0) return false;
+        ItemStack empty = player.containerMenu.getCarried();
+        if (!isEmptyJar(empty)) {
+            empty = ItemStack.EMPTY;
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                ItemStack candidate = player.getInventory().getItem(i);
+                if (isEmptyJar(candidate)) { empty = candidate; break; }
+            }
+        }
+        if (empty.isEmpty()) return false;
+        JarOccupant occupant;
+        if (target instanceof ApiaryBlockEntity apiary) {
+            if (index >= apiary.beeCount()) return false;
+            var bee = apiary.getBees().get(index);
+            occupant = new JarOccupant(java.util.Optional.of(bee.entityData()), bee.entityData().type(),
+                    target.getLevel().getGameTime(), bee.displayName(), bee.color());
+            if (!apiary.removeStoredBee(index)) return false;
+        } else if (target instanceof TieredBeehiveBlockEntity nest) {
+            if (index >= nest.getBees().size()) return false;
+            var data = nest.getBees().get(index).toOccupant();
+            Entity entity = data.createEntity(target.getLevel(), target.getBlockPos());
+            if (!(entity instanceof Bee)) return false;
+            occupant = new JarOccupant(java.util.Optional.of(data.entityData()), data.entityData().type(),
+                    target.getLevel().getGameTime(), entity.getDisplayName(), EntityUtils.getBeeColorOrDefault(entity));
+            nest.getBees().remove(index);
+        } else return false;
+        ItemStack filled = new ItemStack(ModItems.BEE_JAR.get());
+        filled.set(ModDataComponents.JAR_BEE.get(), occupant);
+        empty.shrink(1);
+        giveJar(player, filled);
+        target.setChanged();
+        player.getInventory().setChanged();
+        return true;
+    }
+
+    private static void giveJar(Player player, ItemStack stack) {
+        if (!player.addItem(stack)) player.drop(stack, false, Prediction.SERVER_ONLY);
+    }
+
+    public static InteractionResult interactWithHive(ItemStack stack, BlockEntity target, Player player) {
+        if (target.getLevel() != null && target.getLevel().isClientSide()) return InteractionResult.SUCCESS;
+        if (insertIntoHive(stack, target, player)) return InteractionResult.SUCCESS;
+        player.sendSystemMessage(Component.literal("Cannot insert bee: hive full or incompatible bee."));
+        return InteractionResult.FAIL;
+    }
+
+    private static InteractionResult spawnOccupant(UseOnContext context, ItemStack stack, Level level, Player player) {
         var pos = context.getClickedPos();
         var relPos = pos.relative(context.getClickedFace());
         var entity = getEntity(stack, level, relPos);
@@ -64,8 +151,8 @@ public class BeeJarItem extends Item {
             if (entity instanceof Mob mob) mob.setPersistenceRequired();
             EntityUtils.setEntityLocationAndAngle(relPos, context.getClickedFace(), entity);
             level.playSound(null, pos, SoundEvents.BEEHIVE_EXIT, SoundSource.BLOCKS, 1.0F, 1.0F);
-            level.addFreshEntity(entity);
-        }
+            if (!level.addFreshEntity(entity)) return InteractionResult.FAIL;
+        } else return InteractionResult.FAIL;
 
         if (!player.isCreative()) {
             stack.shrink(1);

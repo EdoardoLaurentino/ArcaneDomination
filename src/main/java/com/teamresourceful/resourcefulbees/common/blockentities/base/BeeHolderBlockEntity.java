@@ -91,6 +91,13 @@ public abstract class BeeHolderBlockEntity extends GUISyncedBlockEntity implemen
         }
     }
 
+    public boolean removeStoredBee(int index) {
+        if (index < 0 || index >= bees.size()) return false;
+        bees.remove(index);
+        setChanged();
+        return true;
+    }
+
     public void storeBee(ApiaryOccupant occupant) {
         this.bees.add(occupant.mutable());
         setChanged();

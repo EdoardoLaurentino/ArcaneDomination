@@ -1,6 +1,7 @@
 package com.teamresourceful.resourcefulbees.common.blocks;
 
 import com.teamresourceful.resourcefulbees.api.tiers.BeehiveTier;
+import com.teamresourceful.resourcefulbees.common.items.BeeJarItem;
 import com.teamresourceful.resourcefulbees.common.blockentities.TieredBeehiveBlockEntity;
 import com.teamresourceful.resourcefulbees.common.blocks.base.BeeHolderBlock;
 import com.teamresourceful.resourcefulbees.common.config.GeneralConfig;
@@ -146,6 +147,9 @@ public class TieredBeehiveBlock extends BeehiveBlock implements BeeHolderBlock {
 
     @Override
     protected @NonNull InteractionResult useItemOn(@NonNull ItemStack itemstack, BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull Player player, @NonNull InteractionHand hand, @NonNull BlockHitResult hitResult) {
+        if (BeeJarItem.isFilled(itemstack) && level.getBlockEntity(pos) instanceof TieredBeehiveBlockEntity hive) {
+            return BeeJarItem.interactWithHive(itemstack, hive, player);
+        }
         if (state.getValue(HONEY_LEVEL) >= 5) {
             boolean isShear = GeneralConfig.allowShears && itemstack.canPerformAction(ItemAbilities.SHEARS_HARVEST);
             boolean isScraper = itemstack.canPerformAction(ModConstants.SCRAPE_ACTION);

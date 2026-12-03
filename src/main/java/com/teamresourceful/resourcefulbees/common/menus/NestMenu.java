@@ -75,6 +75,8 @@ public final class NestMenu extends AbstractContainerMenu {
         super.broadcastChanges();
     }
 
+    public TieredBeehiveBlockEntity hive() { return hive; }
+
     public int capacity() { return capacity.get(); }
     public int combs() { return combs.get(); }
     public int maxCombs() { return maxCombs.get(); }
