@@ -14,7 +14,6 @@ import com.teamresourceful.resourcefulbees.datagen.providers.tags.RBeesFluidTagP
 import com.teamresourceful.resourcefulbees.datagen.providers.tags.RBeesItemTagProvider;
 import com.teamresourceful.resourcefullib.common.exceptions.UtilityClassException;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -22,8 +21,8 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber
@@ -48,16 +47,15 @@ public final class RBeesDataGenerator {
         event.addProvider(new RBeesItemTagProvider(output, provider));
         event.addProvider(new RBeesDataMapProvider(output, provider));
 
-        RegistrySetBuilder registryBuilder = new RegistrySetBuilder()
+    }
+
+    @SubscribeEvent
+    public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
+        event.gatherFor(ModConstants.MOD_ID, "minecraft")
                 .add(RecipeProvider.asBootstrap(RBeesRecipeProvider::new))
                 .add(Registries.LOOT_TABLE, new RBeesLootTableProvider())
                 .add(Registries.CONTEXT_INT_PROVIDER, ModFuels::bootstrap);
 
-        event.createReloadableRegistryObjects(registryBuilder, Set.of(ModConstants.MOD_ID, "minecraft"));
-
-        RegistrySetBuilder builder = new RegistrySetBuilder()
-                .add(Registries.DECORATED_POT_PATTERN, ModDecoratedPotPatterns::bootstrap);
-
-        event.createWorldRegistryObjects(builder, Set.of(ModConstants.MOD_ID));
+        event.add(Registries.DECORATED_POT_PATTERN, ModDecoratedPotPatterns::bootstrap);
     }
 }
