@@ -1,0 +1,119 @@
+package com.arcanedomination.matter.common.blockentities;
+
+import com.arcanedomination.core.common.blockentities.base.ContentContainerBlock;
+import com.arcanedomination.core.common.blockentities.base.IOResourceHandler;
+import com.arcanedomination.core.common.menus.content.PositionContent;
+import com.arcanedomination.matter.common.blocks.ArcaneMachineBlock;
+import com.arcanedomination.matter.common.menus.ArcaneMachineMenu;
+import com.arcanedomination.matter.common.registries.minecraft.ModBlockEntityTypes;
+import com.arcanedomination.matter.common.registries.minecraft.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Containers;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import net.neoforged.neoforge.transfer.item.ItemResource;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.NonNull;
+
+public final class ArcaneMachineBlockEntity extends BlockEntity implements ContentContainerBlock<PositionContent> {
+    public static final int CAPACITY = 20000;
+    public static final TagKey<Item> DUPLICABLE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "duplicable_ores"));
+    public static final TagKey<Item> RARE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "rare_ores"));
+    public static final TagKey<Item> MEDIUM = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "medium_ores"));
+    private int progress;
+    private final SimpleEnergyHandler battery = new SimpleEnergyHandler(CAPACITY) {
+        @Override protected void onEnergyChanged(int previousAmount) {
+            super.onEnergyChanged(previousAmount);
+            ArcaneMachineBlockEntity.this.setChanged();
+        }
+    };
+    private final IOResourceHandler items = new IOResourceHandler(3, 2) {
+        @Override protected void onContentsChanged(int index, @NonNull ItemStack previous) {
+            if (index == 0) progress = 0;
+            ArcaneMachineBlockEntity.this.setChanged();
+        }
+        @Override public boolean isValid(int index, ItemResource resource) {
+            if (resource.isEmpty()) return false;
+            return index == 0 ? validPrimary(resource.toStack(1)) :
+                index == 1 && !extractor() && resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get());
+        }
+    };
+    public ArcaneMachineBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntityTypes.ARCANE_MACHINE.get(), pos, state);
+    }
+    public boolean extractor() { return getBlockState().getBlock() instanceof ArcaneMachineBlock machine && machine.extractor(); }
+    public static boolean allowedOre(ItemStack stack) {
+        return stack.is(DUPLICABLE) && !stack.is(ModItems.ARCANE_ESSENCE.get()) &&
+            !stack.is(ModItems.CONFINED_PORTAL.get()) && !stack.is(ModItems.EMPTY_VESSEL.get());
+    }
+    public boolean validPrimary(ItemStack stack) { return extractor() ? stack.is(ModItems.CONFINED_PORTAL.get()) : allowedOre(stack); }
+    public int essenceCost() {
+        if (extractor() || items.getResource(0).isEmpty()) return 0;
+        ItemStack stack = items.getResource(0).toStack(1);
+        return stack.is(RARE) ? 4 : stack.is(MEDIUM) ? 2 : 1;
+    }
+    public int energyCost() { return extractor() ? 400 : 2000 * essenceCost(); }
+    public int cycleTicks() { return extractor() ? 400 : 200; }
+    public int progress() { return progress; }
+    public int energy() { return battery.getAmountAsInt(); }
+    public SimpleEnergyHandler battery() { return battery; }
+    public IOResourceHandler items() { return items; }
+    public void tick() {
+        if (level == null || level.isClientSide()) return;
+        var source = items.getResource(0);
+        if (source.isEmpty() || !validPrimary(source.toStack(1))) {
+            if (progress != 0) { progress = 0; setChanged(); }
+            return;
+        }
+        int essence = essenceCost(), fe = energyCost();
+        if (battery.getAmountAsInt() < fe || (!extractor() && (items.getResource(1).isEmpty() ||
+                !items.getResource(1).toStack(1).is(ModItems.ARCANE_ESSENCE.get()) || items.getAmountAsInt(1) < essence))) return;
+        if (progress < cycleTicks()) { progress++; if (progress % 20 == 0) setChanged(); }
+        if (progress < cycleTicks() || level.getGameTime() % 20 != 0) return;
+        var result = extractor() ? ItemResource.of(new ItemStack(ModItems.ARCANE_ESSENCE.get())) : source;
+        try (Transaction tx = Transaction.openRoot()) {
+            if (!extractor()) {
+                if (items.extract(0, source, 1, tx) != 1) return;
+                if (items.extract(1, items.getResource(1), essence, tx) != essence) return;
+            }
+            if (battery.extract(fe, tx) != fe) return;
+            if (items.insertOutput(result, extractor() ? 1 : 2, tx) != (extractor() ? 1 : 2)) return;
+            tx.commit();
+        }
+        progress = 0;
+        setChanged();
+    }
+    @Override protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        output.putInt("progress", progress);
+        output.putChild("inventory", items);
+        output.putChild("battery", battery);
+    }
+    @Override protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        input.readChild("inventory", items);
+        input.readChild("battery", battery);
+        progress = Math.max(0, Math.min(cycleTicks(), input.getIntOr("progress", 0)));
+    }
+    @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (level != null && !level.isClientSide()) Containers.dropContents(level, pos, items.copyToList());
+    }
+    @Override public Component getDisplayName() {
+        return Component.translatable(extractor() ? "block.arcane_matter.arcane_extractor" : "block.arcane_matter.arcane_duplicator");
+    }
+    @Override public PositionContent createContent(ServerPlayer player) { return new PositionContent(getBlockPos()); }
+    @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) { return new ArcaneMachineMenu(id, inv, this); }
+}

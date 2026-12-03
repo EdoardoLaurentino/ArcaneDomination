@@ -1,5 +1,5 @@
 package com.arcanedomination.matter.common.registries.minecraft;
-import com.arcanedomination.matter.common.blockentities.RuneAltarBlockEntity;
+import com.arcanedomination.matter.common.blockentities.ArcaneMachineBlockEntity;
 import com.arcanedomination.matter.common.lib.constants.ModConstants;
 import com.arcanedomination.core.common.registries.RegistryHelper;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
@@ -9,5 +9,5 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 public final class ModBlockEntityTypes {
     private ModBlockEntityTypes() {}
     public static final ResourcefulRegistry<BlockEntityType<?>> BLOCK_ENTITY_TYPES = RegistryHelper.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, ModConstants.MOD_ID);
-    public static final RegistryEntry<BlockEntityType<RuneAltarBlockEntity>> RUNE_ALTAR = BLOCK_ENTITY_TYPES.register("rune_altar", () -> new BlockEntityType<>(RuneAltarBlockEntity::new, ModBlocks.RUNE_ALTAR.get()));
+    public static final RegistryEntry<BlockEntityType<ArcaneMachineBlockEntity>> ARCANE_MACHINE = BLOCK_ENTITY_TYPES.register("arcane_machine", () -> new BlockEntityType<>(ArcaneMachineBlockEntity::new, ModBlocks.ARCANE_EXTRACTOR.get(), ModBlocks.ARCANE_DUPLICATOR.get()));
 }

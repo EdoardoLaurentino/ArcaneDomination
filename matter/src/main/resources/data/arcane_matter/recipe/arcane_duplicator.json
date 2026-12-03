@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "AEA",
+    "IRI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone",
+    "A": "arcane_matter:arcane_essence",
+    "E": "minecraft:amethyst_block"
+  },
+  "result": {
+    "id": "arcane_matter:arcane_duplicator",
+    "count": 1
+  }
+}

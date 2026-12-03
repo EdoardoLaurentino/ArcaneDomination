@@ -12,12 +12,9 @@ public final class ModItems {
     private ModItems() {}
     public static final ResourcefulRegistry<Item> ITEMS = ResourcefulRegistries.createForItems(ModConstants.MOD_ID);
     private static Item.Properties properties(String id) { return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(ModConstants.MOD_ID,id))); }
-    public static final RegistryEntry<Item> RUNE_ALTAR = ITEMS.register("rune_altar", () -> new BlockItem(ModBlocks.RUNE_ALTAR.get(), properties("rune_altar").useBlockDescriptionPrefix()));
-    public static final RegistryEntry<Item> IRON_CORE = ITEMS.register("iron_core", () -> new BlockItem(ModBlocks.IRON_CORE.get(), properties("iron_core").useBlockDescriptionPrefix()));
-    public static final RegistryEntry<Item> GOLD_CORE = ITEMS.register("gold_core", () -> new BlockItem(ModBlocks.GOLD_CORE.get(), properties("gold_core").useBlockDescriptionPrefix()));
-    public static final RegistryEntry<Item> ARCANE_WAND = ITEMS.register("arcane_wand", () -> new Item(properties("arcane_wand").durability(32)));
-    public static final RegistryEntry<Item> IRON_RUNE = ITEMS.register("iron_rune", () -> new Item(properties("iron_rune").stacksTo(1)));
-    public static final RegistryEntry<Item> GOLD_RUNE = ITEMS.register("gold_rune", () -> new Item(properties("gold_rune").stacksTo(1)));
-    public static final RegistryEntry<Item> IRON_ESSENCE = ITEMS.register("iron_essence", () -> new Item(properties("iron_essence")));
-    public static final RegistryEntry<Item> GOLD_ESSENCE = ITEMS.register("gold_essence", () -> new Item(properties("gold_essence")));
+    public static final RegistryEntry<Item> ARCANE_EXTRACTOR = ITEMS.register("arcane_extractor", () -> new BlockItem(ModBlocks.ARCANE_EXTRACTOR.get(), properties("arcane_extractor").useBlockDescriptionPrefix()));
+    public static final RegistryEntry<Item> ARCANE_DUPLICATOR = ITEMS.register("arcane_duplicator", () -> new BlockItem(ModBlocks.ARCANE_DUPLICATOR.get(), properties("arcane_duplicator").useBlockDescriptionPrefix()));
+    public static final RegistryEntry<Item> ARCANE_ESSENCE = ITEMS.register("arcane_essence", () -> new Item(properties("arcane_essence")));
+    public static final RegistryEntry<Item> EMPTY_VESSEL = ITEMS.register("empty_vessel", () -> new Item(properties("empty_vessel")));
+    public static final RegistryEntry<Item> CONFINED_PORTAL = ITEMS.register("confined_portal", () -> new Item(properties("confined_portal").stacksTo(1)));
 }

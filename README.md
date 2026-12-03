@@ -4,7 +4,7 @@ Minecraft 26.3 / NeoForge 26.3.0.119 / Java 25.
 
 Independent modules in one Gradle repository:
 - Core (arcane_core): shared blocks, menus, transactions, discipline types.
-- Matter (arcane_matter): cores, wand, rune altar prototype.
+- Matter (arcane_matter): universal portals, vessels, essence extractor and ore duplicator.
 - Rifts (arcane_rifts): dimensional rift and orb.
 - Knowledge (arcane_knowledge): monolith, grimoire and future personal sorcery.
 

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "stability=1": {
+      "model": "minecraft:block/crying_obsidian"
+    },
+    "stability=2": {
+      "model": "minecraft:block/crying_obsidian"
+    },
+    "stability=3": {
+      "model": "minecraft:block/crying_obsidian"
+    },
+    "stability=4": {
+      "model": "minecraft:block/crying_obsidian"
+    },
+    "stability=5": {
+      "model": "minecraft:block/crying_obsidian"
+    },
+    "stability=6": {
+      "model": "minecraft:block/crying_obsidian"
+    },
+    "stability=7": {
+      "model": "minecraft:block/crying_obsidian"
+    },
+    "stability=8": {
+      "model": "minecraft:block/crying_obsidian"
+    }
+  }
+}

@@ -2,7 +2,8 @@ package com.arcanedomination.matter.common.registries.minecraft;
 import com.arcanedomination.matter.common.lib.constants.ModConstants;
 import com.arcanedomination.core.common.magic.ArcaneSourceBlock;
 import com.arcanedomination.core.common.magic.Discipline;
-import com.arcanedomination.matter.common.blocks.RuneAltarBlock;
+import com.arcanedomination.matter.common.blocks.ArcanePortalBlock;
+import com.arcanedomination.matter.common.blocks.ArcaneMachineBlock;
 import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
 import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
 import net.minecraft.core.registries.Registries;
@@ -17,10 +18,7 @@ public final class ModBlocks {
     private static BlockBehaviour.Properties properties(String id) {
         return BlockBehaviour.Properties.of().sound(SoundType.STONE).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(ModConstants.MOD_ID, id)));
     }
-    private static RegistryEntry<Block> source(String id, Discipline discipline) {
-        return BLOCKS.register(id, () -> new ArcaneSourceBlock(properties(id).strength(-1.0F, 3600000.0F).lightLevel(state -> 7), discipline));
-    }
-    public static final RegistryEntry<Block> RUNE_ALTAR = BLOCKS.register("rune_altar", () -> new RuneAltarBlock(properties("rune_altar").strength(2)));
-    public static final RegistryEntry<Block> IRON_CORE = source("iron_core", Discipline.MATTER);
-    public static final RegistryEntry<Block> GOLD_CORE = source("gold_core", Discipline.MATTER);
+    public static final RegistryEntry<Block> ARCANE_PORTAL = BLOCKS.register("arcane_portal", () -> new ArcanePortalBlock(properties("arcane_portal").strength(-1,3600000).lightLevel(state -> 9)));
+    public static final RegistryEntry<Block> ARCANE_EXTRACTOR = BLOCKS.register("arcane_extractor", () -> new ArcaneMachineBlock(properties("arcane_extractor").strength(3), true));
+    public static final RegistryEntry<Block> ARCANE_DUPLICATOR = BLOCKS.register("arcane_duplicator", () -> new ArcaneMachineBlock(properties("arcane_duplicator").strength(3), false));
 }

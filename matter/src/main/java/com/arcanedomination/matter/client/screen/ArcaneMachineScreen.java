@@ -1,0 +1,30 @@
+package com.arcanedomination.matter.client.screen;
+import com.arcanedomination.matter.common.menus.ArcaneMachineMenu;
+import com.arcanedomination.matter.common.blockentities.ArcaneMachineBlockEntity;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+public final class ArcaneMachineScreen extends AbstractContainerScreen<ArcaneMachineMenu> {
+    public ArcaneMachineScreen(ArcaneMachineMenu menu, Inventory inv, Component title) { super(menu, inv, title, 176, 176); }
+    private void rect(GuiGraphicsExtractor g,int x,int y,int w,int h,int color) { g.fill(leftPos+x,topPos+y,leftPos+x+w,topPos+y+h,color); }
+    private void slot(GuiGraphicsExtractor g,int x,int y) { rect(g,x-1,y-1,18,18,0xff827395); rect(g,x,y,16,16,0xff211b30); }
+    @Override public void extractBackground(GuiGraphicsExtractor g,int mx,int my,float dt) {
+        super.extractBackground(g,mx,my,dt);
+        rect(g,0,0,176,176,0xff78658f); rect(g,2,2,172,172,0xff352943);
+        slot(g,28,35); if(!menu.extractor()) slot(g,28,58); slot(g,130,45);
+        rect(g,55,47,63,8,0xff211b30); rect(g,55,47,63*menu.progress()/100,8,0xffb49aff);
+        rect(g,8,22,160,6,0xff211b30); rect(g,8,22,160*menu.energy()/ArcaneMachineBlockEntity.CAPACITY,6,0xffedb448);
+        for(int i=0;i<3;i++) for(int k=0;k<9;k++) slot(g,8+k*18,94+i*18);
+        for(int k=0;k<9;k++) slot(g,8+k*18,152);
+    }
+    @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my) {
+        g.text(font,menu.extractor()?"Arcane Extractor":"Arcane Duplicator",8,5,0xffe6d3ff,false);
+        g.text(font,menu.energy()+"/20000 FE",8,13,0xffe6d3ff,false);
+        g.text(font,menu.extractor()?"Portal":"Ore",8,35,0xffe6d3ff,false);
+        if(!menu.extractor()) g.text(font,"Fuel",8,58,0xffe6d3ff,false);
+        g.text(font,menu.progress()+"%",73,35,0xffe6d3ff,false);
+        g.text(font,"Cost: "+menu.cost()+" FE / "+menu.essence()+" essence",8,78,0xffe6d3ff,false);
+        g.text(font,"Output",124,33,0xffe6d3ff,false);
+    }
+}

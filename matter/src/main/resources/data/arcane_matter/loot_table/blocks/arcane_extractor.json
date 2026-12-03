@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "arcane_matter:rune_altar"
+          "name": "arcane_matter:arcane_extractor"
         }
       ],
       "conditions": [

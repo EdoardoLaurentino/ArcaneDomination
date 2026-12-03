@@ -1,11 +1,11 @@
 {
-  "block.arcane_matter.rune_altar": "Rune Altar",
-  "item.arcane_matter.iron_rune": "Iron Rune",
-  "item.arcane_matter.gold_rune": "Gold Rune",
-  "item.arcane_matter.iron_essence": "Iron Essence",
-  "item.arcane_matter.gold_essence": "Gold Essence",
-  "block.arcane_matter.iron_core": "Iron Arcane Core",
-  "block.arcane_matter.gold_core": "Gold Arcane Core",
-  "item.arcane_matter.arcane_wand": "Arcane Wand",
-  "itemGroup.arcane_matter": "Arcane Domination: Matter"
+  "block.arcane_matter.arcane_portal": "Arcane Portal",
+  "block.arcane_matter.arcane_extractor": "Arcane Extractor",
+  "block.arcane_matter.arcane_duplicator": "Arcane Duplicator",
+  "item.arcane_matter.arcane_essence": "Arcane Essence",
+  "item.arcane_matter.empty_vessel": "Empty Arcane Vessel",
+  "item.arcane_matter.confined_portal": "Confined Portal",
+  "itemGroup.arcane_matter": "Arcane Domination: Matter",
+  "message.arcane_matter.stability": "Portal stability: %s/%s",
+  "message.arcane_matter.confine_hint": "Sneak and use the vessel to confine the portal."
 }
