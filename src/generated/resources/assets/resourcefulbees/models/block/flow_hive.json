@@ -1,7 +1,0 @@
-{
-  "parent": "resourcefulbees:block/beehouse",
-  "textures": {
-    "particle": "resourcefulbees:block/flow_hive",
-    "texture": "resourcefulbees:block/flow_hive"
-  }
-}

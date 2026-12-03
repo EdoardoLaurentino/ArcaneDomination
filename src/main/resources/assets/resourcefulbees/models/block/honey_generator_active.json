@@ -1,6 +1,0 @@
-{
-  "parent": "resourcefulbees:block/honey_generator",
-  "textures": {
-    "generator": "resourcefulbees:block/honey_generator_on"
-  }
-}

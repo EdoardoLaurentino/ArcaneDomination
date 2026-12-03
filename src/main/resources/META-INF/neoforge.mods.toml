@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="LGPL-3.0"
+[[mods]]
+modId="resourcefulbees"
+version="0.1.0-alpha.1"
+displayName="Arcane Domination"
+authors="EdoardoLaurentino; based on Team Resourceful code"
+description='''Prototype for magical resource automation.'''
+[[dependencies.resourcefulbees]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.119,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.resourcefulbees]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+ordering="NONE"
+side="BOTH"
+[[dependencies.resourcefulbees]]
+modId="resourcefullib"
+type="required"
+versionRange="[6.0.1,)"
+ordering="AFTER"
+side="BOTH"

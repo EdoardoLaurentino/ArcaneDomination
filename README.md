@@ -1,34 +1,13 @@
-# Resourceful Bees
-<hr>
+# Arcane Domination
 
-Resourceful Bees is a Minecraft mod that provides a feature rich framework API for players and Modpack Developers to create their own customized bees.
+Magic, automation and resource generation for Minecraft 26.3 / NeoForge 26.3.0.119.
 
-### Wiki
+This is an experimental independent project derived from Resourceful Bees via Beellionaire. Original contributors and history remain credited. Code: LGPL-3.0 (LICENSE-CODE). The inherited asset license (LICENSE-ASSETS, CC BY-NC-SA 4.0) is retained for historical assets; current prototype uses vanilla model references.
 
-You can find our wiki [here](https://wiki.resourcefulbees.com/).
+## Build
+Java 25, Gradle wrapper: `./gradlew build` (Windows: `gradlew.bat build`).
 
-### License and Availability
+## Cleanup milestone
+Only the creative-mode rune altar prototype and its required infrastructure are active. Legacy bee entities, world generation, networking, machines and assets were removed from the current tree, but are recoverable from the parent commit and Beellionaire. The old Java package and mod ID remain intentionally until the namespace migration. Do not install alongside Resourceful Bees yet. Use a fresh test world.
 
-The mod is licensed under LGPL 3.0 and is available on [Curseforge](https://www.curseforge.com/minecraft/mc-mods/resourceful-bees) and [Modrinth](https://modrinth.com/mod/resourceful-bees).
-
-### Contributions
-
-If you would like to contribute to the mod feel free to submit a PR.
-<br>TODO: Add more info about importing the project in IntelliJ and any additional setup required.
-
-## For Mod Developers
-<hr>
-
-Be sure to add our maven to your `build.gradle`:
-```gradle
-repositories {
-    maven { url = "https://maven.teamresourceful.com/repository/maven-public/" }
-    <--- other repositories here --->
-}
-```
-You can then add our mod as a dependency:
-
-### Neoforge:
-```gradle
-    //TODO
-```
+No final recipes, mana or progression rules yet. Build and runtime tests pending.

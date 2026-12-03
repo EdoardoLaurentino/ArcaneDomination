@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/particle",
-  "textures": {
-    "particle": "resourcefulbees:block/apiary/t1_apiary"
-  }
-}

@@ -28,7 +28,7 @@ public final class RuneAltarBlockEntity extends BlockEntity implements ContentCo
     private final IOResourceHandler items = new IOResourceHandler(2, 1) {
         @Override protected void onContentsChanged(int index, @NonNull ItemStack previous) {
             if (index == 0) progress = 0;
-            setChanged();
+            RuneAltarBlockEntity.this.setChanged();
         }
     };
 
@@ -44,6 +44,7 @@ public final class RuneAltarBlockEntity extends BlockEntity implements ContentCo
     public int progress() { return progress; }
 
     public void tick() {
+        if (progress >= CYCLE_TICKS && level != null && level.getGameTime() % 20 != 0) return;
         var input = items.getResource(0);
         if (input.isEmpty()) return;
         var stack = input.toStack();
@@ -58,7 +59,7 @@ public final class RuneAltarBlockEntity extends BlockEntity implements ContentCo
             if (progress < CYCLE_TICKS) return;
         }
         // Retry blocked output only once per second; preserve progress.
-        if (level == null || level.getGameTime() % 20 != 0) return;
+        if (level == null) return;
         try (Transaction tx = Transaction.openRoot()) {
             if (items.insertOutput(ItemResource.of(essence), 1, tx) != 1) return;
             tx.commit();
