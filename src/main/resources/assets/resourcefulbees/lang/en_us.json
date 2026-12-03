@@ -3,5 +3,12 @@
   "item.resourcefulbees.iron_rune": "Iron Rune",
   "item.resourcefulbees.gold_rune": "Gold Rune",
   "item.resourcefulbees.iron_essence": "Iron Essence",
-  "item.resourcefulbees.gold_essence": "Gold Essence"
+  "item.resourcefulbees.gold_essence": "Gold Essence",
+  "block.resourcefulbees.iron_core": "Iron Arcane Core",
+  "block.resourcefulbees.gold_core": "Gold Arcane Core",
+  "block.resourcefulbees.dimensional_rift": "Dimensional Rift",
+  "block.resourcefulbees.knowledge_monolith": "Knowledge Monolith",
+  "item.resourcefulbees.arcane_wand": "Arcane Wand",
+  "item.resourcefulbees.arcane_orb": "Arcane Orb",
+  "item.resourcefulbees.grimoire": "Grimoire"
 }

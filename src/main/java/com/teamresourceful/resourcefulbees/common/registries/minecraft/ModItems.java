@@ -17,4 +17,11 @@ public final class ModItems {
     public static final RegistryEntry<Item> GOLD_RUNE = ITEMS.register("gold_rune", () -> new Item(properties("gold_rune").stacksTo(1)));
     public static final RegistryEntry<Item> IRON_ESSENCE = ITEMS.register("iron_essence", () -> new Item(properties("iron_essence")));
     public static final RegistryEntry<Item> GOLD_ESSENCE = ITEMS.register("gold_essence", () -> new Item(properties("gold_essence")));
+    public static final RegistryEntry<Item> ARCANE_WAND = ITEMS.register("arcane_wand", () -> new Item(properties("arcane_wand").durability(32)));
+    public static final RegistryEntry<Item> ARCANE_ORB = ITEMS.register("arcane_orb", () -> new Item(properties("arcane_orb").durability(32)));
+    public static final RegistryEntry<Item> GRIMOIRE = ITEMS.register("grimoire", () -> new Item(properties("grimoire").stacksTo(1)));
+    public static final RegistryEntry<Item> IRON_CORE = ITEMS.register("iron_core", () -> new BlockItem(ModBlocks.IRON_CORE.get(), properties("iron_core").useBlockDescriptionPrefix()));
+    public static final RegistryEntry<Item> GOLD_CORE = ITEMS.register("gold_core", () -> new BlockItem(ModBlocks.GOLD_CORE.get(), properties("gold_core").useBlockDescriptionPrefix()));
+    public static final RegistryEntry<Item> DIMENSIONAL_RIFT = ITEMS.register("dimensional_rift", () -> new BlockItem(ModBlocks.DIMENSIONAL_RIFT.get(), properties("dimensional_rift").useBlockDescriptionPrefix()));
+    public static final RegistryEntry<Item> KNOWLEDGE_MONOLITH = ITEMS.register("knowledge_monolith", () -> new BlockItem(ModBlocks.KNOWLEDGE_MONOLITH.get(), properties("knowledge_monolith").useBlockDescriptionPrefix()));
 }

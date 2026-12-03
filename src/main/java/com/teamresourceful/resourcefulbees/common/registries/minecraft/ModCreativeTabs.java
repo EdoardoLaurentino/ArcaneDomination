@@ -17,5 +17,12 @@ public final class ModCreativeTabs {
             output.accept(ModItems.GOLD_RUNE.get());
             output.accept(ModItems.IRON_ESSENCE.get());
             output.accept(ModItems.GOLD_ESSENCE.get());
+            output.accept(ModItems.ARCANE_WAND.get());
+            output.accept(ModItems.ARCANE_ORB.get());
+            output.accept(ModItems.GRIMOIRE.get());
+            output.accept(ModItems.IRON_CORE.get());
+            output.accept(ModItems.GOLD_CORE.get());
+            output.accept(ModItems.DIMENSIONAL_RIFT.get());
+            output.accept(ModItems.KNOWLEDGE_MONOLITH.get());
         }).build());
 }
