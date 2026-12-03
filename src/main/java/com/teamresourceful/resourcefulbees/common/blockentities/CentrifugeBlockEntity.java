@@ -156,9 +156,10 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
             return;
         }
         firstCheck = false;
-        var tempRecipe = CentrifugeRecipe.getRecipe(serverLevel, inventory.getResource(0).toStack(inventory.getAmountAsInt(0)));
+        var tempRecipe = CentrifugeRecipe.getRecipe(serverLevel, inventory.inputStack());
         CentrifugeRecipe next = tempRecipe.map(holder -> holder.value()).orElse(null);
-        if (next != cachedRecipe) {
+        boolean recipeChanged = next != cachedRecipe;
+        if (recipeChanged) {
             rotations = 0;
             pendingItems = null;
             pendingFluids = null;
@@ -166,7 +167,7 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
         cachedRecipe = next;
         BlockState state = getBlockState();
         BlockState updated = state.setValue(CentrifugeBlock.USABLE, next != null);
-        if (rotations == 0 && pendingItems == null && next == null) {
+        if (recipeChanged || next == null) {
             updated = updated.setValue(CentrifugeBlock.ROTATION, 1);
         }
         if (updated != state) level.setBlockAndUpdate(getBlockPos(), updated);
@@ -309,8 +310,8 @@ public class CentrifugeBlockEntity extends GUISyncedBlockEntity implements GeoBl
             if (index == 0) firstCheck = true;
         }
 
-        public boolean isFull() {
-            return stacks.stream().noneMatch(ItemStack::isEmpty);
+        public ItemStack inputStack() {
+            return stacks.get(0).copy();
         }
     }
 

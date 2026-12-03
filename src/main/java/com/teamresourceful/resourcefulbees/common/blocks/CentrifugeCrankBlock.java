@@ -31,10 +31,8 @@ public class CentrifugeCrankBlock extends RenderingBaseEntityBlock {
     protected @NonNull InteractionResult useWithoutItem(@NonNull BlockState state, Level level, BlockPos pos, @NonNull Player player, @NonNull BlockHitResult hitResult) {
         BlockState stateBelow = level.getBlockState(pos.below());
         BlockEntity be = level.getBlockEntity(pos.below());
-        if (stateBelow.hasProperty(CentrifugeBlock.USABLE) && stateBelow.getValue(CentrifugeBlock.USABLE)) {
-            if (be instanceof CentrifugeBlockEntity centrifuge && !level.isClientSide()) {
-                centrifuge.use();
-            }
+        if (stateBelow.getBlock() instanceof CentrifugeBlock && be instanceof CentrifugeBlockEntity centrifuge) {
+            if (!level.isClientSide()) centrifuge.use();
             return InteractionResult.SUCCESS;
         }
         return super.useWithoutItem(state, level, pos, player, hitResult);
