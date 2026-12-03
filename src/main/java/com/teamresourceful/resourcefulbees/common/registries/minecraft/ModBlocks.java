@@ -143,6 +143,8 @@ public final class ModBlocks {
     public static final HolderRegistryEntry<Block> WAXED_HANGING_SIGN = registerBlock(BLOCKS, "waxed_hanging_sign", properties -> new CeilingHangingSignBlock(WAXED_WOOD_TYPE, properties), () -> BlockBehaviour.Properties.ofFullCopy(WAXED_PLANKS.get()).noOcclusion().noCollision());
     public static final HolderRegistryEntry<Block> WAXED_WALL_HANGING_SIGN = registerBlock(BLOCKS, "waxed_wall_hanging_sign", properties -> new WallHangingSignBlock(WAXED_WOOD_TYPE, properties), () -> BlockBehaviour.Properties.ofFullCopy(WAXED_PLANKS.get()).noOcclusion().noCollision());
 
+    public static final HolderRegistryEntry<Block> RUNE_ALTAR = registerBlock(BLOCKS, "rune_altar", RuneAltarBlock::new, () -> BlockBehaviour.Properties.of().strength(2).sound(SoundType.STONE));
+
     public static final HolderRegistryEntry<Block> ACCELERATOR = registerBlock(BLOCKS, "accelerator", AcceleratorBlock::new, () -> BlockBehaviour.Properties.of().strength(2).sound(SoundType.METAL));
 
     public static final HolderRegistryEntry<Block> GOLD_ROSE_BUSH = registerBlock(BLOCKS, "gold_rose_bush", TallFlowerBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.ROSE_BUSH));

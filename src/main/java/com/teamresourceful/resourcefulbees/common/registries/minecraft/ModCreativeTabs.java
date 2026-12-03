@@ -26,6 +26,17 @@ public class ModCreativeTabs {
 
     public static final ResourcefulRegistry<CreativeModeTab> CREATIVE_TABS = ResourcefulRegistries.create(BuiltInRegistries.CREATIVE_MODE_TAB, ModConstants.MOD_ID);
 
+    public static final RegistryEntry<CreativeModeTab> RUNES = CREATIVE_TABS.register("runes", () -> CreativeModeTab.builder()
+            .icon(() -> ModItems.IRON_RUNE.get().getDefaultInstance())
+            .title(Component.literal("Runes - Prototype"))
+            .displayItems((parameters, output) -> {
+                output.accept(ModItems.RUNE_ALTAR.get());
+                output.accept(ModItems.IRON_RUNE.get());
+                output.accept(ModItems.GOLD_RUNE.get());
+                output.accept(ModItems.IRON_ESSENCE.get());
+                output.accept(ModItems.GOLD_ESSENCE.get());
+            }).build());
+
     public static final RegistryEntry<CreativeModeTab> RESOURCEFUL_BEES = CREATIVE_TABS.register("main_tab", () -> CreativeModeTab.builder()
                 .icon(() -> ModItems.HONEY_DIPPER.get().getDefaultInstance())
                 .title(Component.translatable("itemGroup.resourcefulbees"))

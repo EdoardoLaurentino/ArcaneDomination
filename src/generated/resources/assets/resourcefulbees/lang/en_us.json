@@ -895,5 +895,10 @@
   "trait_type.resourcefulbees.teleport": "Teleport",
   "trait_type.resourcefulbees.wither": "Wither",
   "trait_type.resourcefulbees.zombee": "Zombee",
-  "trait_type.resourcefulbees.zombie": "Hunger"
+  "trait_type.resourcefulbees.zombie": "Hunger",
+  "block.resourcefulbees.rune_altar": "Rune Altar",
+  "item.resourcefulbees.iron_rune": "Iron Rune",
+  "item.resourcefulbees.gold_rune": "Gold Rune",
+  "item.resourcefulbees.iron_essence": "Iron Essence",
+  "item.resourcefulbees.gold_essence": "Gold Essence"
 }

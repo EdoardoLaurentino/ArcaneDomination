@@ -20,6 +20,9 @@ public final class ModBlockEntityTypes {
 
     public static final ResourcefulRegistry<BlockEntityType<?>> BLOCK_ENTITY_TYPES = RegistryHelper.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, ModConstants.MOD_ID);
 
+    public static final RegistryEntry<BlockEntityType<RuneAltarBlockEntity>> RUNE_ALTAR = BLOCK_ENTITY_TYPES.register("rune_altar",
+            () -> new BlockEntityType<>(RuneAltarBlockEntity::new, ModBlocks.RUNE_ALTAR.get()));
+
     public static final RegistryEntry<BlockEntityType<TieredBeehiveBlockEntity>> TIERED_BEEHIVE_ENTITY = BLOCK_ENTITY_TYPES.register("tiered_beehive",
         () -> {
             var validHives = ModBlocks.HIVES.getEntries().stream().map(RegistryEntry::get).collect(Collectors.toSet());

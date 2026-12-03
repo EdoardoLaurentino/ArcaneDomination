@@ -82,6 +82,12 @@ public final class ModItems {
                 .component(ModDataComponents.BEEHIVE_TIER, DefaultBeehiveTiers.ordinalOf(tier)));
     }
 
+    public static final HolderRegistryEntry<Item> RUNE_ALTAR = registerBasicBlockItem(ITEMS, "rune_altar", ModBlocks.RUNE_ALTAR, Item.Properties::new);
+    public static final HolderRegistryEntry<Item> IRON_RUNE = registerItem(ITEMS, "iron_rune", Item::new, () -> new Item.Properties().stacksTo(1));
+    public static final HolderRegistryEntry<Item> GOLD_RUNE = registerItem(ITEMS, "gold_rune", Item::new, () -> new Item.Properties().stacksTo(1));
+    public static final HolderRegistryEntry<Item> IRON_ESSENCE = registerItem(ITEMS, "iron_essence", Item::new, Item.Properties::new);
+    public static final HolderRegistryEntry<Item> GOLD_ESSENCE = registerItem(ITEMS, "gold_essence", Item::new, Item.Properties::new);
+
     public static final HolderRegistryEntry<Item> T1_APIARY_ITEM = registerBasicBlockItem(ITEMS, "apiary/1", ModBlocks.T1_APIARY_BLOCK, () -> new Item.Properties().component(ModDataComponents.APIARY_BEES.get(), ApiaryBees.EMPTY).component(ModDataComponents.APIARY_TIER.get(), DefaultApiaryTiers.T1_APIARY));
     public static final HolderRegistryEntry<Item> T2_APIARY_ITEM = registerBasicBlockItem(ITEMS,"apiary/2", ModBlocks.T2_APIARY_BLOCK, () -> new Item.Properties().component(ModDataComponents.APIARY_BEES.get(), ApiaryBees.EMPTY).component(ModDataComponents.APIARY_TIER.get(), DefaultApiaryTiers.T2_APIARY));
     public static final HolderRegistryEntry<Item> T3_APIARY_ITEM = registerBasicBlockItem(ITEMS,"apiary/3", ModBlocks.T3_APIARY_BLOCK, () -> new Item.Properties().component(ModDataComponents.APIARY_BEES.get(), ApiaryBees.EMPTY).component(ModDataComponents.APIARY_TIER.get(), DefaultApiaryTiers.T3_APIARY));
