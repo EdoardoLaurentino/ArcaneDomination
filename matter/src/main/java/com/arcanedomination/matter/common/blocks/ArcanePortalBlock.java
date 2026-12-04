@@ -52,6 +52,8 @@ public final class ArcanePortalBlock extends Block {
         return InteractionResult.SUCCESS;
     }
     private static void give(Player player, ItemStack stack) {
-        if (!player.getInventory().add(stack)) player.drop(stack, false);
+        if (!player.getInventory().add(stack) && !stack.isEmpty()) {
+            net.minecraft.world.Containers.dropItemStack(player.level(), player.getX(), player.getY(), player.getZ(), stack);
+        }
     }
 }
