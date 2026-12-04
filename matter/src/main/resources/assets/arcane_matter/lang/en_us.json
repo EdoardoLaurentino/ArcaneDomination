@@ -7,11 +7,12 @@
   "item.arcane_matter.confined_portal": "Confined Portal",
   "itemGroup.arcane_matter": "Arcane Domination: Matter",
   "message.arcane_matter.stability": "Portal stability: %s/%s",
-  "message.arcane_matter.confine_hint": "Sneak and use the vessel to confine the portal.",
+  "message.arcane_matter.confine_hint": "Complete four different ritual pillars near the portal, then sneak-use the vessel.",
   "item.arcane_matter.arcane_locator": "Arcane Locator",
   "message.arcane_matter.locator_empty": "No portal found within %s horizontal blocks (loaded chunks only).",
   "message.arcane_matter.locator_found": "Portal: %s blocks | %s | Y offset %s | XYZ: %s %s %s",
   "message.arcane_matter.inspect_portal": "Arcane Portal | Stability: %s/%s",
   "message.arcane_matter.inspect_machine": "%s | %s/%s FE | Progress: %s%%",
-  "message.arcane_matter.confined": "Portal confined successfully."
+  "message.arcane_matter.confined": "Portal confined successfully.",
+  "block.arcane_matter.ritual_pillar": "Arcane Ritual Pillar"
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "SAS",
+    "SSS"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "S": "minecraft:polished_deepslate"
+  },
+  "result": {
+    "id": "arcane_matter:ritual_pillar",
+    "count": 1
+  }
+}

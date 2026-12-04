@@ -18,5 +18,6 @@ public final class ModCreativeTabs {
             output.accept(ModItems.EMPTY_VESSEL.get());
             output.accept(ModItems.CONFINED_PORTAL.get());
             output.accept(ModItems.ARCANE_LOCATOR.get());
+            output.accept(ModItems.RITUAL_PILLAR.get());
         }).build());
 }

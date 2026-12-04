@@ -18,4 +18,5 @@ public final class ModItems {
     public static final RegistryEntry<Item> EMPTY_VESSEL = ITEMS.register("empty_vessel", () -> new com.arcanedomination.matter.common.items.EmptyVesselItem(properties("empty_vessel")));
     public static final RegistryEntry<Item> CONFINED_PORTAL = ITEMS.register("confined_portal", () -> new Item(properties("confined_portal").stacksTo(1)));
     public static final RegistryEntry<Item> ARCANE_LOCATOR = ITEMS.register("arcane_locator", () -> new com.arcanedomination.matter.common.items.ArcaneLocatorItem(properties("arcane_locator").stacksTo(1)));
+    public static final RegistryEntry<Item> RITUAL_PILLAR = ITEMS.register("ritual_pillar", () -> new BlockItem(ModBlocks.RITUAL_PILLAR.get(), properties("ritual_pillar").useBlockDescriptionPrefix()));
 }

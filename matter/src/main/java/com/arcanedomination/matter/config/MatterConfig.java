@@ -41,6 +41,16 @@ public final class MatterConfig {
         .defineListAllowEmpty("duplicator.materials.blacklist", List.of("minecraft:netherite_ingot"), () -> "minecraft:netherite_ingot", MaterialRules::validId);
     public static final ModConfigSpec.ConfigValue<List<? extends String>> CUSTOM_COSTS = B.comment("Entries use namespace:item=cost, with cost between 1 and 64. Last entry wins; does not whitelist items.")
         .defineListAllowEmpty("duplicator.materials.customEssenceCosts", List.<String>of(), () -> "minecraft:gold_ingot=3", MaterialRules::validCost);
+    public static final ModConfigSpec.IntValue RITUAL_RADIUS = B.defineInRange("ritual.radius", 5, 1, 12);
+    public static final ModConfigSpec.IntValue RITUAL_TICKS = B.defineInRange("ritual.durationTicks", 200, 1, 12000);
+    public static final ModConfigSpec.ConfigValue<String> MATTER_ITEM = B.define("ritual.matterItem", "minecraft:diamond_block", MaterialRules::validId);
+    public static final ModConfigSpec.ConfigValue<String> ENERGY_ITEM = B.define("ritual.energyItem", "minecraft:redstone_block", MaterialRules::validId);
+    public static final ModConfigSpec.ConfigValue<String> ESSENCE_ITEM = B.define("ritual.essenceItem", "arcane_matter:arcane_essence", MaterialRules::validId);
+    public static final ModConfigSpec.ConfigValue<String> LIFE_ITEM = B.define("ritual.lifeItem", "minecraft:nether_star", MaterialRules::validId);
+    public static final ModConfigSpec.IntValue MATTER_COUNT = B.defineInRange("ritual.matterCount", 4, 1, 64);
+    public static final ModConfigSpec.IntValue ENERGY_COUNT = B.defineInRange("ritual.energyCount", 4, 1, 64);
+    public static final ModConfigSpec.IntValue ESSENCE_COUNT = B.defineInRange("ritual.essenceCount", 32, 1, 64);
+    public static final ModConfigSpec.IntValue LIFE_COUNT = B.defineInRange("ritual.lifeCount", 1, 1, 64);
     public static final ModConfigSpec SPEC = B.build();
     private MatterConfig() {}
 }

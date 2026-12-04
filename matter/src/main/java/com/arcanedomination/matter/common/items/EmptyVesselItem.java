@@ -27,13 +27,9 @@ public final class EmptyVesselItem extends Item {
             player.sendOverlayMessage(Component.translatable("message.arcane_matter.confine_hint"));
             return InteractionResult.SUCCESS;
         }
-        if (!level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())) return InteractionResult.FAIL;
-        if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
-        ItemStack confined = new ItemStack(ModItems.CONFINED_PORTAL.get());
-        if (!player.getInventory().add(confined) && !confined.isEmpty()) {
-            net.minecraft.world.Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), confined);
+        if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer && level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            return com.arcanedomination.matter.common.ritual.ConfinementRitual.start(serverPlayer,serverLevel,pos,context.getHand()) ? InteractionResult.SUCCESS : InteractionResult.FAIL;
         }
-        player.sendOverlayMessage(Component.translatable("message.arcane_matter.confined"));
-        return InteractionResult.SUCCESS;
+        return InteractionResult.FAIL;
     }
 }

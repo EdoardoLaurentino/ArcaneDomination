@@ -7,6 +7,8 @@ public final class ArcaneMatter {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SYNCED, com.arcanedomination.matter.config.MatterConfig.SPEC, "arcane-matter.toml");
         com.arcanedomination.matter.common.worldgen.MatterWorldgen.TYPES.register(modBus);
         modBus.addListener(this::registerCapabilities);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.matter.common.ritual.ConfinementRitual::onTick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.matter.common.ritual.ConfinementRitual::onLogout);
         ModBlocks.BLOCKS.init();
         ModItems.ITEMS.init();
         ModBlockEntityTypes.BLOCK_ENTITY_TYPES.init();

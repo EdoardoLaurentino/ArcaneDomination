@@ -1,0 +1,31 @@
+{
+  "variants": {
+    "color=0": {
+      "model": "minecraft:block/polished_deepslate"
+    },
+    "color=1": {
+      "model": "minecraft:block/cyan_terracotta"
+    },
+    "color=2": {
+      "model": "minecraft:block/red_terracotta"
+    },
+    "color=3": {
+      "model": "minecraft:block/purple_terracotta"
+    },
+    "color=4": {
+      "model": "minecraft:block/yellow_terracotta"
+    },
+    "color=5": {
+      "model": "minecraft:block/cyan_concrete"
+    },
+    "color=6": {
+      "model": "minecraft:block/red_concrete"
+    },
+    "color=7": {
+      "model": "minecraft:block/purple_concrete"
+    },
+    "color=8": {
+      "model": "minecraft:block/yellow_concrete"
+    }
+  }
+}

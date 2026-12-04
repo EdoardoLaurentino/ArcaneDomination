@@ -21,4 +21,5 @@ public final class ModBlocks {
     public static final RegistryEntry<Block> ARCANE_PORTAL = BLOCKS.register("arcane_portal", () -> new ArcanePortalBlock(properties("arcane_portal").strength(-1,3600000).lightLevel(state -> 9)));
     public static final RegistryEntry<Block> ARCANE_EXTRACTOR = BLOCKS.register("arcane_extractor", () -> new ArcaneMachineBlock(properties("arcane_extractor").strength(3), true));
     public static final RegistryEntry<Block> ARCANE_DUPLICATOR = BLOCKS.register("arcane_duplicator", () -> new ArcaneMachineBlock(properties("arcane_duplicator").strength(3), false));
+    public static final RegistryEntry<Block> RITUAL_PILLAR = BLOCKS.register("ritual_pillar", () -> new com.arcanedomination.matter.common.blocks.RitualPillarBlock(properties("ritual_pillar").strength(3).lightLevel(state -> state.getValue(com.arcanedomination.matter.common.blocks.RitualPillarBlock.COLOR)>=5 ? 13 : 0)));
 }
