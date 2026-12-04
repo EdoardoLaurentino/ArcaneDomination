@@ -4,7 +4,7 @@ import net.neoforged.fml.common.Mod;
 @Mod("arcane_matter")
 public final class ArcaneMatter {
     public ArcaneMatter(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
-        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, com.arcanedomination.matter.config.MatterConfig.SPEC, "arcane-matter.toml");
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SYNCED, com.arcanedomination.matter.config.MatterConfig.SPEC, "arcane-matter.toml");
         com.arcanedomination.matter.common.worldgen.MatterWorldgen.TYPES.register(modBus);
         modBus.addListener(this::registerCapabilities);
         ModBlocks.BLOCKS.init();
