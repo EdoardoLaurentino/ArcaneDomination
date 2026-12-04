@@ -23,7 +23,7 @@ public final class CreativeGeneratorBlock extends RenderingBaseEntityBlock {
         return level.isClientSide() ? null : createTickerHelper(type, CreativeGeneratorRegistry.GENERATOR_ENTITY.get(), CreativeGeneratorBlockEntity::tick);
     }
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable("message.arcane_core.creative_generator"));
+        if (!level.isClientSide()) player.sendOverlayMessage(Component.literal("Creative Generator: " + (com.arcanedomination.core.config.CommonsConfig.GENERATOR_ENABLED.get() ? com.arcanedomination.core.config.CommonsConfig.GENERATOR_OUTPUT.get() + " FE/t per face" : "Disabled")));
         return InteractionResult.SUCCESS;
     }
 }

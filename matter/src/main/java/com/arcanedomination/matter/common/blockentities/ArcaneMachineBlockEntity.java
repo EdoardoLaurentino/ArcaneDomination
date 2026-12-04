@@ -1,6 +1,7 @@
 package com.arcanedomination.matter.common.blockentities;
 
 import com.arcanedomination.core.common.blockentities.base.ContentContainerBlock;
+import com.arcanedomination.matter.config.MatterConfig;
 import com.arcanedomination.core.common.blockentities.base.IOResourceHandler;
 import com.arcanedomination.core.common.menus.content.PositionContent;
 import com.arcanedomination.matter.common.blocks.ArcaneMachineBlock;
@@ -68,12 +69,12 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public int essenceCost() {
         if (extractor() || items.getResource(0).isEmpty()) return 0;
         ItemStack stack = items.getResource(0).toStack(1);
-        return stack.is(RARE) ? 4 : stack.is(MEDIUM) ? 2 : 1;
+        return stack.is(RARE) ? MatterConfig.RARE_COST.get() : stack.is(MEDIUM) ? MatterConfig.MEDIUM_COST.get() : MatterConfig.COMMON_COST.get();
     }
-    public int energyCost() { return extractor() ? 400 : 2000 * essenceCost(); }
-    public int cycleTicks() { return extractor() ? 400 : 200; }
+    public int energyCost() { return extractor() ? MatterConfig.EXTRACTOR_FE.get() : MatterConfig.DUPLICATOR_FE.get() * essenceCost(); }
+    public int cycleTicks() { return extractor() ? MatterConfig.EXTRACTOR_TICKS.get() : MatterConfig.DUPLICATOR_TICKS.get(); }
     @Override public Component arcaneInspection(BlockState state) {
-        return Component.translatable("message.arcane_matter.inspect_machine", getDisplayName(), energy(), CAPACITY, progress()*100/cycleTicks());
+        return Component.translatable("message.arcane_matter.inspect_machine", getDisplayName(), energy(), CAPACITY, Math.min(100, progress()*100/cycleTicks()));
     }
     public int progress() { return progress; }
     public int energy() { return battery.getAmountAsInt(); }
@@ -89,9 +90,10 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     }
     public void tick() {
         if (level == null || level.isClientSide()) return;
+        if (!(extractor() ? MatterConfig.EXTRACTOR_ENABLED.get() : MatterConfig.DUPLICATOR_ENABLED.get())) return;
         var source = items.getResource(0);
         boolean contained = !source.isEmpty() && validPrimary(source.toStack(1));
-        BlockPos naturalPortal = extractor() && !contained ? adjacentPortal() : null;
+        BlockPos naturalPortal = extractor() && !contained && MatterConfig.ADJACENT_ENABLED.get() ? adjacentPortal() : null;
         if (!contained && naturalPortal == null) {
             if (progress != 0) { progress = 0; setChanged(); }
             return;
@@ -100,19 +102,20 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         if (battery.getAmountAsInt() < fe || (!extractor() && (items.getResource(1).isEmpty() ||
                 !items.getResource(1).toStack(1).is(ModItems.ARCANE_ESSENCE.get()) || items.getAmountAsInt(1) < essence))) return;
         if (progress < cycleTicks()) { progress++; if (progress % 20 == 0) setChanged(); }
-        if (progress < cycleTicks() || level.getGameTime() % 20 != 0) return;
+        if (progress < cycleTicks()) return;
         var result = extractor() ? ItemResource.of(new ItemStack(ModItems.ARCANE_ESSENCE.get())) : source;
         try (Transaction tx = Transaction.openRoot()) {
             if (!extractor()) {
                 if (items.extract(0, source, 1, tx) != 1) return;
                 if (items.extract(1, items.getResource(1), essence, tx) != essence) return;
             }
-            if (battery.extract(fe, tx) != fe) return;
-            if (items.insertOutput(result, extractor() ? 1 : 2, tx) != (extractor() ? 1 : 2)) return;
+            if (fe > 0 && battery.extract(fe, tx) != fe) return;
+            int output = extractor() ? MatterConfig.EXTRACTOR_OUTPUT.get() : MatterConfig.DUPLICATOR_OUTPUT.get();
+            if (items.insertOutput(result, output, tx) != output) return;
             if (naturalPortal != null) {
                 BlockState portal = level.getBlockState(naturalPortal);
                 if (!(portal.getBlock() instanceof ArcanePortalBlock)) return;
-                int stability = portal.getValue(ArcanePortalBlock.STABILITY);
+                int stability = ArcanePortalBlock.usableStability(portal);
                 BlockState next = stability == 1 ? Blocks.AIR.defaultBlockState() : portal.setValue(ArcanePortalBlock.STABILITY, stability - 1);
                 if (!level.setBlockAndUpdate(naturalPortal, next)) return;
             }

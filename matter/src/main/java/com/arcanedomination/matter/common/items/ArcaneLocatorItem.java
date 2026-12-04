@@ -1,5 +1,6 @@
 package com.arcanedomination.matter.common.items;
 
+import com.arcanedomination.matter.config.MatterConfig;
 import com.arcanedomination.matter.common.registries.minecraft.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -11,11 +12,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
 public final class ArcaneLocatorItem extends Item {
-    private static final int RADIUS = 48;
     public ArcaneLocatorItem(Properties properties) { super(properties); }
 
     @Override public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (!(level instanceof ServerLevel server)) return InteractionResult.SUCCESS;
+        if (!MatterConfig.LOCATOR_ENABLED.get()) return InteractionResult.FAIL;
+        int RADIUS = MatterConfig.LOCATOR_RADIUS.get();
         BlockPos origin = player.blockPosition();
         BlockPos best = null;
         long bestDistance = Long.MAX_VALUE;
@@ -42,7 +44,7 @@ public final class ArcaneLocatorItem extends Item {
                 }
             }
         }
-        player.getCooldowns().addCooldown(player.getItemInHand(hand), 100);
+        player.getCooldowns().addCooldown(player.getItemInHand(hand), MatterConfig.LOCATOR_COOLDOWN.get());
         if (best == null) {
             player.sendOverlayMessage(Component.translatable("message.arcane_matter.locator_empty", RADIUS));
         } else {

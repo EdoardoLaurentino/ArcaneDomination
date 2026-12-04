@@ -1,0 +1,28 @@
+package com.arcanedomination.matter.config;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+public final class MatterConfig {
+    private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
+    public static final ModConfigSpec.BooleanValue MANUAL_ENABLED = B.define("portal.manualExtraction", true);
+    public static final ModConfigSpec.BooleanValue CONFINEMENT_ENABLED = B.define("portal.confinement", true);
+    public static final ModConfigSpec.IntValue STABILITY = B.defineInRange("portal.initialUsableStability", 8, 1, 8);
+    public static final ModConfigSpec.IntValue MANUAL_OUTPUT = B.defineInRange("portal.manualOutput", 1, 1, 64);
+    public static final ModConfigSpec.BooleanValue EXTRACTOR_ENABLED = B.define("extractor.enabled", true);
+    public static final ModConfigSpec.BooleanValue ADJACENT_ENABLED = B.define("extractor.adjacentPortal", true);
+    public static final ModConfigSpec.IntValue EXTRACTOR_TICKS = B.defineInRange("extractor.cycleTicks", 400, 1, 72000);
+    public static final ModConfigSpec.IntValue EXTRACTOR_FE = B.defineInRange("extractor.energyPerCycle", 400, 0, 20000);
+    public static final ModConfigSpec.IntValue EXTRACTOR_OUTPUT = B.defineInRange("extractor.output", 1, 1, 64);
+    public static final ModConfigSpec.BooleanValue DUPLICATOR_ENABLED = B.define("duplicator.enabled", true);
+    public static final ModConfigSpec.IntValue DUPLICATOR_TICKS = B.defineInRange("duplicator.cycleTicks", 200, 1, 72000);
+    public static final ModConfigSpec.IntValue DUPLICATOR_FE = B.defineInRange("duplicator.energyPerEssence", 2000, 0, 20000);
+    public static final ModConfigSpec.IntValue COMMON_COST = B.defineInRange("duplicator.commonEssence", 1, 1, 64);
+    public static final ModConfigSpec.IntValue MEDIUM_COST = B.defineInRange("duplicator.mediumEssence", 2, 1, 64);
+    public static final ModConfigSpec.IntValue RARE_COST = B.defineInRange("duplicator.rareEssence", 4, 1, 64);
+    public static final ModConfigSpec.IntValue DUPLICATOR_OUTPUT = B.defineInRange("duplicator.output", 2, 2, 64);
+    public static final ModConfigSpec.BooleanValue LOCATOR_ENABLED = B.define("locator.enabled", true);
+    public static final ModConfigSpec.IntValue LOCATOR_RADIUS = B.defineInRange("locator.radius", 48, 1, 64);
+    public static final ModConfigSpec.IntValue LOCATOR_COOLDOWN = B.defineInRange("locator.cooldownTicks", 100, 20, 1200);
+    public static final ModConfigSpec SPEC = B.build();
+    private MatterConfig() {}
+}

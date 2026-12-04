@@ -3,7 +3,8 @@ import com.arcanedomination.rifts.common.registries.minecraft.*;
 import net.neoforged.fml.common.Mod;
 @Mod("arcane_rifts")
 public final class ArcaneRifts {
-    public ArcaneRifts() {
+    public ArcaneRifts(net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, com.arcanedomination.rifts.config.RiftsConfig.SPEC, "arcane-rifts.toml");
         ModBlocks.BLOCKS.init();
         ModItems.ITEMS.init();
         ModCreativeTabs.CREATIVE_TABS.init();

@@ -3,7 +3,8 @@ import com.arcanedomination.matter.common.registries.minecraft.*;
 import net.neoforged.fml.common.Mod;
 @Mod("arcane_matter")
 public final class ArcaneMatter {
-    public ArcaneMatter(net.neoforged.bus.api.IEventBus modBus) {
+    public ArcaneMatter(net.neoforged.bus.api.IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, com.arcanedomination.matter.config.MatterConfig.SPEC, "arcane-matter.toml");
         modBus.addListener(this::registerCapabilities);
         ModBlocks.BLOCKS.init();
         ModItems.ITEMS.init();
