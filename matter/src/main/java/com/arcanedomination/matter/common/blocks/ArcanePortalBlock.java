@@ -33,15 +33,12 @@ public final class ArcanePortalBlock extends Block implements com.arcanedominati
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         int remaining = usableStability(state);
-        if (player.isShiftKeyDown()) {
-            player.sendOverlayMessage(Component.translatable("message.arcane_matter.stability", remaining, MatterConfig.STABILITY.get()));
-            return InteractionResult.SUCCESS;
-        }
+        if (player.isShiftKeyDown()) return InteractionResult.SUCCESS;
         // Server only; one unit per deliberate interaction, no automated tick.
         if (!MatterConfig.MANUAL_ENABLED.get()) return InteractionResult.FAIL;
         if (!level.setBlockAndUpdate(pos, remaining == 1 ? Blocks.AIR.defaultBlockState() : state.setValue(STABILITY, remaining - 1))) return InteractionResult.FAIL;
         give(player, new ItemStack(ModItems.ARCANE_ESSENCE.get(), MatterConfig.MANUAL_OUTPUT.get()));
-        player.sendOverlayMessage(Component.translatable("message.arcane_matter.stability", remaining - 1, MatterConfig.STABILITY.get()));
+
         return InteractionResult.SUCCESS;
     }
     @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
