@@ -8,6 +8,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,6 +24,10 @@ public final class ArcanePortalBlock extends Block implements com.arcanedominati
     public ArcanePortalBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(STABILITY, MAX_STABILITY));
+    }
+    private static final VoxelShape OUTLINE = Block.box(4, 1, 4, 12, 15, 12);
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return OUTLINE;
     }
     public static int usableStability(BlockState state) { return Math.min(state.getValue(STABILITY), MatterConfig.STABILITY.get()); }
     @Override public Component arcaneInspection(BlockState state) {

@@ -412,13 +412,79 @@ def generate_models_and_blockstates() -> None:
 
     write_json(matter_root / "src/main/resources/assets/arcane_matter/models/block/arcane_portal.json", {
         "parent": "minecraft:block/block",
-        "textures": {"particle": "arcane_matter:block/arcane_portal", "portal": "arcane_matter:block/arcane_portal"},
+        "ambientocclusion": False,
+        "textures": {
+            "particle": "arcane_matter:block/arcane_portal",
+            "portal": "arcane_matter:block/arcane_portal"
+        },
         "elements": [
-            {"from": [7, 0, 7], "to": [9, 16, 9], "shade": False,
-             "faces": {"north": {"texture": "#portal"}, "south": {"texture": "#portal"}, "east": {"texture": "#portal"}, "west": {"texture": "#portal"}}},
-            {"from": [5, 2, 5], "to": [11, 4, 11], "shade": False,
-             "faces": {"up": {"texture": "#portal"}, "down": {"texture": "#portal"}}},
-        ],
+            {
+                "from": [
+                    0,
+                    0,
+                    8
+                ],
+                "to": [
+                    16,
+                    16,
+                    8
+                ],
+                "shade": False,
+                "faces": {
+                    "north": {
+                        "texture": "#portal",
+                        "uv": [
+                            0,
+                            0,
+                            16,
+                            16
+                        ]
+                    },
+                    "south": {
+                        "texture": "#portal",
+                        "uv": [
+                            0,
+                            0,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            },
+            {
+                "from": [
+                    8,
+                    0,
+                    0
+                ],
+                "to": [
+                    8,
+                    16,
+                    16
+                ],
+                "shade": False,
+                "faces": {
+                    "east": {
+                        "texture": "#portal",
+                        "uv": [
+                            0,
+                            0,
+                            16,
+                            16
+                        ]
+                    },
+                    "west": {
+                        "texture": "#portal",
+                        "uv": [
+                            0,
+                            0,
+                            16,
+                            16
+                        ]
+                    }
+                }
+            }
+        ]
     })
 
     write_json(rifts_root / "src/main/resources/assets/arcane_rifts/models/block/dimensional_rift.json", {
