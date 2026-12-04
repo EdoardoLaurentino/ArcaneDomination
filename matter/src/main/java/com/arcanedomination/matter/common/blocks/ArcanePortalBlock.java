@@ -4,7 +4,6 @@ import com.arcanedomination.matter.config.MatterConfig;
 import com.arcanedomination.matter.common.registries.minecraft.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -41,18 +40,8 @@ public final class ArcanePortalBlock extends Block implements com.arcanedominati
 
         return InteractionResult.SUCCESS;
     }
-    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.EMPTY_VESSEL.get())) return InteractionResult.PASS;
-        if (level.isClientSide()) return InteractionResult.SUCCESS;
-        if (!MatterConfig.CONFINEMENT_ENABLED.get()) return InteractionResult.FAIL;
-        if (!player.isShiftKeyDown()) {
-            player.sendOverlayMessage(Component.translatable("message.arcane_matter.confine_hint"));
-            return InteractionResult.SUCCESS;
-        }
-        if (!level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())) return InteractionResult.FAIL;
-        if (!player.getAbilities().instabuild) stack.shrink(1);
-        give(player, new ItemStack(ModItems.CONFINED_PORTAL.get()));
-        return InteractionResult.SUCCESS;
+    @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        return stack.is(ModItems.EMPTY_VESSEL.get()) ? InteractionResult.PASS : super.useItemOn(stack, state, level, pos, player, hand, hit);
     }
     private static void give(Player player, ItemStack stack) {
         if (!player.getInventory().add(stack) && !stack.isEmpty()) {
