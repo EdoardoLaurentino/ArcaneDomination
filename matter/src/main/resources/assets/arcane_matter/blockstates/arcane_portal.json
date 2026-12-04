@@ -1,27 +1,6 @@
 {
   "variants": {
-    "stability=1": {
-      "model": "arcane_matter:block/arcane_portal"
-    },
-    "stability=2": {
-      "model": "arcane_matter:block/arcane_portal"
-    },
-    "stability=3": {
-      "model": "arcane_matter:block/arcane_portal"
-    },
-    "stability=4": {
-      "model": "arcane_matter:block/arcane_portal"
-    },
-    "stability=5": {
-      "model": "arcane_matter:block/arcane_portal"
-    },
-    "stability=6": {
-      "model": "arcane_matter:block/arcane_portal"
-    },
-    "stability=7": {
-      "model": "arcane_matter:block/arcane_portal"
-    },
-    "stability=8": {
+    "": {
       "model": "arcane_matter:block/arcane_portal"
     }
   }
