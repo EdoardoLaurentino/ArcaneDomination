@@ -29,8 +29,8 @@ public final class MatterConfig {
     public static final ModConfigSpec.BooleanValue CONFINED_ENABLED = B.define("extractor.confinedPortal", true);
     public static final ModConfigSpec.BooleanValue WORLDGEN_ENABLED = B.define("worldgen.enabled", true);
     public static final ModConfigSpec.IntValue WORLDGEN_CHANCE = B.comment("Additional chance filter; baseline rarity remains in the placed feature datapack.").defineInRange("worldgen.additionalRarity", 1, 1, 10000);
-    public static final ModConfigSpec.IntValue WORLDGEN_MIN_Y = B.defineInRange("worldgen.minY", -48, -2048, 2048);
-    public static final ModConfigSpec.IntValue WORLDGEN_MAX_Y = B.defineInRange("worldgen.maxY", 48, -2048, 2048);
+    public static final ModConfigSpec.IntValue WORLDGEN_MIN_Y = B.defineInRange("worldgen.minY", -64, -2048, 2048);
+    public static final ModConfigSpec.IntValue WORLDGEN_MAX_Y = B.defineInRange("worldgen.maxY", 320, -2048, 2048);
     public static final ModConfigSpec.IntValue LOCATOR_MIN_Y = B.defineInRange("locator.minY", -64, -2048, 2048);
     public static final ModConfigSpec.IntValue LOCATOR_MAX_Y = B.defineInRange("locator.maxY", 320, -2048, 2048);
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ALLOWED_TAGS = B.comment("Item tags automatically accepted by the duplicator. No leading # required.")

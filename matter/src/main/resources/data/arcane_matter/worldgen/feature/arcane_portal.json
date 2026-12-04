@@ -1,21 +1,7 @@
 {
-  "type": "minecraft:ore",
-  "size": 1,
-  "discard_chance_on_air_exposure": 0,
-  "targets": [
-    {
-      "target": {
-        "predicate_type": "minecraft:tag_match",
-        "tag": "minecraft:stone_ore_replaceables"
-      },
-      "state": "arcane_matter:arcane_portal"
-    },
-    {
-      "target": {
-        "predicate_type": "minecraft:tag_match",
-        "tag": "minecraft:deepslate_ore_replaceables"
-      },
-      "state": "arcane_matter:arcane_portal"
-    }
-  ]
+  "type": "minecraft:simple_block",
+  "to_place": {
+    "type": "minecraft:simple",
+    "state": "arcane_matter:arcane_portal"
+  }
 }

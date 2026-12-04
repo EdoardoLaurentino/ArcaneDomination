@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
-  "features": "arcane_matter:arcane_portal",
-  "step": "underground_ores"
+  "features": [
+    "arcane_matter:arcane_portal",
+    "arcane_matter:arcane_portal_surface"
+  ],
+  "step": "vegetal_decoration"
 }
