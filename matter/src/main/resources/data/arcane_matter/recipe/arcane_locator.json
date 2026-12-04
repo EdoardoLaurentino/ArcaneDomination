@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IAI",
+    "ACA",
+    "IAI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "arcane_matter:arcane_locator",
+    "count": 1
+  }
+}

@@ -31,7 +31,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.NonNull;
 
-public final class ArcaneMachineBlockEntity extends BlockEntity implements ContentContainerBlock<PositionContent> {
+public final class ArcaneMachineBlockEntity extends BlockEntity implements ContentContainerBlock<PositionContent>, com.arcanedomination.core.common.magic.ArcaneInspectable {
     public static final int CAPACITY = 20000;
     public static final TagKey<Item> DUPLICABLE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "duplicable_ores"));
     public static final TagKey<Item> RARE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "rare_ores"));
@@ -72,6 +72,9 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     }
     public int energyCost() { return extractor() ? 400 : 2000 * essenceCost(); }
     public int cycleTicks() { return extractor() ? 400 : 200; }
+    @Override public Component arcaneInspection(BlockState state) {
+        return Component.translatable("message.arcane_matter.inspect_machine", getDisplayName(), energy(), CAPACITY, progress()*100/cycleTicks());
+    }
     public int progress() { return progress; }
     public int energy() { return battery.getAmountAsInt(); }
     public SimpleEnergyHandler battery() { return battery; }

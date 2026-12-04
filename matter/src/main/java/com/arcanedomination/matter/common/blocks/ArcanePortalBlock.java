@@ -15,12 +15,15 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class ArcanePortalBlock extends Block {
+public final class ArcanePortalBlock extends Block implements com.arcanedomination.core.common.magic.ArcaneInspectable {
     public static final int MAX_STABILITY = 8;
     public static final IntegerProperty STABILITY = IntegerProperty.create("stability", 1, MAX_STABILITY);
     public ArcanePortalBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(STABILITY, MAX_STABILITY));
+    }
+    @Override public Component arcaneInspection(BlockState state) {
+        return Component.translatable("message.arcane_matter.inspect_portal", state.getValue(STABILITY), MAX_STABILITY);
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(STABILITY);

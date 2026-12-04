@@ -6,6 +6,7 @@ import net.neoforged.fml.common.Mod;
 public final class ArcaneCore {
     public ArcaneCore(IEventBus modBus) {
         CreativeGeneratorRegistry.init();
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.core.common.magic.GoggleInspection::onPlayerTick);
         modBus.addListener(CreativeGeneratorRegistry::registerCapabilities);
     }
 }
