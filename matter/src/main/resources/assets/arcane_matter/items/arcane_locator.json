@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/ender_eye"
+    "model": "arcane_matter:item/arcane_locator"
   }
 }

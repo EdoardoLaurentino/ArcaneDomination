@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "arcane_core:block/structural_frame",
+    "down": "arcane_core:block/mineral_casing",
+    "up": "arcane_core:block/creative_generator",
+    "north": "arcane_core:block/connection_port",
+    "south": "arcane_core:block/creative_generator",
+    "east": "arcane_core:block/connection_port",
+    "west": "arcane_core:block/connection_port"
+  }
+}

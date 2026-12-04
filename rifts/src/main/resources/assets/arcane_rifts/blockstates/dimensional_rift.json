@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"minecraft:block/crying_obsidian"}}}
+{
+  "variants": {
+    "": {
+      "model": "arcane_rifts:block/dimensional_rift"
+    }
+  }
+}

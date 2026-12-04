@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"minecraft:block/crying_obsidian"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "arcane_rifts:block/dimensional_rift"
+  }
+}

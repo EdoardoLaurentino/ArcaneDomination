@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "arcane_matter:block/structural_frame",
+    "down": "arcane_matter:block/mineral_casing",
+    "up": "arcane_matter:block/ritual_pillar_7",
+    "north": "arcane_matter:block/ritual_pillar_7",
+    "south": "arcane_matter:block/ritual_pillar_7",
+    "east": "arcane_matter:block/ritual_pillar_7",
+    "west": "arcane_matter:block/ritual_pillar_7"
+  }
+}

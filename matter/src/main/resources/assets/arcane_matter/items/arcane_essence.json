@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/amethyst_shard"
+    "model": "arcane_matter:item/arcane_essence"
   }
 }

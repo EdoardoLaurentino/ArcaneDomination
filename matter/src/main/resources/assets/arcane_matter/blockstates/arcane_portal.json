@@ -1,28 +1,28 @@
 {
   "variants": {
     "stability=1": {
-      "model": "minecraft:block/crying_obsidian"
+      "model": "arcane_matter:block/arcane_portal"
     },
     "stability=2": {
-      "model": "minecraft:block/crying_obsidian"
+      "model": "arcane_matter:block/arcane_portal"
     },
     "stability=3": {
-      "model": "minecraft:block/crying_obsidian"
+      "model": "arcane_matter:block/arcane_portal"
     },
     "stability=4": {
-      "model": "minecraft:block/crying_obsidian"
+      "model": "arcane_matter:block/arcane_portal"
     },
     "stability=5": {
-      "model": "minecraft:block/crying_obsidian"
+      "model": "arcane_matter:block/arcane_portal"
     },
     "stability=6": {
-      "model": "minecraft:block/crying_obsidian"
+      "model": "arcane_matter:block/arcane_portal"
     },
     "stability=7": {
-      "model": "minecraft:block/crying_obsidian"
+      "model": "arcane_matter:block/arcane_portal"
     },
     "stability=8": {
-      "model": "minecraft:block/crying_obsidian"
+      "model": "arcane_matter:block/arcane_portal"
     }
   }
 }

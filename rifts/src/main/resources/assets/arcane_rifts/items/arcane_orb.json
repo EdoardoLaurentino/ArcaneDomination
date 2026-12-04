@@ -1,1 +1,6 @@
-{"model":{"type":"minecraft:model","model":"minecraft:item/ender_pearl"}}
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "arcane_rifts:item/arcane_orb"
+  }
+}
