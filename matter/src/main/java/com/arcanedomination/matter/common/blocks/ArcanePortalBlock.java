@@ -29,21 +29,21 @@ public final class ArcanePortalBlock extends Block {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         int remaining = state.getValue(STABILITY);
         if (player.isShiftKeyDown()) {
-            player.displayClientMessage(Component.translatable("message.arcane_matter.stability", remaining, MAX_STABILITY), true);
+            player.sendOverlayMessage(Component.translatable("message.arcane_matter.stability", remaining, MAX_STABILITY));
             return InteractionResult.SUCCESS;
         }
         // Server only; one unit per deliberate interaction, no automated tick.
         if (remaining == 1) level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         else level.setBlockAndUpdate(pos, state.setValue(STABILITY, remaining - 1));
         give(player, new ItemStack(ModItems.ARCANE_ESSENCE.get()));
-        player.displayClientMessage(Component.translatable("message.arcane_matter.stability", remaining - 1, MAX_STABILITY), true);
+        player.sendOverlayMessage(Component.translatable("message.arcane_matter.stability", remaining - 1, MAX_STABILITY));
         return InteractionResult.SUCCESS;
     }
     @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(ModItems.EMPTY_VESSEL.get())) return InteractionResult.PASS;
         if (level.isClientSide()) return InteractionResult.SUCCESS;
         if (!player.isShiftKeyDown()) {
-            player.displayClientMessage(Component.translatable("message.arcane_matter.confine_hint"), true);
+            player.sendOverlayMessage(Component.translatable("message.arcane_matter.confine_hint"));
             return InteractionResult.SUCCESS;
         }
         if (!level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState())) return InteractionResult.FAIL;
