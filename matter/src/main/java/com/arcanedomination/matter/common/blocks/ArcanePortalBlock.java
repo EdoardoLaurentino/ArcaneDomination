@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class ArcanePortalBlock extends Block implements com.arcanedomination.core.common.magic.ArcaneInspectable {
-    public static final int MAX_STABILITY = 8;
+    public static final int MAX_STABILITY = 128;
     public static final IntegerProperty STABILITY = IntegerProperty.create("stability", 1, MAX_STABILITY);
     public ArcanePortalBlock(Properties properties) {
         super(properties);

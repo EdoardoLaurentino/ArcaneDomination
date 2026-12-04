@@ -12,11 +12,11 @@ import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import java.util.Optional;
 
 public final class ArcaneMachineMenu extends AbstractModContainerMenu<ArcaneMachineBlockEntity> {
-    private final DataSlot progress = DataSlot.standalone(), energy = DataSlot.standalone(), cost = DataSlot.standalone(), essence = DataSlot.standalone();
+    private final DataSlot progress = DataSlot.standalone(), energy = DataSlot.standalone(), cost = DataSlot.standalone(), essence = DataSlot.standalone(), capacityLow = DataSlot.standalone(), capacityHigh = DataSlot.standalone(), energyHigh = DataSlot.standalone(), costHigh = DataSlot.standalone();
     public ArcaneMachineMenu(int id, Inventory inv, Optional<PositionContent> content) { this(id, inv, PositionContent.getOrNull(content, inv.player.level(), ArcaneMachineBlockEntity.class)); }
     public ArcaneMachineMenu(int id, Inventory inv, ArcaneMachineBlockEntity machine) {
         super(ModMenuTypes.ARCANE_MACHINE.get(), id, inv, machine);
-        addDataSlot(progress); addDataSlot(energy); addDataSlot(cost); addDataSlot(essence);
+        addDataSlot(progress); addDataSlot(energy); addDataSlot(cost); addDataSlot(essence); addDataSlot(capacityLow); addDataSlot(capacityHigh); addDataSlot(energyHigh); addDataSlot(costHigh);
     }
     @Override protected void addMenuSlots() {
         var items = entity.items();
@@ -33,13 +33,14 @@ public final class ArcaneMachineMenu extends AbstractModContainerMenu<ArcaneMach
     }
     @Override public void broadcastChanges() {
         if (entity != null && !player.level().isClientSide()) {
-            progress.set(entity.progress()*100/entity.cycleTicks()); energy.set(entity.energy()); cost.set(entity.energyCost()); essence.set(entity.essenceCost());
+            progress.set(Math.min(100, entity.progress()*100/entity.cycleTicks())); energy.set(entity.energy() & 65535); energyHigh.set(entity.energy() >>> 16); cost.set(entity.energyCost() & 65535); costHigh.set(entity.energyCost() >>> 16); essence.set(entity.essenceCost()); capacityLow.set(entity.capacity() & 65535); capacityHigh.set(entity.capacity() >>> 16);
         }
         super.broadcastChanges();
     }
     public int progress() { return progress.get(); }
-    public int energy() { return energy.get(); }
-    public int cost() { return cost.get(); }
+    public int energy() { return (energyHigh.get() << 16) | (energy.get() & 65535); }
+    public int cost() { return (costHigh.get() << 16) | (cost.get() & 65535); }
+    public int capacity() { return Math.max(1, (capacityHigh.get() << 16) | (capacityLow.get() & 65535)); }
     public int essence() { return essence.get(); }
     public boolean extractor() { return entity != null && entity.extractor(); }
     @Override protected int getContainerInputEnd() { return 2; }

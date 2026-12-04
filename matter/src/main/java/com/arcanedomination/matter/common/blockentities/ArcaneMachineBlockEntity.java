@@ -33,12 +33,12 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.NonNull;
 
 public final class ArcaneMachineBlockEntity extends BlockEntity implements ContentContainerBlock<PositionContent>, com.arcanedomination.core.common.magic.ArcaneInspectable {
-    public static final int CAPACITY = 20000;
     public static final TagKey<Item> DUPLICABLE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "duplicable_ores"));
     public static final TagKey<Item> RARE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "rare_ores"));
     public static final TagKey<Item> MEDIUM = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "medium_ores"));
     private int progress;
-    private final SimpleEnergyHandler battery = new SimpleEnergyHandler(CAPACITY) {
+    private long lastCycleTick = Long.MIN_VALUE;
+    private final SimpleEnergyHandler battery = new SimpleEnergyHandler(capacityForState()) {
         @Override protected void onEnergyChanged(int previousAmount) {
             super.onEnergyChanged(previousAmount);
             ArcaneMachineBlockEntity.this.setChanged();
@@ -60,6 +60,13 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public ArcaneMachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntityTypes.ARCANE_MACHINE.get(), pos, state);
     }
+    private int capacityForState() {
+        // Client instances may be created before server config synchronization.
+        if (!MatterConfig.SPEC.isLoaded()) return 20000;
+        return extractor() ? MatterConfig.EXTRACTOR_CAPACITY.get() : MatterConfig.DUPLICATOR_CAPACITY.get();
+    }
+    private final int configuredCapacity = capacityForState();
+    public int capacity() { return configuredCapacity; }
     public boolean extractor() { return getBlockState().getBlock() instanceof ArcaneMachineBlock machine && machine.extractor(); }
     public static boolean allowedOre(ItemStack stack) {
         return stack.is(DUPLICABLE) && !stack.is(ModItems.ARCANE_ESSENCE.get()) &&
@@ -74,7 +81,7 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public int energyCost() { return extractor() ? MatterConfig.EXTRACTOR_FE.get() : MatterConfig.DUPLICATOR_FE.get() * essenceCost(); }
     public int cycleTicks() { return extractor() ? MatterConfig.EXTRACTOR_TICKS.get() : MatterConfig.DUPLICATOR_TICKS.get(); }
     @Override public Component arcaneInspection(BlockState state) {
-        return Component.translatable("message.arcane_matter.inspect_machine", getDisplayName(), energy(), CAPACITY, Math.min(100, progress()*100/cycleTicks()));
+        return Component.translatable("message.arcane_matter.inspect_machine", getDisplayName(), energy(), capacity(), Math.min(100, progress()*100/cycleTicks()));
     }
     public int progress() { return progress; }
     public int energy() { return battery.getAmountAsInt(); }
@@ -92,7 +99,7 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         if (level == null || level.isClientSide()) return;
         if (!(extractor() ? MatterConfig.EXTRACTOR_ENABLED.get() : MatterConfig.DUPLICATOR_ENABLED.get())) return;
         var source = items.getResource(0);
-        boolean contained = !source.isEmpty() && validPrimary(source.toStack(1));
+        boolean contained = !source.isEmpty() && validPrimary(source.toStack(1)) && (!extractor() || MatterConfig.CONFINED_ENABLED.get());
         BlockPos naturalPortal = extractor() && !contained && MatterConfig.ADJACENT_ENABLED.get() ? adjacentPortal() : null;
         if (!contained && naturalPortal == null) {
             if (progress != 0) { progress = 0; setChanged(); }
@@ -101,6 +108,9 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         int essence = essenceCost(), fe = energyCost();
         if (battery.getAmountAsInt() < fe || (!extractor() && (items.getResource(1).isEmpty() ||
                 !items.getResource(1).toStack(1).is(ModItems.ARCANE_ESSENCE.get()) || items.getAmountAsInt(1) < essence))) return;
+        long now = level.getGameTime();
+        if (lastCycleTick == now) return;
+        lastCycleTick = now;
         if (progress < cycleTicks()) { progress++; if (progress % 20 == 0) setChanged(); }
         if (progress < cycleTicks()) return;
         var result = extractor() ? ItemResource.of(new ItemStack(ModItems.ARCANE_ESSENCE.get())) : source;

@@ -21,6 +21,9 @@
       }
     },
     {
+      "type": "arcane_matter:portal_config"
+    },
+    {
       "type": "minecraft:biome"
     }
   ]

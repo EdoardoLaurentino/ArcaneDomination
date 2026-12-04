@@ -16,14 +16,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class CreativeGeneratorBlockEntity extends BlockEntity {
-    public static final int CAPACITY = 1_000_000;
-    private final SimpleEnergyHandler battery = new SimpleEnergyHandler(CAPACITY);
+    private final int capacity = CommonsConfig.SPEC.isLoaded() ? CommonsConfig.GENERATOR_CAPACITY.get() : 1_000_000;
+    private final SimpleEnergyHandler battery = new SimpleEnergyHandler(capacity);
     private final List<BlockCapabilityCache<EnergyHandler, Direction>> neighbors = new ArrayList<>(6);
 
     public CreativeGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(CreativeGeneratorRegistry.GENERATOR_ENTITY.get(), pos, state);
     }
-    public EnergyHandler energy() { return battery; }
+    public EnergyHandler energy() { return CommonsConfig.SPEC.isLoaded() && CommonsConfig.GENERATOR_ENABLED.get() ? battery : null; }
 
     @Override public void onLoad() {
         super.onLoad();
@@ -38,7 +38,7 @@ public final class CreativeGeneratorBlockEntity extends BlockEntity {
 
     public void tick() {
         if (!(level instanceof ServerLevel) || !CommonsConfig.GENERATOR_ENABLED.get()) return;
-        int missing = CAPACITY - battery.getAmountAsInt();
+        int missing = capacity - battery.getAmountAsInt();
         if (missing > 0) {
             try (Transaction tx = Transaction.openRoot()) {
                 battery.insert(missing, tx);

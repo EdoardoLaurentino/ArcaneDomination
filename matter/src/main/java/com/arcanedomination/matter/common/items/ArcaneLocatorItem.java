@@ -32,7 +32,7 @@ public final class ArcaneLocatorItem extends Item {
                         long dx = x-origin.getX(), dz = z-origin.getZ();
                         long horizontal = dx*dx+dz*dz;
                         if (horizontal > RADIUS*RADIUS || horizontal >= bestDistance) continue;
-                        for (int y = -48; y <= 48; y++) {
+                        for (int y = Math.max(server.getMinY(), MatterConfig.LOCATOR_MIN_Y.get()); y <= Math.min(server.getMaxY(), MatterConfig.LOCATOR_MAX_Y.get()); y++) {
                             long dy = y-origin.getY(), distance = horizontal+dy*dy;
                             if (distance >= bestDistance) continue;
                             if (chunk.getBlockState(cursor.set(x,y,z)).is(ModBlocks.ARCANE_PORTAL.get())) {

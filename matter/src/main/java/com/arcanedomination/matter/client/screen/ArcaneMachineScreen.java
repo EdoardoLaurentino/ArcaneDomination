@@ -14,13 +14,13 @@ public final class ArcaneMachineScreen extends AbstractContainerScreen<ArcaneMac
         rect(g,0,0,176,176,0xff78658f); rect(g,2,2,172,172,0xff352943);
         slot(g,28,35); if(!menu.extractor()) slot(g,28,58); slot(g,130,45);
         rect(g,55,47,63,8,0xff211b30); rect(g,55,47,63*menu.progress()/100,8,0xffb49aff);
-        rect(g,8,22,160,6,0xff211b30); rect(g,8,22,160*menu.energy()/ArcaneMachineBlockEntity.CAPACITY,6,0xffedb448);
+        rect(g,8,22,160,6,0xff211b30); rect(g,8,22,(int)Math.min(160,160L*menu.energy()/menu.capacity()),6,0xffedb448);
         for(int i=0;i<3;i++) for(int k=0;k<9;k++) slot(g,8+k*18,94+i*18);
         for(int k=0;k<9;k++) slot(g,8+k*18,152);
     }
     @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my) {
         g.text(font,menu.extractor()?"Arcane Extractor":"Arcane Duplicator",8,5,0xffe6d3ff,false);
-        g.text(font,menu.energy()+"/20000 FE",8,13,0xffe6d3ff,false);
+        g.text(font,menu.energy()+"/"+menu.capacity()+" FE",8,13,0xffe6d3ff,false);
         g.text(font,menu.extractor()?"Portal":"Ore",8,menu.extractor()?55:35,0xffe6d3ff,false);
         if(!menu.extractor()) g.text(font,"Fuel",8,58,0xffe6d3ff,false);
         g.text(font,menu.progress()+"%",73,35,0xffe6d3ff,false);
