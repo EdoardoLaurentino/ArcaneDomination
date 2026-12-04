@@ -445,7 +445,7 @@ def generate_models_and_blockstates() -> None:
     pillar_variants = {f"color={state}": {"model": f"arcane_matter:block/ritual_pillar_{state}"} for state in range(9)}
     write_json(matter_root / "src/main/resources/assets/arcane_matter/blockstates/ritual_pillar.json", {"variants": pillar_variants})
 
-    portal_variants = {f"stability={state}": {"model": "arcane_matter:block/arcane_portal"} for state in range(1, 9)}
+    portal_variants = {"": {"model": "arcane_matter:block/arcane_portal"}}
     write_json(matter_root / "src/main/resources/assets/arcane_matter/blockstates/arcane_portal.json", {"variants": portal_variants})
 
     # Item definitions point to dedicated 16x16 sprites/models.
@@ -461,7 +461,9 @@ def generate_models_and_blockstates() -> None:
         root = roots[module]
         namespace = namespaces[module]
         for name in names:
-            if name in ("arcane_extractor", "arcane_duplicator", "creative_generator", "ritual_pillar"):
+            if name == "ritual_pillar":
+                model = "arcane_matter:block/ritual_pillar_0"
+            elif name in ("arcane_extractor", "arcane_duplicator", "creative_generator"):
                 model = f"{namespace}:block/{name}"
             elif name == "dimensional_rift":
                 model = "arcane_rifts:block/dimensional_rift"
