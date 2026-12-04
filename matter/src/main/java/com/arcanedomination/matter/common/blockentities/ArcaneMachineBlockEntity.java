@@ -8,6 +8,9 @@ import com.arcanedomination.matter.common.menus.ArcaneMachineMenu;
 import com.arcanedomination.matter.common.registries.minecraft.ModBlockEntityTypes;
 import com.arcanedomination.matter.common.registries.minecraft.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+import com.arcanedomination.matter.common.blocks.ArcanePortalBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -47,6 +50,8 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         }
         @Override public boolean isValid(int index, ItemResource resource) {
             if (resource.isEmpty()) return false;
+            // Internal insertOutput uses this validator too; public insertion and GUI still reject output slots.
+            if (index == 2) return extractor() ? resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get()) : allowedOre(resource.toStack(1));
             return index == 0 ? validPrimary(resource.toStack(1)) :
                 index == 1 && !extractor() && resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get());
         }
@@ -71,10 +76,20 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public int energy() { return battery.getAmountAsInt(); }
     public SimpleEnergyHandler battery() { return battery; }
     public IOResourceHandler items() { return items; }
+    private BlockPos adjacentPortal() {
+        if (level == null) return null;
+        for (Direction side : Direction.values()) {
+            BlockPos pos = worldPosition.relative(side);
+            if (level.hasChunkAt(pos) && level.getBlockState(pos).getBlock() instanceof ArcanePortalBlock) return pos;
+        }
+        return null;
+    }
     public void tick() {
         if (level == null || level.isClientSide()) return;
         var source = items.getResource(0);
-        if (source.isEmpty() || !validPrimary(source.toStack(1))) {
+        boolean contained = !source.isEmpty() && validPrimary(source.toStack(1));
+        BlockPos naturalPortal = extractor() && !contained ? adjacentPortal() : null;
+        if (!contained && naturalPortal == null) {
             if (progress != 0) { progress = 0; setChanged(); }
             return;
         }
@@ -91,6 +106,13 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
             }
             if (battery.extract(fe, tx) != fe) return;
             if (items.insertOutput(result, extractor() ? 1 : 2, tx) != (extractor() ? 1 : 2)) return;
+            if (naturalPortal != null) {
+                BlockState portal = level.getBlockState(naturalPortal);
+                if (!(portal.getBlock() instanceof ArcanePortalBlock)) return;
+                int stability = portal.getValue(ArcanePortalBlock.STABILITY);
+                BlockState next = stability == 1 ? Blocks.AIR.defaultBlockState() : portal.setValue(ArcanePortalBlock.STABILITY, stability - 1);
+                if (!level.setBlockAndUpdate(naturalPortal, next)) return;
+            }
             tx.commit();
         }
         progress = 0;

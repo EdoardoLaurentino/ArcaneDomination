@@ -21,7 +21,7 @@ public final class ArcaneMachineScreen extends AbstractContainerScreen<ArcaneMac
     @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my) {
         g.text(font,menu.extractor()?"Arcane Extractor":"Arcane Duplicator",8,5,0xffe6d3ff,false);
         g.text(font,menu.energy()+"/20000 FE",8,13,0xffe6d3ff,false);
-        g.text(font,menu.extractor()?"Portal":"Ore",8,35,0xffe6d3ff,false);
+        g.text(font,menu.extractor()?"Portal":"Ore",8,menu.extractor()?55:35,0xffe6d3ff,false);
         if(!menu.extractor()) g.text(font,"Fuel",8,58,0xffe6d3ff,false);
         g.text(font,menu.progress()+"%",73,35,0xffe6d3ff,false);
         g.text(font,"Cost: "+menu.cost()+" FE / "+menu.essence()+" essence",8,78,0xffe6d3ff,false);
