@@ -1,0 +1,47 @@
+package com.arcanedomination.core.common.registries;
+
+import com.arcanedomination.core.common.blocks.CreativeGeneratorBlock;
+import com.arcanedomination.core.common.blockentities.CreativeGeneratorBlockEntity;
+import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistries;
+import com.teamresourceful.resourcefullib.common.registry.ResourcefulRegistry;
+import com.teamresourceful.resourcefullib.common.registry.RegistryEntry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+
+public final class CreativeGeneratorRegistry {
+    private static final String MOD_ID = "arcane_core";
+    private static final Identifier ID = Identifier.fromNamespaceAndPath(MOD_ID, "creative_generator");
+    public static final ResourcefulRegistry<Block> BLOCKS = ResourcefulRegistries.createForBlocks(MOD_ID);
+    public static final ResourcefulRegistry<Item> ITEMS = ResourcefulRegistries.createForItems(MOD_ID);
+    public static final ResourcefulRegistry<BlockEntityType<?>> BLOCK_ENTITIES = RegistryHelper.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, MOD_ID);
+    public static final ResourcefulRegistry<CreativeModeTab> TABS = RegistryHelper.create(BuiltInRegistries.CREATIVE_MODE_TAB, MOD_ID);
+    public static final RegistryEntry<Block> GENERATOR = BLOCKS.register("creative_generator", () ->
+        new CreativeGeneratorBlock(BlockBehaviour.Properties.of().strength(3).lightLevel(state -> 12)
+            .setId(ResourceKey.create(Registries.BLOCK, ID))));
+    public static final RegistryEntry<Item> GENERATOR_ITEM = ITEMS.register("creative_generator", () ->
+        new BlockItem(GENERATOR.get(), new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ID)).useBlockDescriptionPrefix()));
+    public static final RegistryEntry<BlockEntityType<CreativeGeneratorBlockEntity>> GENERATOR_ENTITY = BLOCK_ENTITIES.register("creative_generator", () ->
+        new BlockEntityType<>(CreativeGeneratorBlockEntity::new, GENERATOR.get()));
+    public static final RegistryEntry<CreativeModeTab> COMMONS = TABS.register("commons", () ->
+        CreativeModeTab.builder().title(Component.translatable("itemGroup.arcane_core.commons"))
+            .icon(() -> GENERATOR_ITEM.get().getDefaultInstance())
+            .displayItems((parameters, output) -> output.accept(GENERATOR_ITEM.get())).build());
+    public static void init() {
+        BLOCKS.init(); ITEMS.init(); BLOCK_ENTITIES.init(); TABS.init();
+    }
+    public static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, GENERATOR_ENTITY.get(), (generator, side) -> generator.energy());
+    }
+    private CreativeGeneratorRegistry() {}
+}
