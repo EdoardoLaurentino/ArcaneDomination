@@ -2,6 +2,7 @@ package com.arcanedomination.matter.common.blockentities;
 
 import com.arcanedomination.core.common.blockentities.base.ContentContainerBlock;
 import com.arcanedomination.matter.config.MatterConfig;
+import com.arcanedomination.matter.config.MaterialRules;
 import com.arcanedomination.core.common.blockentities.base.IOResourceHandler;
 import com.arcanedomination.core.common.menus.content.PositionContent;
 import com.arcanedomination.matter.common.blocks.ArcaneMachineBlock;
@@ -69,14 +70,13 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public int capacity() { return configuredCapacity; }
     public boolean extractor() { return getBlockState().getBlock() instanceof ArcaneMachineBlock machine && machine.extractor(); }
     public static boolean allowedOre(ItemStack stack) {
-        return stack.is(DUPLICABLE) && !stack.is(ModItems.ARCANE_ESSENCE.get()) &&
-            !stack.is(ModItems.CONFINED_PORTAL.get()) && !stack.is(ModItems.EMPTY_VESSEL.get());
+        return MaterialRules.allowed(stack);
     }
     public boolean validPrimary(ItemStack stack) { return extractor() ? stack.is(ModItems.CONFINED_PORTAL.get()) : allowedOre(stack); }
     public int essenceCost() {
         if (extractor() || items.getResource(0).isEmpty()) return 0;
         ItemStack stack = items.getResource(0).toStack(1);
-        return stack.is(RARE) ? MatterConfig.RARE_COST.get() : stack.is(MEDIUM) ? MatterConfig.MEDIUM_COST.get() : MatterConfig.COMMON_COST.get();
+        return MaterialRules.essenceCost(stack, stack.is(RARE) ? MatterConfig.RARE_COST.get() : stack.is(MEDIUM) ? MatterConfig.MEDIUM_COST.get() : MatterConfig.COMMON_COST.get());
     }
     public int energyCost() { return extractor() ? MatterConfig.EXTRACTOR_FE.get() : MatterConfig.DUPLICATOR_FE.get() * essenceCost(); }
     public int cycleTicks() { return extractor() ? MatterConfig.EXTRACTOR_TICKS.get() : MatterConfig.DUPLICATOR_TICKS.get(); }

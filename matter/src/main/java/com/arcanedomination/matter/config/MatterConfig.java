@@ -1,6 +1,7 @@
 package com.arcanedomination.matter.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
+import java.util.List;
 
 public final class MatterConfig {
     private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
@@ -32,6 +33,14 @@ public final class MatterConfig {
     public static final ModConfigSpec.IntValue WORLDGEN_MAX_Y = B.defineInRange("worldgen.maxY", 48, -2048, 2048);
     public static final ModConfigSpec.IntValue LOCATOR_MIN_Y = B.defineInRange("locator.minY", -64, -2048, 2048);
     public static final ModConfigSpec.IntValue LOCATOR_MAX_Y = B.defineInRange("locator.maxY", 320, -2048, 2048);
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ALLOWED_TAGS = B.comment("Item tags automatically accepted by the duplicator. No leading # required.")
+        .defineListAllowEmpty("duplicator.materials.allowedTags", List.of("arcane_matter:duplicable_ores", "c:ores", "c:ingots"), () -> "c:ingots", MaterialRules::validId);
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> WHITELIST = B.comment("Additional item IDs. Missing mods are safe.")
+        .defineListAllowEmpty("duplicator.materials.whitelist", List.<String>of(), () -> "minecraft:iron_ingot", MaterialRules::validId);
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> BLACKLIST = B.comment("Excluded item IDs; overrides whitelist and allowed tags.")
+        .defineListAllowEmpty("duplicator.materials.blacklist", List.of("minecraft:netherite_ingot"), () -> "minecraft:netherite_ingot", MaterialRules::validId);
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> CUSTOM_COSTS = B.comment("Entries use namespace:item=cost, with cost between 1 and 64. Last entry wins; does not whitelist items.")
+        .defineListAllowEmpty("duplicator.materials.customEssenceCosts", List.<String>of(), () -> "minecraft:gold_ingot=3", MaterialRules::validCost);
     public static final ModConfigSpec SPEC = B.build();
     private MatterConfig() {}
 }

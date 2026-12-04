@@ -1,8 +1,18 @@
 # Configuration standard
-Each module registers an independent NeoForge SERVER TOML config. Restart the world/server after changing values, especially capacities. Recipes and material lists use datapacks.
+Each module registers an independent NeoForge SERVER TOML config. Restart the world/server after changing values, especially capacities. Recipes use datapacks; duplicator material rules can be edited directly in TOML.
 
 - Commons: goggles range, enabled, update interval; creative generator capacity, output and enabled.
 - Matter: portal usable stability (1–128; default 8), manual output, confinement, adjacent and confined extraction, machine toggles, capacities, costs, cycle lengths, output counts, rarity-tier essence costs, locator radius/cooldown and vertical range. Worldgen enabled, additional rarity and vertical filter are configurable. The baseline placed feature still controls placement and biome/dimension eligibility; use datapacks to expand its vertical range or change baseline rarity. The filter only narrows candidate positions. Existing portals keep their saved state; default state is 128 and usable stability is capped by config when first consumed. Changing config does not regenerate chunks. Existing stored energy may need adjustment when lowering capacity; test on a backup. Machine costs above capacity prevent operation. GUI sends large FE values in two 16-bit slots. A machine advances at most once per world tick.
 - Rifts and Knowledge: reserved specs; no gameplay yet. Add actual settings alongside their implementations, not fictitious controls.
 
-Worldgen paths: data/arcane_matter/worldgen/placed_feature/arcane_portal.json, worldgen/feature/arcane_portal.json and neoforge/biome_modifier/arcane_portal.json. Item eligibility and rarity: item tags. Compile and runtime verification required.
+Worldgen paths: data/arcane_matter/worldgen/placed_feature/arcane_portal.json, worldgen/feature/arcane_portal.json and neoforge/biome_modifier/arcane_portal.json. Item eligibility: TOML lists and item tags; default rarity tiers remain item tags. Compile and runtime verification required.
+
+## Duplicator material rules
+```toml
+[duplicator.materials]
+allowedTags = ["arcane_matter:duplicable_ores", "c:ores", "c:ingots"]
+whitelist = ["mekanism:ingot_osmium", "thermal:invar_ingot"]
+blacklist = ["minecraft:netherite_ingot"]
+customEssenceCosts = ["mekanism:ingot_osmium=3", "thermal:invar_ingot=5", "minecraft:diamond=8"]
+```
+The lists may be empty. Whitelist and costs are empty by default. Blacklist overrides whitelist and tags. All four Arcane Domination namespaces are intrinsically excluded. Costs do not grant eligibility; for example diamond must also be whitelisted or included in an accepted tag. Missing item IDs/tags are harmless. Custom costs are validated between 1 and 64; last matching entry wins. A cost that exceeds machine energy capacity prevents production. Restart the world/server after editing. No GUI or additional mod dependency.
