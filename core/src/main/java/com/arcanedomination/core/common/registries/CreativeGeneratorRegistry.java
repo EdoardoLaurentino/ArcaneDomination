@@ -34,12 +34,14 @@ public final class CreativeGeneratorRegistry {
     public static final RegistryEntry<Item> GOGGLES = ITEMS.register("arcane_goggles", () ->
         new Item(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID,"arcane_goggles")))
             .stacksTo(1).equippable(net.minecraft.world.entity.EquipmentSlot.HEAD)));
+    public static final RegistryEntry<Item> CODEX = ITEMS.register("codex_arcana", () ->
+        new com.arcanedomination.core.common.codex.CodexItem(new Item.Properties().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID,"codex_arcana"))).stacksTo(1)));
     public static final RegistryEntry<BlockEntityType<CreativeGeneratorBlockEntity>> GENERATOR_ENTITY = BLOCK_ENTITIES.register("creative_generator", () ->
         new BlockEntityType<>(CreativeGeneratorBlockEntity::new, GENERATOR.get()));
     public static final RegistryEntry<CreativeModeTab> COMMONS = TABS.register("commons", () ->
         CreativeModeTab.builder().title(Component.translatable("itemGroup.arcane_core.commons"))
             .icon(() -> GENERATOR_ITEM.get().getDefaultInstance())
-            .displayItems((parameters, output) -> { output.accept(GENERATOR_ITEM.get()); output.accept(GOGGLES.get()); }).build());
+            .displayItems((parameters, output) -> { output.accept(GENERATOR_ITEM.get()); output.accept(GOGGLES.get()); output.accept(CODEX.get()); }).build());
     public static void init() {
         BLOCKS.init(); ITEMS.init(); BLOCK_ENTITIES.init(); TABS.init();
     }

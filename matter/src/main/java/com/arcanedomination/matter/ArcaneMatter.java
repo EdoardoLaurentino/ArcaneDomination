@@ -9,6 +9,7 @@ public final class ArcaneMatter {
         modBus.addListener(this::registerCapabilities);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.matter.common.ritual.ConfinementRitual::onTick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.matter.common.ritual.ConfinementRitual::onLogout);
+        com.arcanedomination.core.common.codex.CodexRegistry.register("10_matter",ArcaneMatter.class,"/assets/arcane_matter/codex/matter.json",com.arcanedomination.matter.common.codex.MatterCodex::values);
         ModBlocks.BLOCKS.init();
         ModItems.ITEMS.init();
         ModBlockEntityTypes.BLOCK_ENTITY_TYPES.init();

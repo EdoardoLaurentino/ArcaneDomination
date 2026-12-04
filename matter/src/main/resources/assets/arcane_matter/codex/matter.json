@@ -1,0 +1,112 @@
+{
+  "title": "codex.arcane_matter.title",
+  "pages": [
+    {
+      "title": "codex.arcane_matter.portal",
+      "paragraphs": [
+        "codex.arcane_matter.portal.body"
+      ],
+      "icons": [
+        {
+          "item": "arcane_matter:arcane_essence",
+          "count": "1"
+        }
+      ]
+    },
+    {
+      "title": "codex.arcane_matter.locator",
+      "paragraphs": [
+        "codex.arcane_matter.locator.body"
+      ],
+      "icons": [
+        {
+          "item": "arcane_matter:arcane_locator",
+          "count": "1"
+        }
+      ]
+    },
+    {
+      "title": "codex.arcane_matter.ritual",
+      "paragraphs": [
+        "codex.arcane_matter.ritual.body"
+      ],
+      "icons": [
+        {
+          "item": "arcane_matter:ritual_pillar",
+          "count": "4"
+        },
+        {
+          "item": "arcane_matter:empty_vessel",
+          "count": "1"
+        }
+      ]
+    },
+    {
+      "title": "codex.arcane_matter.sacrifices",
+      "paragraphs": [
+        "codex.arcane_matter.sacrifices.body"
+      ],
+      "icons": [
+        {
+          "item": "${matterItem}",
+          "count": "${matterCount}"
+        },
+        {
+          "item": "${energyItem}",
+          "count": "${energyCount}"
+        },
+        {
+          "item": "${essenceItem}",
+          "count": "${essenceCount}"
+        },
+        {
+          "item": "${lifeItem}",
+          "count": "${lifeCount}"
+        }
+      ]
+    },
+    {
+      "title": "codex.arcane_matter.extract",
+      "paragraphs": [
+        "codex.arcane_matter.extract.body"
+      ],
+      "icons": [
+        {
+          "item": "arcane_matter:arcane_extractor",
+          "count": "1"
+        },
+        {
+          "item": "arcane_matter:confined_portal",
+          "count": "1"
+        },
+        {
+          "item": "arcane_matter:arcane_essence",
+          "count": "${extractOutput}"
+        }
+      ]
+    },
+    {
+      "title": "codex.arcane_matter.duplicate",
+      "paragraphs": [
+        "codex.arcane_matter.duplicate.body"
+      ],
+      "icons": [
+        {
+          "item": "arcane_matter:arcane_duplicator",
+          "count": "1"
+        },
+        {
+          "item": "arcane_matter:arcane_essence",
+          "count": "1"
+        }
+      ]
+    },
+    {
+      "title": "codex.arcane_matter.automation",
+      "paragraphs": [
+        "codex.arcane_matter.automation.body"
+      ],
+      "icons": []
+    }
+  ]
+}

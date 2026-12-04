@@ -1,0 +1,3 @@
+# Codex Arcana
+
+Core owns the item and screen. Each installed discipline registers one chapter resource and a supplier of dynamic values using CodexRegistry.register. Pages are JSON arrays containing title translation keys, paragraphs (translation keys) and optional icons (item registry ID and count string). Use ${key} placeholders for synced config values. Add pages to the existing chapter without changing Java. A new dynamic value requires a supplier entry in the owning discipline. Current UI is intentionally minimal; keep pages short. No JEI or external dependency. Recipe: book + amethyst shard. Test with /give @s arcane_core:codex_arcana.

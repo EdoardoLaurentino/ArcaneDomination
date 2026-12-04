@@ -2,5 +2,11 @@
   "block.arcane_core.creative_generator": "Creative Generator",
   "itemGroup.arcane_core.commons": "Arcane Domination: Commons",
   "message.arcane_core.creative_generator": "Creative Generator: infinite FE | up to 20,000 FE/t per face",
-  "item.arcane_core.arcane_goggles": "Arcane Goggles"
+  "item.arcane_core.arcane_goggles": "Arcane Goggles",
+  "item.arcane_core.codex_arcana": "Codex Arcana",
+  "codex.arcane_core.commons": "Commons",
+  "codex.arcane_core.intro": "Welcome",
+  "codex.arcane_core.intro.body": "Arcane Domination studies the laws of reality. This codex contains the guides for installed disciplines. Open the index to explore.",
+  "codex.arcane_core.goggles": "Arcane Goggles",
+  "codex.arcane_core.goggles.body": "Equip the goggles in the head slot and look at an arcane block to inspect its stability, energy or progress."
 }

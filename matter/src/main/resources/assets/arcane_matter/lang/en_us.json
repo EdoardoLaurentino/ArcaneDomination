@@ -14,5 +14,20 @@
   "message.arcane_matter.inspect_portal": "Arcane Portal | Stability: %s/%s",
   "message.arcane_matter.inspect_machine": "%s | %s/%s FE | Progress: %s%%",
   "message.arcane_matter.confined": "Portal confined successfully.",
-  "block.arcane_matter.ritual_pillar": "Arcane Ritual Pillar"
+  "block.arcane_matter.ritual_pillar": "Arcane Ritual Pillar",
+  "codex.arcane_matter.title": "Matter",
+  "codex.arcane_matter.portal": "Natural portals",
+  "codex.arcane_matter.portal.body": "Natural fractures contain up to ${stability} usable stability. Right-click with an empty hand to extract ${manualOutput} essence; each use consumes stability. At zero the portal disappears. Manual extraction enabled: ${manualEnabled}.",
+  "codex.arcane_matter.locator": "Finding portals",
+  "codex.arcane_matter.locator.body": "Use the Arcane Locator to find a portal within ${locatorRadius} horizontal blocks in loaded chunks. Follow the coordinates and vertical offset.",
+  "codex.arcane_matter.ritual": "Confinement ritual",
+  "codex.arcane_matter.ritual.body": "Place four pillars within ${radius} blocks of the portal. Deposit the four different sacrifices. Sneak-use the empty vessel on the portal. Stay nearby holding it for ${ritualSeconds} seconds. Enabled: ${confinementEnabled}.",
+  "codex.arcane_matter.sacrifices": "Required sacrifices",
+  "codex.arcane_matter.sacrifices.body": "One material per pillar, in any order. Bright pillars are complete. All four colors must be ready. Successful confinement consumes the sacrifices.",
+  "codex.arcane_matter.extract": "Arcane Extractor",
+  "codex.arcane_matter.extract.body": "Insert a confined portal or place the machine beside a natural portal. Each ${extractSeconds}s cycle uses ${extractEnergy} FE. Natural portals lose stability; confined ones do not. Enabled: ${extractEnabled}.",
+  "codex.arcane_matter.duplicate": "Arcane Duplicator",
+  "codex.arcane_matter.duplicate.body": "Insert an eligible ore or ingot and essence. Output: ${duplicateOutput} items every ${duplicateSeconds}s. Essence costs: ${common}/${medium}/${rare}, or configured override. Energy: ${duplicateEnergy} FE per essence. Enabled: ${duplicateEnabled}.",
+  "codex.arcane_matter.automation": "Automation",
+  "codex.arcane_matter.automation.body": "Top: primary input. Sides: essence or vessel. Bottom: output. Energy connects on all sides. Duplicable materials depend on server tags, whitelist and blacklist."
 }

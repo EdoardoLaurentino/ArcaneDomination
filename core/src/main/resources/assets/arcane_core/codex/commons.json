@@ -1,0 +1,24 @@
+{
+  "title": "codex.arcane_core.commons",
+  "pages": [
+    {
+      "title": "codex.arcane_core.intro",
+      "paragraphs": [
+        "codex.arcane_core.intro.body"
+      ],
+      "icons": []
+    },
+    {
+      "title": "codex.arcane_core.goggles",
+      "paragraphs": [
+        "codex.arcane_core.goggles.body"
+      ],
+      "icons": [
+        {
+          "item": "arcane_core:arcane_goggles",
+          "count": "1"
+        }
+      ]
+    }
+  ]
+}
