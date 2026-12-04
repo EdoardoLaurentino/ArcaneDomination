@@ -51,6 +51,8 @@ public final class MatterConfig {
     public static final ModConfigSpec.IntValue ENERGY_COUNT = B.defineInRange("ritual.energyCount", 4, 1, 64);
     public static final ModConfigSpec.IntValue ESSENCE_COUNT = B.defineInRange("ritual.essenceCount", 32, 1, 64);
     public static final ModConfigSpec.IntValue LIFE_COUNT = B.defineInRange("ritual.lifeCount", 1, 1, 64);
+    public static final ModConfigSpec.BooleanValue RITUAL_PARTICLES = B.define("ritual.particlesEnabled", true);
+    public static final ModConfigSpec.IntValue RITUAL_PARTICLE_DENSITY = B.defineInRange("ritual.particlesPerStream", 5, 1, 12);
     public static final ModConfigSpec SPEC = B.build();
     private MatterConfig() {}
 }
