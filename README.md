@@ -13,3 +13,6 @@ Each gameplay module requires Core and ResourcefulLib 6.0.1, never another gamep
 Build all: `gradlew.bat build`. Build a single discipline with its core: `gradlew.bat :core:build :matter:build` (replace matter with rifts or knowledge). Outputs in each module's build/libs. Dev client: `gradlew.bat :matter:runClient` (or corresponding module). Compilation and runtime validation pending.
 
 Code derived from Team Resourceful / Beellionaire; original authors and history credited. LGPL-3.0 (LICENSE-CODE); historical assets CC BY-NC-SA 4.0 (LICENSE-ASSETS). Current models reference vanilla assets.
+
+### Combined mod output
+Run `gradlew.bat build` to build all modules and collect their four distributable JARs in `build/mods/`. The `collectMods` task can also be run separately. External dependencies such as ResourcefulLib are not bundled.

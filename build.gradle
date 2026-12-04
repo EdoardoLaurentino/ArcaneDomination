@@ -30,3 +30,20 @@ subprojects {
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
     tasks.named('jar') { from(rootProject.file('LICENSE-CODE')) }
 }
+
+// Collect only the distributable mod JARs, including their required Core.
+// Sync removes stale artifacts when a version changes.
+def collectMods = tasks.register('collectMods', Sync) {
+    group = 'build'
+    description = 'Collect all four Arcane Domination mod JARs in build/mods.'
+    into(layout.buildDirectory.dir('mods'))
+    subprojects.each { modProject ->
+        def modJar = modProject.tasks.named('jar', Jar)
+        dependsOn(modJar)
+        from(modJar.flatMap { it.archiveFile })
+    }
+}
+tasks.named('build') {
+    dependsOn(subprojects.collect { it.tasks.named('build') })
+    dependsOn(collectMods)
+}
