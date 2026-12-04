@@ -17,5 +17,6 @@ public final class ModCreativeTabs {
             output.accept(ModItems.ARCANE_ESSENCE.get());
             output.accept(ModItems.EMPTY_VESSEL.get());
             output.accept(ModItems.CONFINED_PORTAL.get());
+            output.accept(ModItems.ARCANE_LOCATOR.get());
         }).build());
 }

@@ -7,5 +7,8 @@
   "item.arcane_matter.confined_portal": "Confined Portal",
   "itemGroup.arcane_matter": "Arcane Domination: Matter",
   "message.arcane_matter.stability": "Portal stability: %s/%s",
-  "message.arcane_matter.confine_hint": "Sneak and use the vessel to confine the portal."
+  "message.arcane_matter.confine_hint": "Sneak and use the vessel to confine the portal.",
+  "item.arcane_matter.arcane_locator": "Arcane Locator",
+  "message.arcane_matter.locator_empty": "No portal found within %s horizontal blocks (loaded chunks only).",
+  "message.arcane_matter.locator_found": "Portal: %s blocks | %s | Y offset %s | XYZ: %s %s %s"
 }
