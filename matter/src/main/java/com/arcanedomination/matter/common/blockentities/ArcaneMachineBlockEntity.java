@@ -94,7 +94,7 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public boolean gem() { return kind()==ArcaneMachineBlock.Kind.GEM; }
     public boolean fluid() { return kind()==ArcaneMachineBlock.Kind.FLUID; }
     private boolean validBucket(ItemStack stack) {
-        if (!(stack.getItem() instanceof net.minecraft.world.item.BucketItem bucket) || stack.getItem() instanceof net.minecraft.world.item.MobBucketItem || bucket.getContent().isEmpty()) return false;
+        if (!(stack.getItem() instanceof net.minecraft.world.item.BucketItem bucket) || stack.getItem() instanceof net.minecraft.world.item.MobBucketItem || bucket.getContent() == net.minecraft.world.level.material.Fluids.EMPTY) return false;
         String id=net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(bucket.getContent()).toString();
         return MatterConfig.SPEC.isLoaded() ? MatterConfig.FLUID_ALLOWED.get().contains(id) : id.equals("minecraft:water") || id.equals("minecraft:lava");
     }
@@ -184,8 +184,8 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
                 BlockState portal = level.getBlockState(naturalPortal);
                 if (!(portal.getBlock() instanceof ArcanePortalBlock)) return;
                 int stability = ArcanePortalBlock.usableStability(portal);
-                BlockState next = stability == 1 ? Blocks.AIR.defaultBlockState() : portal.setValue(ArcanePortalBlock.STABILITY, stability - 1);
-                if (!level.setBlockAndUpdate(naturalPortal, next)) return;
+                BlockState nextPortalState = stability == 1 ? Blocks.AIR.defaultBlockState() : portal.setValue(ArcanePortalBlock.STABILITY, stability - 1);
+                if (!level.setBlockAndUpdate(naturalPortal, nextPortalState)) return;
             }
             tx.commit();
         }
