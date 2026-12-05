@@ -28,3 +28,6 @@ Each machine has a separate capacity and maxReceive setting under extractor, dup
 
 ## Extractor speed upgrades
 The extractor's second slot accepts up to `extractor.speedUpgradeLimit` (default 8) reusable Arcane Speed Upgrades. Cycle duration is ceil(base ticks / speedUpgradeFactor^count), minimum one tick. Default factor 2.0. Energy per cycle is unchanged; changing upgrades resets partial progress without refunding spent energy. Upgrades are inserted manually. At eight upgrades default duration is 2 ticks, requiring 200 FE/t; increase extractor.maxReceive if necessary. Recipe is datapack-editable.
+
+## Infinite Fluid Tank (Core test utility)
+Creative-only block `arcane_core:infinite_fluid_tank`. One fluid including its components, capacity Long.MAX_VALUE mB, accepts and supplies fluid on every face through NeoForge fluid capabilities. No generation, no automatic pushing, no ticking. Right-click or inspect with goggles to see amount. Contents persist in the placed block across saves; breaking the tank discards contents. No survival recipe.

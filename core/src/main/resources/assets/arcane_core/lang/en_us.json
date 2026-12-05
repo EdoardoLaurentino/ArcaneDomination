@@ -8,5 +8,8 @@
   "codex.arcane_core.intro": "Welcome",
   "codex.arcane_core.intro.body": "Arcane Domination studies the laws of reality. This codex contains the guides for installed disciplines. Open the index to explore.",
   "codex.arcane_core.goggles": "Arcane Goggles",
-  "codex.arcane_core.goggles.body": "Equip the goggles in the head slot and look at an arcane block to inspect its stability, energy or progress."
+  "codex.arcane_core.goggles.body": "Equip the goggles in the head slot and look at an arcane block to inspect its stability, energy or progress.",
+  "block.arcane_core.infinite_fluid_tank": "Infinite Fluid Tank",
+  "message.arcane_core.infinite_fluid_tank": "%s: %s mB / unlimited",
+  "message.arcane_core.tank_empty": "Empty"
 }

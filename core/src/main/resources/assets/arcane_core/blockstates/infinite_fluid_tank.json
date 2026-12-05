@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "arcane_core:block/infinite_fluid_tank"
+    }
+  }
+}
