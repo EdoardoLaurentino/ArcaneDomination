@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Quaternionf;
+import org.joml.Matrix4f;
 
 /** A camera-facing procedural tear. All animation is local to the renderer. */
 public final class ArcanePortalRenderer implements BlockEntityRenderer<ArcanePortalBlockEntity,ArcanePortalRenderer.State> {
@@ -34,7 +34,7 @@ public final class ArcanePortalRenderer implements BlockEntityRenderer<ArcanePor
         final float t=state.time;
         pose.pushPose();
         pose.translate(.5,.5,.5);
-        pose.mulPose(new Quaternionf().rotationY((float)state.yaw));
+        pose.mulPose(new Matrix4f().rotationY((float)state.yaw));
         pose.translate(0,.012*Math.sin(t*.07),0);
         collector.submitCustomGeometry(pose,RenderTypes.entityTranslucentEmissive(WHITE),(matrix,buffer)->draw(matrix,buffer,t));
         pose.popPose();
