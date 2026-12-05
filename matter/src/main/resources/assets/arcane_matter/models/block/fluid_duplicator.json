@@ -1,0 +1,6 @@
+{
+  "parent": "arcane_matter:block/arcane_duplicator",
+  "textures": {
+    "up": "minecraft:block/blue_ice"
+  }
+}

@@ -39,6 +39,15 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public static final TagKey<Item> DUPLICABLE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "duplicable_ores"));
     public static final TagKey<Item> RARE = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "rare_ores"));
     public static final TagKey<Item> MEDIUM = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter", "medium_ores"));
+    private final FluidOutputTank fluidOutput = new FluidOutputTank();
+    private final class FluidOutputTank extends net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler {
+        FluidOutputTank() { super(1,16000); }
+        @Override public int insert(int index, net.neoforged.neoforge.transfer.fluid.FluidResource resource, int amount, net.neoforged.neoforge.transfer.transaction.TransactionContext tx) { return 0; }
+        @Override protected void onContentsChanged(int index, net.neoforged.neoforge.fluids.FluidStack previous) { setChanged(); }
+        public int produce(net.neoforged.neoforge.transfer.fluid.FluidResource resource, int amount, net.neoforged.neoforge.transfer.transaction.TransactionContext tx) { return super.insert(0,resource,amount,tx); }
+    }
+    public net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.fluid.FluidResource> fluidPort() { return fluid() ? fluidOutput : null; }
+    public int fluidAmount() { return fluidOutput.getAmountAsInt(0); }
     private int progress;
     private long lastCycleTick = Long.MIN_VALUE;
     private final SimpleEnergyHandler battery = new SimpleEnergyHandler(capacityForState()) {
@@ -62,7 +71,7 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         @Override public boolean isValid(int index, ItemResource resource) {
             if (resource.isEmpty()) return false;
             // Internal insertOutput uses this validator too; public insertion and GUI still reject output slots.
-            if (index == 2) return extractor() ? resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get()) : allowedOre(resource.toStack(1));
+            if (index == 2) return extractor() ? resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get()) : !fluid() && validPrimary(resource.toStack(1));
             return index == 0 ? validPrimary(resource.toStack(1)) :
                 index == 1 && !extractor() && resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get());
         }
@@ -81,14 +90,29 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public static boolean allowedOre(ItemStack stack) {
         return MaterialRules.allowed(stack);
     }
-    public boolean validPrimary(ItemStack stack) { return extractor() ? stack.is(ModItems.CONFINED_PORTAL.get()) : allowedOre(stack); }
+    public ArcaneMachineBlock.Kind kind() { return getBlockState().getBlock() instanceof ArcaneMachineBlock machine ? machine.kind() : ArcaneMachineBlock.Kind.INGOT; }
+    public boolean gem() { return kind()==ArcaneMachineBlock.Kind.GEM; }
+    public boolean fluid() { return kind()==ArcaneMachineBlock.Kind.FLUID; }
+    private boolean validBucket(ItemStack stack) {
+        if (!(stack.getItem() instanceof net.minecraft.world.item.BucketItem bucket) || stack.getItem() instanceof net.minecraft.world.item.MobBucketItem || bucket.getContent().isEmpty()) return false;
+        String id=net.minecraft.core.registries.BuiltInRegistries.FLUID.getKey(bucket.getContent()).toString();
+        return MatterConfig.SPEC.isLoaded() ? MatterConfig.FLUID_ALLOWED.get().contains(id) : id.equals("minecraft:water") || id.equals("minecraft:lava");
+    }
+    public boolean validPrimary(ItemStack stack) {
+        if(extractor()) return stack.is(ModItems.CONFINED_PORTAL.get());
+        if(fluid()) return validBucket(stack);
+        if(gem()) return MaterialRules.allowedGem(stack);
+        return allowedOre(stack);
+    }
     public int essenceCost() {
         if (extractor() || items.getResource(0).isEmpty()) return 0;
+        if(gem()) return MatterConfig.GEM_ESSENCE.get();
+        if(fluid()) return MatterConfig.FLUID_ESSENCE.get();
         ItemStack stack = items.getResource(0).toStack(1);
         return MaterialRules.essenceCost(stack, stack.is(RARE) ? MatterConfig.RARE_COST.get() : stack.is(MEDIUM) ? MatterConfig.MEDIUM_COST.get() : MatterConfig.COMMON_COST.get());
     }
-    public int energyCost() { return extractor() ? MatterConfig.EXTRACTOR_FE.get() : MatterConfig.DUPLICATOR_FE.get() * essenceCost(); }
-    public int cycleTicks() { return extractor() ? MatterConfig.EXTRACTOR_TICKS.get() : MatterConfig.DUPLICATOR_TICKS.get(); }
+    public int energyCost() { return extractor() ? MatterConfig.EXTRACTOR_FE.get() : gem() ? MatterConfig.GEM_FE.get() : fluid() ? MatterConfig.FLUID_FE.get() : MatterConfig.DUPLICATOR_FE.get() * essenceCost(); }
+    public int cycleTicks() { return extractor() ? MatterConfig.EXTRACTOR_TICKS.get() : gem() ? MatterConfig.GEM_TICKS.get() : fluid() ? MatterConfig.FLUID_TICKS.get() : MatterConfig.DUPLICATOR_TICKS.get(); }
     @Override public Component arcaneInspection(BlockState state) {
         return Component.translatable("message.arcane_matter.inspect_machine", getDisplayName(), energy(), capacity(), Math.min(100, progress()*100/cycleTicks()));
     }
@@ -113,7 +137,7 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     }
     public void tick() {
         if (level == null || level.isClientSide()) return;
-        if (!(extractor() ? MatterConfig.EXTRACTOR_ENABLED.get() : MatterConfig.DUPLICATOR_ENABLED.get())) return;
+        if (!(extractor() ? MatterConfig.EXTRACTOR_ENABLED.get() : gem() ? MatterConfig.GEM_ENABLED.get() : fluid() ? MatterConfig.FLUID_ENABLED.get() : MatterConfig.DUPLICATOR_ENABLED.get())) return;
         var source = items.getResource(0);
         boolean contained = !source.isEmpty() && validPrimary(source.toStack(1)) && (!extractor() || MatterConfig.CONFINED_ENABLED.get());
         BlockPos naturalPortal = extractor() && !contained && MatterConfig.ADJACENT_ENABLED.get() ? adjacentPortal() : null;
@@ -135,8 +159,15 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
                 if (items.extract(1, items.getResource(1), essence, tx) != essence) return;
             }
             if (fe > 0 && battery.extract(fe, tx) != fe) return;
-            int output = extractor() ? MatterConfig.EXTRACTOR_OUTPUT.get() : MatterConfig.DUPLICATOR_OUTPUT.get();
-            if (items.insertOutput(result, output, tx) != output) return;
+            if(fluid()) {
+                var bucket=(net.minecraft.world.item.BucketItem)source.toStack(1).getItem();
+                var resource=net.neoforged.neoforge.transfer.fluid.FluidResource.of(new net.neoforged.neoforge.fluids.FluidStack(bucket.getContent(),1000));
+                int output=MatterConfig.FLUID_OUTPUT.get();
+                if(fluidOutput.produce(resource,output,tx)!=output) return;
+            } else {
+                int output = extractor() ? MatterConfig.EXTRACTOR_OUTPUT.get() : gem() ? MatterConfig.GEM_OUTPUT.get() : MatterConfig.DUPLICATOR_OUTPUT.get();
+                if (items.insertOutput(result, output, tx) != output) return;
+            }
             if (naturalPortal != null) {
                 BlockState portal = level.getBlockState(naturalPortal);
                 if (!(portal.getBlock() instanceof ArcanePortalBlock)) return;
@@ -154,18 +185,20 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         output.putInt("progress", progress);
         output.putChild("inventory", items);
         output.putChild("battery", battery);
+        if(fluid()) output.putChild("fluid_output",fluidOutput);
     }
     @Override protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         input.readChild("inventory", items);
         input.readChild("battery", battery);
+        if(fluid()) input.readChild("fluid_output",fluidOutput);
         progress = Math.max(0, Math.min(cycleTicks(), input.getIntOr("progress", 0)));
     }
     @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level != null && !level.isClientSide()) Containers.dropContents(level, pos, items.copyToList());
     }
     @Override public Component getDisplayName() {
-        return Component.translatable(extractor() ? "block.arcane_matter.arcane_extractor" : "block.arcane_matter.arcane_duplicator");
+        return Component.translatable(extractor() ? "block.arcane_matter.arcane_extractor" : gem() ? "block.arcane_matter.gem_duplicator" : fluid() ? "block.arcane_matter.fluid_duplicator" : "block.arcane_matter.arcane_duplicator");
     }
     @Override public PositionContent createContent(ServerPlayer player) { return new PositionContent(getBlockPos()); }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) { return new ArcaneMachineMenu(id, inv, this); }

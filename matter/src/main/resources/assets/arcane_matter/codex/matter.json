@@ -107,6 +107,30 @@
         "codex.arcane_matter.automation.body"
       ],
       "icons": []
+    },
+    {
+      "title": "codex.arcane_matter.gem",
+      "paragraphs": [
+        "codex.arcane_matter.gem.body"
+      ],
+      "icons": [
+        {
+          "item": "arcane_matter:gem_duplicator",
+          "count": "1"
+        }
+      ]
+    },
+    {
+      "title": "codex.arcane_matter.fluid",
+      "paragraphs": [
+        "codex.arcane_matter.fluid.body"
+      ],
+      "icons": [
+        {
+          "item": "arcane_matter:fluid_duplicator",
+          "count": "1"
+        }
+      ]
     }
   ]
 }

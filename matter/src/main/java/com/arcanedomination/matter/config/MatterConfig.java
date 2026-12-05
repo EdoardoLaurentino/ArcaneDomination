@@ -53,6 +53,19 @@ public final class MatterConfig {
     public static final ModConfigSpec.IntValue LIFE_COUNT = B.defineInRange("ritual.lifeCount", 1, 1, 64);
     public static final ModConfigSpec.BooleanValue RITUAL_PARTICLES = B.define("ritual.particlesEnabled", true);
     public static final ModConfigSpec.IntValue RITUAL_PARTICLE_DENSITY = B.defineInRange("ritual.particlesPerStream", 5, 1, 12);
+    public static final ModConfigSpec.BooleanValue GEM_ENABLED = B.define("gemDuplicator.enabled", true);
+    public static final ModConfigSpec.IntValue GEM_TICKS = B.defineInRange("gemDuplicator.cycleTicks", 400, 1, 72000);
+    public static final ModConfigSpec.IntValue GEM_ESSENCE = B.defineInRange("gemDuplicator.essencePerCycle", 4, 1, 64);
+    public static final ModConfigSpec.IntValue GEM_FE = B.defineInRange("gemDuplicator.energyPerCycle", 8000, 0, 20000);
+    public static final ModConfigSpec.IntValue GEM_OUTPUT = B.defineInRange("gemDuplicator.output", 1, 1, 64);
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> GEM_WHITELIST = B.defineListAllowEmpty("gemDuplicator.whitelist", List.<String>of(), () -> "minecraft:diamond", MaterialRules::validId);
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> GEM_BLACKLIST = B.defineListAllowEmpty("gemDuplicator.blacklist", List.<String>of(), () -> "minecraft:diamond", MaterialRules::validId);
+    public static final ModConfigSpec.BooleanValue FLUID_ENABLED = B.define("fluidDuplicator.enabled", true);
+    public static final ModConfigSpec.IntValue FLUID_TICKS = B.defineInRange("fluidDuplicator.cycleTicks", 200, 1, 72000);
+    public static final ModConfigSpec.IntValue FLUID_ESSENCE = B.defineInRange("fluidDuplicator.essencePerCycle", 1, 1, 64);
+    public static final ModConfigSpec.IntValue FLUID_FE = B.defineInRange("fluidDuplicator.energyPerCycle", 2000, 0, 20000);
+    public static final ModConfigSpec.IntValue FLUID_OUTPUT = B.defineInRange("fluidDuplicator.outputMb", 1000, 1, 16000);
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> FLUID_ALLOWED = B.defineListAllowEmpty("fluidDuplicator.allowedFluids", List.of("minecraft:water","minecraft:lava"), () -> "minecraft:water", MaterialRules::validId);
     public static final ModConfigSpec SPEC = B.build();
     private MatterConfig() {}
 }

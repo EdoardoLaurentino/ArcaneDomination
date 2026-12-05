@@ -15,6 +15,8 @@ public final class ModCreativeTabs {
             output.accept(ModItems.ARCANE_PORTAL.get());
             output.accept(ModItems.ARCANE_EXTRACTOR.get());
             output.accept(ModItems.ARCANE_DUPLICATOR.get());
+            output.accept(ModItems.GEM_DUPLICATOR.get());
+            output.accept(ModItems.FLUID_DUPLICATOR.get());
             output.accept(ModItems.ARCANE_ESSENCE.get());
             output.accept(ModItems.EMPTY_VESSEL.get());
             output.accept(ModItems.CONFINED_PORTAL.get());

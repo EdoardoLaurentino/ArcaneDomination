@@ -55,6 +55,20 @@ public final class MaterialRules {
         return false;
     }
 
+    public static boolean allowedGem(ItemStack stack) {
+        if(stack.isEmpty()) return false;
+        Identifier id=BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if(id==null || id.getNamespace().startsWith("arcane_")) return false;
+        String key=id.toString();
+        if(id.getPath().endsWith("_ore") || id.getPath().startsWith("raw_") || stack.is(TagKey.create(Registries.ITEM,Identifier.fromNamespaceAndPath("c","ores")))) return false;
+        if(MatterConfig.SPEC.isLoaded()) {
+            if(MatterConfig.GEM_BLACKLIST.get().contains(key)) return false;
+            if(MatterConfig.GEM_WHITELIST.get().contains(key)) return true;
+        }
+        return java.util.Set.of("minecraft:diamond","minecraft:emerald","minecraft:amethyst_shard","minecraft:lapis_lazuli","minecraft:quartz").contains(key)
+            || stack.is(TagKey.create(Registries.ITEM,Identifier.fromNamespaceAndPath("c","gems")));
+    }
+
     private static boolean isIngot(ItemStack stack) {
         String key = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         return key.equals("minecraft:iron_ingot") || key.equals("minecraft:gold_ingot") || key.equals("minecraft:copper_ingot")

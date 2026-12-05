@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "arcane_matter:block/fluid_duplicator"
+    }
+  }
+}

@@ -20,4 +20,6 @@ public final class ModItems {
     public static final RegistryEntry<Item> ARCANE_LOCATOR = ITEMS.register("arcane_locator", () -> new com.arcanedomination.matter.common.items.ArcaneLocatorItem(properties("arcane_locator").stacksTo(1)));
     public static final RegistryEntry<Item> RITUAL_PILLAR = ITEMS.register("ritual_pillar", () -> new BlockItem(ModBlocks.RITUAL_PILLAR.get(), properties("ritual_pillar").useBlockDescriptionPrefix()));
     public static final RegistryEntry<Item> ARCANE_PORTAL = ITEMS.register("arcane_portal", () -> new BlockItem(ModBlocks.ARCANE_PORTAL.get(), properties("arcane_portal").useBlockDescriptionPrefix()));
+    public static final RegistryEntry<Item> GEM_DUPLICATOR = ITEMS.register("gem_duplicator", () -> new BlockItem(ModBlocks.GEM_DUPLICATOR.get(), properties("gem_duplicator").useBlockDescriptionPrefix()));
+    public static final RegistryEntry<Item> FLUID_DUPLICATOR = ITEMS.register("fluid_duplicator", () -> new BlockItem(ModBlocks.FLUID_DUPLICATOR.get(), properties("fluid_duplicator").useBlockDescriptionPrefix()));
 }

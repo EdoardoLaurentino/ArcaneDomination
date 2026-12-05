@@ -12,19 +12,20 @@ public final class ArcaneMachineScreen extends AbstractContainerScreen<ArcaneMac
     @Override public void extractBackground(GuiGraphicsExtractor g,int mx,int my,float dt) {
         super.extractBackground(g,mx,my,dt);
         rect(g,0,0,176,176,0xff78658f); rect(g,2,2,172,172,0xff352943);
-        slot(g,28,35); if(!menu.extractor()) slot(g,28,58); slot(g,130,45);
+        slot(g,28,35); if(!menu.extractor()) slot(g,28,58); if(!menu.fluid()) slot(g,130,45); else { rect(g,130,38,34,32,0xff211b30); rect(g,130,70-32*menu.fluidAmount()/16000,34,32*menu.fluidAmount()/16000,0xff72becb); }
         rect(g,55,47,63,8,0xff211b30); rect(g,55,47,63*menu.progress()/100,8,0xffb49aff);
         rect(g,8,22,160,6,0xff211b30); rect(g,8,22,(int)Math.min(160,160L*menu.energy()/menu.capacity()),6,0xffedb448);
         for(int i=0;i<3;i++) for(int k=0;k<9;k++) slot(g,8+k*18,94+i*18);
         for(int k=0;k<9;k++) slot(g,8+k*18,152);
     }
     @Override protected void extractLabels(GuiGraphicsExtractor g,int mx,int my) {
-        g.text(font,menu.extractor()?"Arcane Extractor":"Arcane Duplicator",8,5,0xffe6d3ff,false);
+        g.text(font,menu.extractor()?"Arcane Extractor":menu.gem()?"Gem Duplicator":menu.fluid()?"Fluid Duplicator":"Arcane Duplicator",8,5,0xffe6d3ff,false);
         g.text(font,menu.energy()+"/"+menu.capacity()+" FE",8,13,0xffe6d3ff,false);
-        g.text(font,menu.extractor()?"Portal":"Ingot",8,menu.extractor()?55:35,0xffe6d3ff,false);
+        g.text(font,menu.extractor()?"Portal":menu.gem()?"Gem":menu.fluid()?"Bucket":"Ingot",8,menu.extractor()?55:35,0xffe6d3ff,false);
         if(!menu.extractor()) g.text(font,"Fuel",8,58,0xffe6d3ff,false);
         g.text(font,menu.progress()+"%",73,35,0xffe6d3ff,false);
         g.text(font,"Cost: "+menu.cost()+" FE / "+menu.essence()+" essence",8,78,0xffe6d3ff,false);
         g.text(font,"Output",124,33,0xffe6d3ff,false);
+        if(menu.fluid()) g.text(font,menu.fluidAmount()+" mB",117,72,0xffe6d3ff,false);
     }
 }

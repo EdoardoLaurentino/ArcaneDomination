@@ -15,10 +15,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class ArcaneMachineBlock extends RenderingBaseEntityBlock implements MenuBlock {
-    private final boolean extractor;
+    public enum Kind { EXTRACTOR, INGOT, GEM, FLUID }
+    private final Kind kind;
     public ArcaneMachineBlock(Properties properties, boolean extractor) {
+        this(properties, extractor ? Kind.EXTRACTOR : Kind.INGOT);
+    }
+    public ArcaneMachineBlock(Properties properties, Kind kind) {
         super(properties);
-        this.extractor = extractor;
+        this.kind = kind;
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ArcaneMachineBlockEntity(pos, state);
@@ -29,5 +33,6 @@ public final class ArcaneMachineBlock extends RenderingBaseEntityBlock implement
     @Override public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         return MenuBlock.super.useWithoutItem(state, level, pos, player, hit);
     }
-    public boolean extractor() { return extractor; }
+    public Kind kind() { return kind; }
+    public boolean extractor() { return kind == Kind.EXTRACTOR; }
 }

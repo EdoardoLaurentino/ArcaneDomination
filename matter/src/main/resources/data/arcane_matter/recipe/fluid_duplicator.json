@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "XDX",
+    " X "
+  ],
+  "key": {
+    "D": "arcane_matter:arcane_duplicator",
+    "X": "minecraft:bucket"
+  },
+  "result": {
+    "id": "arcane_matter:fluid_duplicator",
+    "count": 1
+  }
+}

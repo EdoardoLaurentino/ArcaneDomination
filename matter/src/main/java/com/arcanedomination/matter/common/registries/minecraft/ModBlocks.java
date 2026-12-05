@@ -22,4 +22,6 @@ public final class ModBlocks {
     public static final RegistryEntry<Block> ARCANE_EXTRACTOR = BLOCKS.register("arcane_extractor", () -> new ArcaneMachineBlock(properties("arcane_extractor").strength(3), true));
     public static final RegistryEntry<Block> ARCANE_DUPLICATOR = BLOCKS.register("arcane_duplicator", () -> new ArcaneMachineBlock(properties("arcane_duplicator").strength(3), false));
     public static final RegistryEntry<Block> RITUAL_PILLAR = BLOCKS.register("ritual_pillar", () -> new com.arcanedomination.matter.common.blocks.RitualPillarBlock(properties("ritual_pillar").strength(3).lightLevel(state -> state.getValue(com.arcanedomination.matter.common.blocks.RitualPillarBlock.COLOR)>=5 ? 13 : 0)));
+    public static final RegistryEntry<Block> GEM_DUPLICATOR = BLOCKS.register("gem_duplicator", () -> new ArcaneMachineBlock(properties("gem_duplicator").strength(3), ArcaneMachineBlock.Kind.GEM));
+    public static final RegistryEntry<Block> FLUID_DUPLICATOR = BLOCKS.register("fluid_duplicator", () -> new ArcaneMachineBlock(properties("fluid_duplicator").strength(3), ArcaneMachineBlock.Kind.FLUID));
 }
