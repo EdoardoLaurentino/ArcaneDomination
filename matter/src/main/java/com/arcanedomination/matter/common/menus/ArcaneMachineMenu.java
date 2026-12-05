@@ -22,6 +22,8 @@ public final class ArcaneMachineMenu extends AbstractModContainerMenu<ArcaneMach
         var items = entity.items();
         addSlot(new ResourceHandlerSlot(items, items::set, 0, 28, 35) {
             @Override public boolean mayPlace(ItemStack stack) { return entity.validPrimary(stack); }
+            @Override public int getMaxStackSize() { return 1; }
+            @Override public int getMaxStackSize(ItemStack stack) { return 1; }
         });
         addSlot(new ResourceHandlerSlot(items, items::set, 1, 28, 58) {
             @Override public boolean mayPlace(ItemStack stack) { return !entity.extractor() && stack.is(ModItems.ARCANE_ESSENCE.get()); }

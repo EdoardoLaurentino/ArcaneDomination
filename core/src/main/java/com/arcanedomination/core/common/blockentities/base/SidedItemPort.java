@@ -9,30 +9,29 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
  */
 public final class SidedItemPort implements ResourceHandler<ItemResource> {
     private final IOResourceHandler inventory;
-    private final int input;
+    private final int[] inputs;
     private final int output;
-    public SidedItemPort(IOResourceHandler inventory, int input, int output) {
+    public SidedItemPort(IOResourceHandler inventory, int output, int... inputs) {
         this.inventory = inventory;
-        this.input = input;
+        this.inputs = inputs.clone();
         this.output = output;
     }
-    @Override public int size() { return input < 0 ? 1 : 2; }
+    @Override public int size() { return 1 + inputs.length; }
     private int slot(int index) {
         if (index < 0 || index >= size()) throw new IndexOutOfBoundsException(index);
-        return index == 0 ? output : input;
+        return index == 0 ? output : inputs[index - 1];
     }
     @Override public ItemResource getResource(int index) {
         int slot = slot(index);
-        // Input-only contents must not be advertised as extractable inventory.
-        return index == 0 ? inventory.getResource(slot) : ItemResource.EMPTY;
+        return inventory.getResource(slot);
     }
     @Override public long getAmountAsLong(int index) {
         int slot = slot(index);
-        return index == 0 ? inventory.getAmountAsLong(slot) : 0;
+        return inventory.getAmountAsLong(slot);
     }
     @Override public long getCapacityAsLong(int index, ItemResource resource) {
         int slot = slot(index);
-        return index == 0 ? 0 : inventory.getCapacityAsLong(slot, resource);
+        return inventory.getCapacityAsLong(slot, resource);
     }
     @Override public boolean isValid(int index, ItemResource resource) {
         int slot = slot(index);

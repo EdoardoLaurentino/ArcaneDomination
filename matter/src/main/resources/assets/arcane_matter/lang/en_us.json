@@ -29,5 +29,5 @@
   "codex.arcane_matter.duplicate": "Arcane Duplicator",
   "codex.arcane_matter.duplicate.body": "Insert a processed ingot as a reusable template and supply essence. The template is not consumed. Produces ${duplicateOutput} new items every ${duplicateSeconds}s. Essence costs: ${common}/${medium}/${rare}, or configured override. Energy: ${duplicateEnergy} FE per essence. Enabled: ${duplicateEnabled}.",
   "codex.arcane_matter.automation": "Automation",
-  "codex.arcane_matter.automation.body": "Top: primary input. Sides: essence for the duplicator or vessel for the extractor. Product output is available on every face; bottom is output only. Pipes cannot extract fuel or templates. Energy connects on all sides."
+  "codex.arcane_matter.automation.body": "Top and sides accept valid inputs automatically: one template or portal, and essence for the duplicator. Product output is available on every face; bottom is output only. Pipes cannot extract fuel or templates. Energy connects on all sides."
 }

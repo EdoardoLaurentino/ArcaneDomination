@@ -52,6 +52,13 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
             if (index == 0) progress = 0;
             ArcaneMachineBlockEntity.this.setChanged();
         }
+        @Override public long getCapacityAsLong(int index, ItemResource resource) {
+            return index == 0 ? Math.min(1L, super.getCapacityAsLong(index, resource)) : super.getCapacityAsLong(index, resource);
+        }
+        @Override public int insert(int index, ItemResource resource, int amount, net.neoforged.neoforge.transfer.transaction.TransactionContext tx) {
+            if (index == 0) amount = Math.min(amount, Math.max(0, 1 - getAmountAsInt(0)));
+            return amount == 0 ? 0 : super.insert(index, resource, amount, tx);
+        }
         @Override public boolean isValid(int index, ItemResource resource) {
             if (resource.isEmpty()) return false;
             // Internal insertOutput uses this validator too; public insertion and GUI still reject output slots.
@@ -89,13 +96,12 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public int energy() { return battery.getAmountAsInt(); }
     public SimpleEnergyHandler battery() { return battery; }
     public IOResourceHandler items() { return items; }
-    private final ResourceHandler<ItemResource> primaryPort = new SidedItemPort(items, 0, 2);
-    private final ResourceHandler<ItemResource> fuelPort = new SidedItemPort(items, 1, 2);
-    private final ResourceHandler<ItemResource> outputPort = new SidedItemPort(items, -1, 2);
+    private final ResourceHandler<ItemResource> extractorPort = new SidedItemPort(items, 2, 0);
+    private final ResourceHandler<ItemResource> duplicatorPort = new SidedItemPort(items, 2, 0, 1);
+    private final ResourceHandler<ItemResource> outputPort = new SidedItemPort(items, 2);
     public ResourceHandler<ItemResource> automationItems(Direction side) {
         if (side == null || side == Direction.DOWN) return outputPort;
-        if (side == Direction.UP || extractor()) return primaryPort;
-        return fuelPort;
+        return extractor() ? extractorPort : duplicatorPort;
     }
     private BlockPos adjacentPortal() {
         if (level == null) return null;
