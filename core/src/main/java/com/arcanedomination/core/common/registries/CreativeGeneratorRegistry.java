@@ -33,7 +33,7 @@ public final class CreativeGeneratorRegistry {
         new BlockItem(GENERATOR.get(), new Item.Properties().setId(ResourceKey.create(Registries.ITEM, ID)).useBlockDescriptionPrefix()));
     private static final Identifier TANK_ID = Identifier.fromNamespaceAndPath(MOD_ID,"infinite_fluid_tank");
     public static final RegistryEntry<Block> TANK = BLOCKS.register("infinite_fluid_tank", () ->
-        new com.arcanedomination.core.common.blocks.InfiniteFluidTankBlock(BlockBehaviour.Properties.of().strength(3)
+        new com.arcanedomination.core.common.blocks.InfiniteFluidTankBlock(BlockBehaviour.Properties.of().strength(3).noOcclusion()
             .setId(ResourceKey.create(Registries.BLOCK,TANK_ID))));
     public static final RegistryEntry<Item> TANK_ITEM = ITEMS.register("infinite_fluid_tank", () ->
         new BlockItem(TANK.get(),new Item.Properties().setId(ResourceKey.create(Registries.ITEM,TANK_ID)).useBlockDescriptionPrefix()));

@@ -21,7 +21,7 @@ public final class InfiniteFluidTankBlockEntity extends BlockEntity implements A
     private final SnapshotJournal<State> journal = new SnapshotJournal<>() {
         @Override protected State createSnapshot() { return new State(fluid,amount); }
         @Override protected void revertToSnapshot(State snapshot) { fluid=snapshot.fluid(); amount=snapshot.amount(); }
-        @Override protected void onRootCommit(State original) { if (!isRemoved()) setChanged(); }
+        @Override protected void onRootCommit(State original) { if (!isRemoved()) { setChanged(); if (level != null && !level.isClientSide() && !original.fluid().equals(fluid)) level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),3); } }
     };
     private final ResourceHandler<FluidResource> storage = new ResourceHandler<>() {
         private void check(int index) { if(index!=0) throw new IndexOutOfBoundsException(index); }
@@ -59,6 +59,12 @@ public final class InfiniteFluidTankBlockEntity extends BlockEntity implements A
     public ResourceHandler<FluidResource> storage() { return storage; }
     @Override public Component arcaneInspection(BlockState state) {
         return Component.translatable("message.arcane_core.infinite_fluid_tank",fluid.isEmpty()?Component.translatable("message.arcane_core.tank_empty"):fluid.getHoverName(),Long.toString(amount));
+    }
+    @Override public net.minecraft.nbt.CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+    @Override public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
     @Override protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
