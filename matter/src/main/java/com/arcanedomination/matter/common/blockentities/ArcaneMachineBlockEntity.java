@@ -146,19 +146,31 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
             return;
         }
         int essence = essenceCost(), fe = energyCost();
-        if (battery.getAmountAsInt() < fe || (!extractor() && (items.getResource(1).isEmpty() ||
-                !items.getResource(1).toStack(1).is(ModItems.ARCANE_ESSENCE.get()) || items.getAmountAsInt(1) < essence))) return;
+        if (!extractor() && (items.getResource(1).isEmpty() ||
+                !items.getResource(1).toStack(1).is(ModItems.ARCANE_ESSENCE.get()) || items.getAmountAsInt(1) < essence)) return;
         long now = level.getGameTime();
         if (lastCycleTick == now) return;
         lastCycleTick = now;
-        if (progress < cycleTicks()) { progress++; if (progress % 20 == 0) setChanged(); }
-        if (progress < cycleTicks()) return;
+        int duration = cycleTicks();
+        // Difference of cumulative costs: exact total, including non-divisible FE/t.
+        int next = Math.min(duration, progress + 1);
+        int tickFe = (int)(((long)fe * next) / duration - ((long)fe * Math.min(progress,duration)) / duration);
+        if (battery.getAmountAsInt() < tickFe) return;
+        if (next < duration) {
+            try (Transaction tx = Transaction.openRoot()) {
+                if (tickFe > 0 && battery.extract(tickFe, tx) != tickFe) return;
+                tx.commit();
+            }
+            progress = next;
+            setChanged();
+            return;
+        }
         var result = extractor() ? ItemResource.of(new ItemStack(ModItems.ARCANE_ESSENCE.get())) : source;
         try (Transaction tx = Transaction.openRoot()) {
             if (!extractor()) {
                 if (items.extract(1, items.getResource(1), essence, tx) != essence) return;
             }
-            if (fe > 0 && battery.extract(fe, tx) != fe) return;
+            if (tickFe > 0 && battery.extract(tickFe, tx) != tickFe) return;
             if(fluid()) {
                 var bucket=(net.minecraft.world.item.BucketItem)source.toStack(1).getItem();
                 var resource=net.neoforged.neoforge.transfer.fluid.FluidResource.of(new net.neoforged.neoforge.fluids.FluidStack(bucket.getContent(),1000));
@@ -183,6 +195,7 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     @Override protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.putInt("progress", progress);
+        output.putInt("progress_energy_version", 1);
         output.putChild("inventory", items);
         output.putChild("battery", battery);
         if(fluid()) output.putChild("fluid_output",fluidOutput);
@@ -192,7 +205,8 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         input.readChild("inventory", items);
         input.readChild("battery", battery);
         if(fluid()) input.readChild("fluid_output",fluidOutput);
-        progress = Math.max(0, Math.min(cycleTicks(), input.getIntOr("progress", 0)));
+        progress = input.getIntOr("progress_energy_version", 0) == 1
+            ? Math.max(0, Math.min(cycleTicks()-1, input.getIntOr("progress", 0))) : 0;
     }
     @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
         if (level != null && !level.isClientSide()) Containers.dropContents(level, pos, items.copyToList());
