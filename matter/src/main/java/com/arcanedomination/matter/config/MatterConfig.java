@@ -20,7 +20,7 @@ public final class MatterConfig {
     public static final ModConfigSpec.IntValue COMMON_COST = B.defineInRange("duplicator.commonEssence", 1, 1, 64);
     public static final ModConfigSpec.IntValue MEDIUM_COST = B.defineInRange("duplicator.mediumEssence", 2, 1, 64);
     public static final ModConfigSpec.IntValue RARE_COST = B.defineInRange("duplicator.rareEssence", 4, 1, 64);
-    public static final ModConfigSpec.IntValue DUPLICATOR_OUTPUT = B.defineInRange("duplicator.output", 2, 2, 64);
+    public static final ModConfigSpec.IntValue DUPLICATOR_OUTPUT = B.defineInRange("duplicator.output", 1, 1, 64);
     public static final ModConfigSpec.BooleanValue LOCATOR_ENABLED = B.define("locator.enabled", true);
     public static final ModConfigSpec.IntValue LOCATOR_RADIUS = B.defineInRange("locator.radius", 48, 1, 64);
     public static final ModConfigSpec.IntValue LOCATOR_COOLDOWN = B.defineInRange("locator.cooldownTicks", 100, 20, 1200);
@@ -34,7 +34,7 @@ public final class MatterConfig {
     public static final ModConfigSpec.IntValue LOCATOR_MIN_Y = B.defineInRange("locator.minY", -64, -2048, 2048);
     public static final ModConfigSpec.IntValue LOCATOR_MAX_Y = B.defineInRange("locator.maxY", 320, -2048, 2048);
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ALLOWED_TAGS = B.comment("Item tags automatically accepted by the duplicator. No leading # required.")
-        .defineListAllowEmpty("duplicator.materials.allowedTags", List.of("arcane_matter:duplicable_ores", "c:ores", "c:ingots"), () -> "c:ingots", MaterialRules::validId);
+        .defineListAllowEmpty("duplicator.materials.allowedTags", List.of("c:ingots"), () -> "c:ingots", MaterialRules::validId);
     public static final ModConfigSpec.ConfigValue<List<? extends String>> WHITELIST = B.comment("Additional item IDs. Missing mods are safe.")
         .defineListAllowEmpty("duplicator.materials.whitelist", List.<String>of(), () -> "minecraft:iron_ingot", MaterialRules::validId);
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BLACKLIST = B.comment("Excluded item IDs; overrides whitelist and allowed tags.")

@@ -126,7 +126,6 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         var result = extractor() ? ItemResource.of(new ItemStack(ModItems.ARCANE_ESSENCE.get())) : source;
         try (Transaction tx = Transaction.openRoot()) {
             if (!extractor()) {
-                if (items.extract(0, source, 1, tx) != 1) return;
                 if (items.extract(1, items.getResource(1), essence, tx) != essence) return;
             }
             if (fe > 0 && battery.extract(fe, tx) != fe) return;

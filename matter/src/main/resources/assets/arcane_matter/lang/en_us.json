@@ -27,7 +27,7 @@
   "codex.arcane_matter.extract": "Arcane Extractor",
   "codex.arcane_matter.extract.body": "Insert a confined portal or place the machine beside a natural portal. Each ${extractSeconds}s cycle uses ${extractEnergy} FE. Natural portals lose stability; confined ones do not. Enabled: ${extractEnabled}.",
   "codex.arcane_matter.duplicate": "Arcane Duplicator",
-  "codex.arcane_matter.duplicate.body": "Insert an eligible ore or ingot and essence. Output: ${duplicateOutput} items every ${duplicateSeconds}s. Essence costs: ${common}/${medium}/${rare}, or configured override. Energy: ${duplicateEnergy} FE per essence. Enabled: ${duplicateEnabled}.",
+  "codex.arcane_matter.duplicate.body": "Insert a processed ingot as a reusable template and supply essence. The template is not consumed. Produces ${duplicateOutput} new items every ${duplicateSeconds}s. Essence costs: ${common}/${medium}/${rare}, or configured override. Energy: ${duplicateEnergy} FE per essence. Enabled: ${duplicateEnabled}.",
   "codex.arcane_matter.automation": "Automation",
   "codex.arcane_matter.automation.body": "Top: primary input. Sides: essence or vessel. Bottom: output. Energy connects on all sides. Duplicable materials depend on server tags, whitelist and blacklist."
 }

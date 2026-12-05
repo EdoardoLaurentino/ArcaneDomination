@@ -38,19 +38,28 @@ public final class MaterialRules {
         if (namespace.equals("arcane_core") || namespace.equals("arcane_matter")
                 || namespace.equals("arcane_rifts") || namespace.equals("arcane_knowledge")) return false;
         String key = id.toString();
+        // Unprocessed ores and raw metals are never templates, including legacy config tags.
+        if (stack.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c","ores")))
+                || stack.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c","raw_materials")))
+                || id.getPath().startsWith("raw_") || id.getPath().endsWith("_ore")) return false;
         if (!MatterConfig.SPEC.isLoaded()) {
-            return !key.equals("minecraft:netherite_ingot")
-                && (stack.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("arcane_matter","duplicable_ores")))
-                || stack.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c","ores")))
-                || stack.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c","ingots"))));
+            return !key.equals("minecraft:netherite_ingot") && isIngot(stack);
         }
         if (MatterConfig.BLACKLIST.get().contains(key)) return false;
         if (MatterConfig.WHITELIST.get().contains(key)) return true;
+        if (!isIngot(stack)) return false;
         for (String tag : MatterConfig.ALLOWED_TAGS.get()) {
             Identifier parsed = Identifier.tryParse(tag);
             if (parsed != null && stack.is(TagKey.create(Registries.ITEM, parsed))) return true;
         }
         return false;
+    }
+
+    private static boolean isIngot(ItemStack stack) {
+        String key = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        return key.equals("minecraft:iron_ingot") || key.equals("minecraft:gold_ingot") || key.equals("minecraft:copper_ingot")
+            || key.equals("minecraft:netherite_ingot")
+            || stack.is(TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c","ingots")));
     }
 
     public static int essenceCost(ItemStack stack, int fallback) {
