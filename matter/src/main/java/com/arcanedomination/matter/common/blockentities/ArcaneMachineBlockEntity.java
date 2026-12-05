@@ -31,7 +31,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.RangedResourceHandler;
+import com.arcanedomination.core.common.blockentities.base.SidedItemPort;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.NonNull;
 
@@ -89,9 +89,9 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public int energy() { return battery.getAmountAsInt(); }
     public SimpleEnergyHandler battery() { return battery; }
     public IOResourceHandler items() { return items; }
-    private final ResourceHandler<ItemResource> primaryPort = RangedResourceHandler.ofSingleIndex(items, 0);
-    private final ResourceHandler<ItemResource> fuelPort = RangedResourceHandler.ofSingleIndex(items, 1);
-    private final ResourceHandler<ItemResource> outputPort = RangedResourceHandler.ofSingleIndex(items, 2);
+    private final ResourceHandler<ItemResource> primaryPort = new SidedItemPort(items, 0, 2);
+    private final ResourceHandler<ItemResource> fuelPort = new SidedItemPort(items, 1, 2);
+    private final ResourceHandler<ItemResource> outputPort = new SidedItemPort(items, -1, 2);
     public ResourceHandler<ItemResource> automationItems(Direction side) {
         if (side == null || side == Direction.DOWN) return outputPort;
         if (side == Direction.UP || extractor()) return primaryPort;
