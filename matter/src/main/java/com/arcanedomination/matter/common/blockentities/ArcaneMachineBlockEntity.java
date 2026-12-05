@@ -58,14 +58,15 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     };
     private final IOResourceHandler items = new IOResourceHandler(3, 2) {
         @Override protected void onContentsChanged(int index, @NonNull ItemStack previous) {
-            if (index == 0) progress = 0;
+            if (index == 0 || (index == 1 && extractor())) progress = 0;
             ArcaneMachineBlockEntity.this.setChanged();
         }
         @Override public long getCapacityAsLong(int index, ItemResource resource) {
-            return index == 0 ? Math.min(1L, super.getCapacityAsLong(index, resource)) : super.getCapacityAsLong(index, resource);
+            return index == 0 ? Math.min(1L, super.getCapacityAsLong(index, resource)) : index == 1 && extractor() ? Math.min(upgradeLimit(), super.getCapacityAsLong(index, resource)) : super.getCapacityAsLong(index, resource);
         }
         @Override public int insert(int index, ItemResource resource, int amount, net.neoforged.neoforge.transfer.transaction.TransactionContext tx) {
             if (index == 0) amount = Math.min(amount, Math.max(0, 1 - getAmountAsInt(0)));
+            if (index == 1 && extractor()) amount = Math.min(amount, Math.max(0, upgradeLimit() - getAmountAsInt(1)));
             return amount == 0 ? 0 : super.insert(index, resource, amount, tx);
         }
         @Override public boolean isValid(int index, ItemResource resource) {
@@ -73,7 +74,7 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
             // Internal insertOutput uses this validator too; public insertion and GUI still reject output slots.
             if (index == 2) return extractor() ? resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get()) : !fluid() && validPrimary(resource.toStack(1));
             return index == 0 ? validPrimary(resource.toStack(1)) :
-                index == 1 && !extractor() && resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get());
+                index == 1 && (extractor() ? upgradeLimit() > 0 && resource.toStack(1).is(ModItems.SPEED_UPGRADE.get()) : resource.toStack(1).is(ModItems.ARCANE_ESSENCE.get()));
         }
     };
     public ArcaneMachineBlockEntity(BlockPos pos, BlockState state) {
@@ -112,7 +113,15 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         return MaterialRules.essenceCost(stack, stack.is(RARE) ? MatterConfig.RARE_COST.get() : stack.is(MEDIUM) ? MatterConfig.MEDIUM_COST.get() : MatterConfig.COMMON_COST.get());
     }
     public int energyCost() { return extractor() ? MatterConfig.EXTRACTOR_FE.get() : gem() ? MatterConfig.GEM_FE.get() : fluid() ? MatterConfig.FLUID_FE.get() : MatterConfig.DUPLICATOR_FE.get() * essenceCost(); }
-    public int cycleTicks() { return extractor() ? MatterConfig.EXTRACTOR_TICKS.get() : gem() ? MatterConfig.GEM_TICKS.get() : fluid() ? MatterConfig.FLUID_TICKS.get() : MatterConfig.DUPLICATOR_TICKS.get(); }
+    public int upgradeLimit() { return MatterConfig.SPEC.isLoaded() ? MatterConfig.SPEED_UPGRADE_LIMIT.get() : 8; }
+    public int speedUpgrades() {
+        return extractor() && !items.getResource(1).isEmpty() && items.getResource(1).toStack(1).is(ModItems.SPEED_UPGRADE.get())
+            ? Math.min(upgradeLimit(), items.getAmountAsInt(1)) : 0;
+    }
+    public int cycleTicks() {
+        if (extractor()) return Math.max(1, (int)Math.ceil(MatterConfig.EXTRACTOR_TICKS.get() / Math.pow(MatterConfig.SPEED_UPGRADE_FACTOR.get(), speedUpgrades())));
+        return gem() ? MatterConfig.GEM_TICKS.get() : fluid() ? MatterConfig.FLUID_TICKS.get() : MatterConfig.DUPLICATOR_TICKS.get();
+    }
     @Override public Component arcaneInspection(BlockState state) {
         return Component.translatable("message.arcane_matter.inspect_machine", getDisplayName(), energy(), capacity(), Math.min(100, progress()*100/cycleTicks()));
     }
@@ -203,6 +212,8 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         super.saveAdditional(output);
         output.putInt("progress", progress);
         output.putInt("progress_energy_version", 1);
+        output.putInt("progress_duration", cycleTicks());
+        output.putInt("progress_energy_cost", energyCost());
         output.putChild("inventory", items);
         output.putChild("battery", battery);
         if(fluid()) output.putChild("fluid_output",fluidOutput);
@@ -213,6 +224,8 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
         input.readChild("battery", battery);
         if(fluid()) input.readChild("fluid_output",fluidOutput);
         progress = input.getIntOr("progress_energy_version", 0) == 1
+            && input.getIntOr("progress_duration", -1) == cycleTicks()
+            && input.getIntOr("progress_energy_cost", -1) == energyCost()
             ? Math.max(0, Math.min(cycleTicks()-1, input.getIntOr("progress", 0))) : 0;
     }
     @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {

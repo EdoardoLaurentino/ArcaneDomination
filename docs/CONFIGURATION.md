@@ -25,3 +25,6 @@ All six faces expose finished product extraction. Top inserts the primary input;
 
 ## Machine energy transfer
 Each machine has a separate capacity and maxReceive setting under extractor, duplicator, gemDuplicator or fluidDuplicator. Default maxReceive is 100 FE per insertion operation, shared by the same capability view on all faces; multiple calls in one tick may exceed this rate. External energy extraction is disabled. Internal energy consumption remains progressive. Restart the game/server and reload machine block entities after configuration changes. The creative generator is unchanged.
+
+## Extractor speed upgrades
+The extractor's second slot accepts up to `extractor.speedUpgradeLimit` (default 8) reusable Arcane Speed Upgrades. Cycle duration is ceil(base ticks / speedUpgradeFactor^count), minimum one tick. Default factor 2.0. Energy per cycle is unchanged; changing upgrades resets partial progress without refunding spent energy. Upgrades are inserted manually. At eight upgrades default duration is 2 ticks, requiring 200 FE/t; increase extractor.maxReceive if necessary. Recipe is datapack-editable.

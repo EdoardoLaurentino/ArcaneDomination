@@ -22,4 +22,5 @@ public final class ModItems {
     public static final RegistryEntry<Item> ARCANE_PORTAL = ITEMS.register("arcane_portal", () -> new BlockItem(ModBlocks.ARCANE_PORTAL.get(), properties("arcane_portal").useBlockDescriptionPrefix()));
     public static final RegistryEntry<Item> GEM_DUPLICATOR = ITEMS.register("gem_duplicator", () -> new BlockItem(ModBlocks.GEM_DUPLICATOR.get(), properties("gem_duplicator").useBlockDescriptionPrefix()));
     public static final RegistryEntry<Item> FLUID_DUPLICATOR = ITEMS.register("fluid_duplicator", () -> new BlockItem(ModBlocks.FLUID_DUPLICATOR.get(), properties("fluid_duplicator").useBlockDescriptionPrefix()));
+    public static final RegistryEntry<Item> SPEED_UPGRADE = ITEMS.register("arcane_speed_upgrade", () -> new Item(properties("arcane_speed_upgrade")));
 }

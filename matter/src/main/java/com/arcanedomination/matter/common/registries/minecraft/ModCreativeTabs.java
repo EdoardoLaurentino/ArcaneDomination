@@ -14,6 +14,7 @@ public final class ModCreativeTabs {
         .displayItems((parameters, output) -> {
             output.accept(ModItems.ARCANE_PORTAL.get());
             output.accept(ModItems.ARCANE_EXTRACTOR.get());
+            output.accept(ModItems.SPEED_UPGRADE.get());
             output.accept(ModItems.ARCANE_DUPLICATOR.get());
             output.accept(ModItems.GEM_DUPLICATOR.get());
             output.accept(ModItems.FLUID_DUPLICATOR.get());

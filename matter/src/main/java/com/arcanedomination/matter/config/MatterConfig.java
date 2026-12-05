@@ -72,6 +72,8 @@ public final class MatterConfig {
     public static final ModConfigSpec.IntValue FLUID_RECEIVE = B.defineInRange("fluidDuplicator.maxReceive", 100, 1, 100000000);
     public static final ModConfigSpec.IntValue GEM_CAPACITY = B.defineInRange("gemDuplicator.capacity", 20000, 1, 100000000);
     public static final ModConfigSpec.IntValue FLUID_CAPACITY = B.defineInRange("fluidDuplicator.capacity", 20000, 1, 100000000);
+    public static final ModConfigSpec.IntValue SPEED_UPGRADE_LIMIT = B.defineInRange("extractor.speedUpgradeLimit", 8, 0, 8);
+    public static final ModConfigSpec.DoubleValue SPEED_UPGRADE_FACTOR = B.defineInRange("extractor.speedUpgradeFactor", 2.0, 1.0, 8.0);
     public static final ModConfigSpec SPEC = B.build();
     private MatterConfig() {}
 }

@@ -35,5 +35,6 @@
   "codex.arcane_matter.gem": "Gem Duplicator",
   "codex.arcane_matter.gem.body": "Keep one gem as a reusable template. Supply essence and FE to duplicate it. Gem tags and server whitelist/blacklist define eligibility.",
   "codex.arcane_matter.fluid": "Fluid Duplicator",
-  "codex.arcane_matter.fluid.body": "Insert one filled bucket as a permanent template, then supply essence and FE. Produced fluid collects in a 16,000 mB tank; extract with a fluid pipe on any face. Water and lava are enabled by default; mod fluids can be added in TOML. Drain the tank before switching fluid."
+  "codex.arcane_matter.fluid.body": "Insert one filled bucket as a permanent template, then supply essence and FE. Produced fluid collects in a 16,000 mB tank; extract with a fluid pipe on any face. Water and lava are enabled by default; mod fluids can be added in TOML. Drain the tank before switching fluid.",
+  "item.arcane_matter.arcane_speed_upgrade": "Arcane Speed Upgrade"
 }
