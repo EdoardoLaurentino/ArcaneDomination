@@ -82,7 +82,7 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     private int capacityForState() {
         // Client instances may be created before server config synchronization.
         if (!MatterConfig.SPEC.isLoaded()) return 20000;
-        return extractor() ? MatterConfig.EXTRACTOR_CAPACITY.get() : MatterConfig.DUPLICATOR_CAPACITY.get();
+        return extractor() ? MatterConfig.EXTRACTOR_CAPACITY.get() : gem() ? MatterConfig.GEM_CAPACITY.get() : fluid() ? MatterConfig.FLUID_CAPACITY.get() : MatterConfig.DUPLICATOR_CAPACITY.get();
     }
     private final int configuredCapacity = capacityForState();
     public int capacity() { return configuredCapacity; }
@@ -119,6 +119,13 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     public int progress() { return progress; }
     public int energy() { return battery.getAmountAsInt(); }
     public SimpleEnergyHandler battery() { return battery; }
+    private int receiveLimit() {
+        if (!MatterConfig.SPEC.isLoaded()) return 100;
+        return extractor() ? MatterConfig.EXTRACTOR_RECEIVE.get() : gem() ? MatterConfig.GEM_RECEIVE.get() : fluid() ? MatterConfig.FLUID_RECEIVE.get() : MatterConfig.DUPLICATOR_RECEIVE.get();
+    }
+    private final net.neoforged.neoforge.transfer.energy.EnergyHandler energyInput =
+        new net.neoforged.neoforge.transfer.energy.LimitingEnergyHandler(battery, receiveLimit(), 0);
+    public net.neoforged.neoforge.transfer.energy.EnergyHandler energyInput() { return energyInput; }
     public IOResourceHandler items() { return items; }
     private final ResourceHandler<ItemResource> extractorPort = new SidedItemPort(items, 2, 0);
     private final ResourceHandler<ItemResource> duplicatorPort = new SidedItemPort(items, 2, 0, 1);

@@ -66,6 +66,12 @@ public final class MatterConfig {
     public static final ModConfigSpec.IntValue FLUID_FE = B.defineInRange("fluidDuplicator.energyPerCycle", 2000, 0, 20000);
     public static final ModConfigSpec.IntValue FLUID_OUTPUT = B.defineInRange("fluidDuplicator.outputMb", 1000, 1, 16000);
     public static final ModConfigSpec.ConfigValue<List<? extends String>> FLUID_ALLOWED = B.defineListAllowEmpty("fluidDuplicator.allowedFluids", List.of("minecraft:water","minecraft:lava"), () -> "minecraft:water", MaterialRules::validId);
+    public static final ModConfigSpec.IntValue EXTRACTOR_RECEIVE = B.defineInRange("extractor.maxReceive", 100, 1, 100000000);
+    public static final ModConfigSpec.IntValue DUPLICATOR_RECEIVE = B.defineInRange("duplicator.maxReceive", 100, 1, 100000000);
+    public static final ModConfigSpec.IntValue GEM_RECEIVE = B.defineInRange("gemDuplicator.maxReceive", 100, 1, 100000000);
+    public static final ModConfigSpec.IntValue FLUID_RECEIVE = B.defineInRange("fluidDuplicator.maxReceive", 100, 1, 100000000);
+    public static final ModConfigSpec.IntValue GEM_CAPACITY = B.defineInRange("gemDuplicator.capacity", 20000, 1, 100000000);
+    public static final ModConfigSpec.IntValue FLUID_CAPACITY = B.defineInRange("fluidDuplicator.capacity", 20000, 1, 100000000);
     public static final ModConfigSpec SPEC = B.build();
     private MatterConfig() {}
 }

@@ -22,3 +22,6 @@ Portals are single blocks, not ores. The normal placed feature samples open air/
 
 ## Item automation
 All six faces expose finished product extraction. Top inserts the primary input; horizontal faces insert essence (Duplicator) or confined portal (Extractor). Bottom and unsided queries are output-only. Automation cannot extract templates, confined portals or fuel. Manual menu access and internal machine transactions are unchanged.
+
+## Machine energy transfer
+Each machine has a separate capacity and maxReceive setting under extractor, duplicator, gemDuplicator or fluidDuplicator. Default maxReceive is 100 FE per insertion operation, shared by the same capability view on all faces; multiple calls in one tick may exceed this rate. External energy extraction is disabled. Internal energy consumption remains progressive. Restart the game/server and reload machine block entities after configuration changes. The creative generator is unchanged.

@@ -17,7 +17,7 @@ public final class ArcaneMatter {
         ModCreativeTabs.CREATIVE_TABS.init();
     }
     private void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, ModBlockEntityTypes.ARCANE_MACHINE.get(), (machine, side) -> machine.battery());
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK, ModBlockEntityTypes.ARCANE_MACHINE.get(), (machine, side) -> machine.energyInput());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK, ModBlockEntityTypes.ARCANE_MACHINE.get(), (machine, side) -> machine.fluidPort());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, ModBlockEntityTypes.ARCANE_MACHINE.get(), (machine, side) -> machine.automationItems(side));
     }
