@@ -11,4 +11,5 @@ public final class ModBlockEntityTypes {
     public static final ResourcefulRegistry<BlockEntityType<?>> BLOCK_ENTITY_TYPES = RegistryHelper.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, ModConstants.MOD_ID);
     public static final RegistryEntry<BlockEntityType<ArcaneMachineBlockEntity>> ARCANE_MACHINE = BLOCK_ENTITY_TYPES.register("arcane_machine", () -> new BlockEntityType<>(ArcaneMachineBlockEntity::new, ModBlocks.ARCANE_EXTRACTOR.get(), ModBlocks.ARCANE_DUPLICATOR.get()));
     public static final RegistryEntry<BlockEntityType<com.arcanedomination.matter.common.blockentities.RitualPillarBlockEntity>> RITUAL_PILLAR = BLOCK_ENTITY_TYPES.register("ritual_pillar", () -> new BlockEntityType<>(com.arcanedomination.matter.common.blockentities.RitualPillarBlockEntity::new, ModBlocks.RITUAL_PILLAR.get()));
+    public static final RegistryEntry<BlockEntityType<com.arcanedomination.matter.common.blockentities.ArcanePortalBlockEntity>> ARCANE_PORTAL = BLOCK_ENTITY_TYPES.register("arcane_portal", () -> new BlockEntityType<>(com.arcanedomination.matter.common.blockentities.ArcanePortalBlockEntity::new, ModBlocks.ARCANE_PORTAL.get()));
 }

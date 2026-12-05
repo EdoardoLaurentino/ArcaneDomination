@@ -18,12 +18,18 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class ArcanePortalBlock extends Block implements com.arcanedomination.core.common.magic.ArcaneInspectable {
+public final class ArcanePortalBlock extends Block implements net.minecraft.world.level.block.EntityBlock, com.arcanedomination.core.common.magic.ArcaneInspectable {
     public static final int MAX_STABILITY = 128;
     public static final IntegerProperty STABILITY = IntegerProperty.create("stability", 1, MAX_STABILITY);
     public ArcanePortalBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(STABILITY, MAX_STABILITY));
+    }
+    @Override public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new com.arcanedomination.matter.common.blockentities.ArcanePortalBlockEntity(pos,state);
+    }
+    @Override public net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+        return net.minecraft.world.level.block.RenderShape.INVISIBLE;
     }
     private static final VoxelShape OUTLINE = Block.box(4, 1, 4, 12, 15, 12);
     @Override protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {

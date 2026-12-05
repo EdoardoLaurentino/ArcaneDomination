@@ -11,4 +11,7 @@ public final class MatterClient {
     @SubscribeEvent public static void registerMenuScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenuTypes.ARCANE_MACHINE.get(), ArcaneMachineScreen::new);
     }
+    @SubscribeEvent public static void registerRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(com.arcanedomination.matter.common.registries.minecraft.ModBlockEntityTypes.ARCANE_PORTAL.get(), com.arcanedomination.matter.client.render.ArcanePortalRenderer::new);
+    }
 }
