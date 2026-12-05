@@ -12,6 +12,7 @@ public final class ModCreativeTabs {
     public static final RegistryEntry<CreativeModeTab> TAB = CREATIVE_TABS.register("matter", () -> CreativeModeTab.builder()
         .icon(() -> ModItems.ARCANE_ESSENCE.get().getDefaultInstance()).title(Component.translatable("itemGroup.arcane_matter"))
         .displayItems((parameters, output) -> {
+            output.accept(ModItems.ARCANE_PORTAL.get());
             output.accept(ModItems.ARCANE_EXTRACTOR.get());
             output.accept(ModItems.ARCANE_DUPLICATOR.get());
             output.accept(ModItems.ARCANE_ESSENCE.get());
