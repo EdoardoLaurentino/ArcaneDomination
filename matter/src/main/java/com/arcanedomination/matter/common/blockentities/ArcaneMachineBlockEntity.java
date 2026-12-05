@@ -48,6 +48,16 @@ public final class ArcaneMachineBlockEntity extends BlockEntity implements Conte
     }
     public net.neoforged.neoforge.transfer.ResourceHandler<net.neoforged.neoforge.transfer.fluid.FluidResource> fluidPort() { return fluid() ? fluidOutput : null; }
     public int fluidAmount() { return fluidOutput.getAmountAsInt(0); }
+    public boolean voidFluidOutput() {
+        if (!fluid() || level == null || level.isClientSide() || fluidAmount() == 0) return false;
+        int amount = fluidAmount();
+        try (Transaction tx = Transaction.openRoot()) {
+            if (fluidOutput.extract(0, fluidOutput.getResource(0), amount, tx) != amount) return false;
+            tx.commit();
+        }
+        setChanged();
+        return true;
+    }
     private int progress;
     private long lastCycleTick = Long.MIN_VALUE;
     private final SimpleEnergyHandler battery = new SimpleEnergyHandler(capacityForState()) {

@@ -45,6 +45,13 @@ public final class ArcaneMachineMenu extends AbstractModContainerMenu<ArcaneMach
         }
         super.broadcastChanges();
     }
+    public static final int VOID_FLUID_BUTTON = 0;
+    @Override public boolean clickMenuButton(Player player, int id) {
+        if (id != VOID_FLUID_BUTTON || player.level().isClientSide() || !fluid() || !stillValid(player) || player.containerMenu != this) return false;
+        boolean changed = entity.voidFluidOutput();
+        if (changed) broadcastChanges();
+        return changed;
+    }
     public int progress() { return progress.get(); }
     public int energy() { return (energyHigh.get() << 16) | (energy.get() & 65535); }
     public int cost() { return (costHigh.get() << 16) | (cost.get() & 65535); }
