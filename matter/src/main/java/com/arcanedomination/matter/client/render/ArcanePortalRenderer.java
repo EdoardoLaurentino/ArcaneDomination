@@ -33,9 +33,10 @@ public final class ArcanePortalRenderer implements BlockEntityRenderer<ArcanePor
     @Override public void submit(State state,PoseStack pose,SubmitNodeCollector collector,CameraRenderState camera){
         final float t=state.time;
         pose.pushPose();
-        pose.translate(.5,.5,.5);
+        pose.translate(.5,1.0,.5);
         pose.mulPose(new Matrix4f().rotationY((float)state.yaw));
-        pose.translate(0,.012*Math.sin(t*.07),0);
+        pose.translate(0,.025*Math.sin(t*.07),0);
+        pose.scale(1.65f,2.2f,1f);
         collector.submitCustomGeometry(pose,RenderTypes.entityTranslucentEmissive(WHITE),(matrix,buffer)->draw(matrix,buffer,t));
         pose.popPose();
     }
