@@ -13,6 +13,7 @@ public final class ModCreativeTabs {
         .icon(() -> ModItems.NOETIC_CRAFTER.get().getDefaultInstance()).title(Component.translatable("itemGroup.arcane_rifts"))
         .displayItems((parameters, output) -> {
             output.accept(ModItems.NOETIC_PRESS.get());
+            output.accept(ModFluids.NOETIC_BUCKET.get());
             output.accept(ModItems.NOETIC_CRAFTER.get());
             output.accept(ModItems.NOETIC_EXPANSION.get());
             output.accept(ModItems.KNOWLEDGE_LOG.get());

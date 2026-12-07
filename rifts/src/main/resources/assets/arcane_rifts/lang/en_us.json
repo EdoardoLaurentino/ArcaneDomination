@@ -7,5 +7,8 @@
   "block.arcane_rifts.knowledge_log": "Knowledge Log",
   "block.arcane_rifts.knowledge_leaves": "Knowledge Leaves",
   "item.arcane_rifts.fruit_of_knowledge": "Fruit of Knowledge",
-  "item.arcane_rifts.noetic_expansion": "Noetic Expansion"
+  "item.arcane_rifts.noetic_expansion": "Noetic Expansion",
+  "fluid_type.arcane_rifts.noetic_fluid": "Noetic Fluid",
+  "block.arcane_rifts.noetic_fluid": "Noetic Fluid",
+  "item.arcane_rifts.noetic_fluid_bucket": "Noetic Fluid Bucket"
 }

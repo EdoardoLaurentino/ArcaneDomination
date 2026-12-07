@@ -1,6 +1,6 @@
 # Arcane Rifts — production foundation
 
-Prototype blocks and fruit are creative-placeable. The Noetic Expansion item is registered but does not yet expand a machine. Noetic Fluid, machine block entities, GUIs, tree generation and survival crafting recipes remain unimplemented.
+Prototype blocks and fruit are creative-placeable. The Noetic Expansion item is registered but does not yet expand a machine. Machine block entities, GUIs, tree generation and survival crafting recipes remain unimplemented.
 
 ## Server configuration
 
@@ -23,3 +23,7 @@ Arbitrary namespaced discipline IDs are accepted; item IDs must exist. Missing i
 ## Planned machine execution
 
 One controller, permanent template grid, shared transactional fluid and output storage. Process in bounded intervals, no actual crop growth, no chunk tickets, no continuous structure scan. Base work never requires FE. Additional work consumes FE only when it advances a productive cycle. Preserve pending work and inventory when config limits change; implement fair scheduling and transactional output insertion before consuming fluid. No schematic dependency. Grouping identical templates is an optimization, not a requirement; partial progress must never be lost or multiplied when groups change.
+
+## Noetic Fluid
+
+Registered source `arcane_rifts:noetic_fluid`, flowing variant `arcane_rifts:flowing_noetic_fluid`, liquid block and `arcane_rifts:noetic_fluid_bucket`. No infinite source conversion; temporary petrol-tinted vanilla water sprites. Native NeoForge transfer API compatible by design. Fluid production by the Press is not implemented yet.
