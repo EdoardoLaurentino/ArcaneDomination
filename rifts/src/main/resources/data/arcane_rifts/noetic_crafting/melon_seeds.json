@@ -1,0 +1,14 @@
+{
+  "discipline": "arcane_rifts:botany",
+  "template": {
+    "item": "minecraft:melon_seeds"
+  },
+  "fluid_cost": 100,
+  "duration": 200,
+  "outputs": [
+    {
+      "id": "minecraft:melon_slice",
+      "count": 4
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import net.neoforged.fml.common.Mod;
 public final class ArcaneRifts {
     public ArcaneRifts(net.neoforged.fml.ModContainer container) {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SYNCED, com.arcanedomination.rifts.config.RiftsConfig.SPEC, "arcane-rifts.toml");
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.recipe.NoeticRecipes::register);
         ModBlocks.BLOCKS.init();
         ModItems.ITEMS.init();
         ModCreativeTabs.CREATIVE_TABS.init();

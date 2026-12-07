@@ -1,0 +1,14 @@
+{
+  "discipline": "arcane_rifts:botany",
+  "template": {
+    "item": "minecraft:pumpkin_seeds"
+  },
+  "fluid_cost": 100,
+  "duration": 200,
+  "outputs": [
+    {
+      "id": "minecraft:pumpkin",
+      "count": 2
+    }
+  ]
+}

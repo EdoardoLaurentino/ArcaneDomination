@@ -1,0 +1,14 @@
+{
+  "discipline": "arcane_rifts:mycology",
+  "template": {
+    "item": "minecraft:crimson_fungus"
+  },
+  "fluid_cost": 100,
+  "duration": 200,
+  "outputs": [
+    {
+      "id": "minecraft:crimson_stem",
+      "count": 4
+    }
+  ]
+}

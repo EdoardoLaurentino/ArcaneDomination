@@ -14,6 +14,7 @@ public final class ModCreativeTabs {
         .displayItems((parameters, output) -> {
             output.accept(ModItems.NOETIC_PRESS.get());
             output.accept(ModItems.NOETIC_CRAFTER.get());
+            output.accept(ModItems.NOETIC_EXPANSION.get());
             output.accept(ModItems.KNOWLEDGE_LOG.get());
             output.accept(ModItems.KNOWLEDGE_LEAVES.get());
             output.accept(ModItems.FRUIT_OF_KNOWLEDGE.get());

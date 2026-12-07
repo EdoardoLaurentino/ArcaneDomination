@@ -19,4 +19,5 @@ public final class ModItems {
     public static final RegistryEntry<Item> KNOWLEDGE_LOG = ITEMS.register("knowledge_log", () -> new BlockItem(ModBlocks.KNOWLEDGE_LOG.get(), properties("knowledge_log").useBlockDescriptionPrefix()));
     public static final RegistryEntry<Item> KNOWLEDGE_LEAVES = ITEMS.register("knowledge_leaves", () -> new BlockItem(ModBlocks.KNOWLEDGE_LEAVES.get(), properties("knowledge_leaves").useBlockDescriptionPrefix()));
     public static final RegistryEntry<Item> FRUIT_OF_KNOWLEDGE = ITEMS.register("fruit_of_knowledge", () -> new Item(properties("fruit_of_knowledge")));
+    public static final RegistryEntry<Item> NOETIC_EXPANSION = ITEMS.register("noetic_expansion", () -> new Item(properties("noetic_expansion")));
 }

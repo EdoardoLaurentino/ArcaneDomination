@@ -1,0 +1,14 @@
+{
+  "discipline": "arcane_rifts:mycology",
+  "template": {
+    "item": "minecraft:brown_mushroom"
+  },
+  "fluid_cost": 100,
+  "duration": 200,
+  "outputs": [
+    {
+      "id": "minecraft:brown_mushroom",
+      "count": 4
+    }
+  ]
+}
