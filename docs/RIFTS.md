@@ -1,0 +1,3 @@
+# Arcane Rifts — prototype blocks
+
+Creative-placeable prototypes: `noetic_press`, `noetic_crafter`, `knowledge_log`, `knowledge_leaves`; placeholder item `fruit_of_knowledge`. All use temporary vanilla textures. No recipes, machine menus, energy handlers, fluid registry, natural tree generation or growth logic yet. Noetic Crafter is currently a single block; multiblock dimensions and functional layout are undecided. Existing dimensional rift and arcane orb placeholders are retained to preserve registry IDs. Provisional art direction: solarpunk, light ceramic, wood, glass and petrol-blue Noetic Fluid. Botany, dendrology and mycology are planned within the same crafter.

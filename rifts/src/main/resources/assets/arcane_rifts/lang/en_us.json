@@ -1,5 +1,10 @@
 {
   "block.arcane_rifts.dimensional_rift": "Dimensional Rift",
   "item.arcane_rifts.arcane_orb": "Arcane Orb",
-  "itemGroup.arcane_rifts": "Arcane Domination: Rifts"
+  "itemGroup.arcane_rifts": "Arcane Domination: Rifts",
+  "block.arcane_rifts.noetic_press": "Noetic Press",
+  "block.arcane_rifts.noetic_crafter": "Noetic Crafter",
+  "block.arcane_rifts.knowledge_log": "Knowledge Log",
+  "block.arcane_rifts.knowledge_leaves": "Knowledge Leaves",
+  "item.arcane_rifts.fruit_of_knowledge": "Fruit of Knowledge"
 }

@@ -20,4 +20,9 @@ public final class ModBlocks {
         return BLOCKS.register(id, () -> new ArcaneSourceBlock(properties(id).strength(-1.0F, 3600000.0F).lightLevel(state -> 7), discipline));
     }
     public static final RegistryEntry<Block> DIMENSIONAL_RIFT = source("dimensional_rift", Discipline.DIMENSIONAL);
+    // Placeable prototypes; gameplay and final models are intentionally deferred.
+    public static final RegistryEntry<Block> NOETIC_PRESS = BLOCKS.register("noetic_press", () -> new Block(properties("noetic_press").strength(3.0F)));
+    public static final RegistryEntry<Block> NOETIC_CRAFTER = BLOCKS.register("noetic_crafter", () -> new Block(properties("noetic_crafter").strength(3.0F)));
+    public static final RegistryEntry<Block> KNOWLEDGE_LOG = BLOCKS.register("knowledge_log", () -> new Block(properties("knowledge_log").sound(SoundType.WOOD).strength(2.0F)));
+    public static final RegistryEntry<Block> KNOWLEDGE_LEAVES = BLOCKS.register("knowledge_leaves", () -> new Block(properties("knowledge_leaves").sound(SoundType.GRASS).strength(0.2F)));
 }

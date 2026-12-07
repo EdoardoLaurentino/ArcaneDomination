@@ -10,8 +10,13 @@ public final class ModCreativeTabs {
     private ModCreativeTabs() {}
     public static final ResourcefulRegistry<CreativeModeTab> CREATIVE_TABS = RegistryHelper.create(BuiltInRegistries.CREATIVE_MODE_TAB, ModConstants.MOD_ID);
     public static final RegistryEntry<CreativeModeTab> TAB = CREATIVE_TABS.register("rifts", () -> CreativeModeTab.builder()
-        .icon(() -> ModItems.ARCANE_ORB.get().getDefaultInstance()).title(Component.translatable("itemGroup.arcane_rifts"))
+        .icon(() -> ModItems.NOETIC_CRAFTER.get().getDefaultInstance()).title(Component.translatable("itemGroup.arcane_rifts"))
         .displayItems((parameters, output) -> {
+            output.accept(ModItems.NOETIC_PRESS.get());
+            output.accept(ModItems.NOETIC_CRAFTER.get());
+            output.accept(ModItems.KNOWLEDGE_LOG.get());
+            output.accept(ModItems.KNOWLEDGE_LEAVES.get());
+            output.accept(ModItems.FRUIT_OF_KNOWLEDGE.get());
             output.accept(ModItems.DIMENSIONAL_RIFT.get());
             output.accept(ModItems.ARCANE_ORB.get());
         }).build());
