@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "side": "minecraft:block/smooth_quartz",
-    "top": "minecraft:block/cut_copper",
-    "bottom": "minecraft:block/smooth_quartz"
+    "side": "arcane_rifts:block/noetic_press",
+    "top": "arcane_rifts:block/machine_top",
+    "bottom": "arcane_rifts:block/machine_base"
   }
 }

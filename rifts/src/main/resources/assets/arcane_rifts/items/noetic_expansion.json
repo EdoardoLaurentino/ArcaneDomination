@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "minecraft:item/echo_shard"
+    "model": "arcane_rifts:item/noetic_expansion"
   }
 }

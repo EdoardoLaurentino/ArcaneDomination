@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "side": "minecraft:block/moss_block",
-    "top": "minecraft:block/moss_block",
-    "bottom": "minecraft:block/moss_block"
+    "all": "arcane_rifts:block/knowledge_leaves"
   }
 }
