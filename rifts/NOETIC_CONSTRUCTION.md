@@ -1,6 +1,6 @@
 # Noetic facility test blueprint
 
-Place the supplied cleaned greenhouse NBT at `config/arcane-rifts/greenhouse.nbt` on the server (or local game instance) before startup. The binary is distributed separately from the source branch.
+The default greenhouse is loaded directly from the Arcane Rifts JAR at `data/arcane_rifts/structure/greenhouse.nbt`. No installation step is required for players. Server administrators may optionally override it by placing a custom `greenhouse.nbt` in `config/arcane-rifts/` before startup. Invalid overrides are reported rather than silently falling back. For development, the supplied cleaned NBT must be committed to `rifts/src/main/resources/data/arcane_rifts/structure/greenhouse.nbt` before packaging.
 
 Use `/give @s arcane_rifts:facility_blueprint` in Creative, then right-click the top of a ground block. The controller is installed at the service entrance; the greenhouse extends toward positive Z, centered on the controller's X coordinate. The footprint is 150 x 122 blocks, and the original ground plane is at y=4 of the blueprint.
 

@@ -26,9 +26,21 @@ public final class FacilityBlueprint {
         plan=null;
         Path path=FMLPaths.CONFIGDIR.get().resolve("arcane-rifts").resolve("greenhouse.nbt");
         try{
-            if(!Files.isRegularFile(path))throw new java.io.IOException("Missing config/arcane-rifts/greenhouse.nbt");
-            if(Files.size(path)>8*1024*1024)throw new java.io.IOException("Compressed blueprint too large");
-            byte[] bytes=Files.readAllBytes(path);
+            final int maxBytes=8*1024*1024;
+            byte[] bytes;
+            if(Files.exists(path)){
+                if(!Files.isRegularFile(path))throw new java.io.IOException("Invalid greenhouse override: "+path);
+                if(Files.size(path)>maxBytes)throw new java.io.IOException("Compressed blueprint too large");
+                try(var stream=Files.newInputStream(path)){bytes=stream.readNBytes(maxBytes+1);}
+                LogUtils.getLogger().info("Using custom Noetic greenhouse from {}",path);
+            }else{
+                try(var stream=FacilityBlueprint.class.getResourceAsStream("/data/arcane_rifts/structure/greenhouse.nbt")){
+                    if(stream==null)throw new java.io.IOException("Built-in greenhouse missing from Arcane Rifts JAR");
+                    bytes=stream.readNBytes(maxBytes+1);
+                }
+                LogUtils.getLogger().info("Using bundled Noetic greenhouse");
+            }
+            if(bytes.length>maxBytes)throw new java.io.IOException("Compressed blueprint too large");
             String fingerprint=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
             CompoundTag tag=NbtIo.readCompressed(new java.io.ByteArrayInputStream(bytes),NbtAccounter.create(128L*1024*1024));
             tag=DataFixTypes.STRUCTURE.updateToCurrentVersion(DataFixers.getDataFixer(),tag,tag.getIntOr("DataVersion",3955));
