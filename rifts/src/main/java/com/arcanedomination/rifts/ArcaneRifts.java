@@ -9,6 +9,7 @@ public final class ArcaneRifts {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.recipe.NoeticRecipes::register);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.recipe.NoeticMixingRecipes::register);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.construction.FacilityBlueprint::load);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.construction.FacilityPlacementPreview::tick);
         ModBlocks.BLOCKS.init();
         ModItems.ITEMS.init();
         ModBlockEntityTypes.TYPES.init();

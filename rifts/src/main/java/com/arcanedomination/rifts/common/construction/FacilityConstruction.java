@@ -30,10 +30,11 @@ public final class FacilityConstruction {
         if(phase==DONE)return 100;if(p==null||phase==0)return 0;
         return phase==CHECK?0:phase==PORTS?99:(int)Math.min(99,100L*cursor/p.entries().size());
     }
+    public static BlockPos originFor(BlockPos anchor,FacilityBlueprint.Plan plan){return anchor.offset(-plan.width()/2,-5,3);}
     public boolean begin(BlockPos anchor){
         var p=FacilityBlueprint.plan();if(p==null||phase!=0)return false;
         // Anchor is the service controller, outside the negative-Z facade; original ground plane is y=4.
-        origin=anchor.offset(-p.width()/2,-5,3);
+        origin=originFor(anchor,p);
         fingerprint=p.fingerprint();cursor=0;phase=CHECK;status="Checking site";return true;
     }
     private static List<Block> ports(){return List.of(ModBlocks.PORT_ENERGY.get(),ModBlocks.PORT_NOETIC_INPUT.get(),
