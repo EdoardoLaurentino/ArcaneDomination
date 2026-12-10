@@ -8,6 +8,7 @@ public final class ArcaneRifts {
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.SYNCED, com.arcanedomination.rifts.config.RiftsConfig.SPEC, "arcane-rifts.toml");
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.recipe.NoeticRecipes::register);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.recipe.NoeticMixingRecipes::register);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.construction.FacilityBlueprint::load);
         ModBlocks.BLOCKS.init();
         ModItems.ITEMS.init();
         ModBlockEntityTypes.TYPES.init();

@@ -16,6 +16,9 @@ public final class NoeticFacilityBlock extends BasicMixerBlock {
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new NoeticFacilityBlockEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide()?null:createTickerHelper(type,ModBlockEntityTypes.NOETIC_FACILITY.get(),NoeticFacilityBlockEntity::tick);}
     @Override public InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+        if(!level.isClientSide()&&level.getBlockEntity(pos) instanceof NoeticFacilityBlockEntity c&&c.constructing()){
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(c.constructionStatus()+" ("+c.constructionPercent()+"%)"));return InteractionResult.SUCCESS;
+        }
         if(player.isShiftKeyDown()){
             if(!level.isClientSide()&&level.getBlockEntity(pos) instanceof NoeticFacilityBlockEntity facility)
                 com.arcanedomination.rifts.common.blockentities.FacilityPortBlockEntity.select(player,facility);

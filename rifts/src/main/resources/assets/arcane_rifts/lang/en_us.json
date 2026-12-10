@@ -20,5 +20,6 @@
   "block.arcane_rifts.port_fluid_input": "Noetic Mixer Fluid Input",
   "block.arcane_rifts.port_fluid_output": "Noetic Mixer Fluid Output",
   "block.arcane_rifts.port_noetic_input": "Noetic Noetic Fluid Input",
-  "block.arcane_rifts.port_alchemy": "Noetic Alchemy Input"
+  "block.arcane_rifts.port_alchemy": "Noetic Alchemy Input",
+  "item.arcane_rifts.facility_blueprint": "Noetic Facility Blueprint"
 }

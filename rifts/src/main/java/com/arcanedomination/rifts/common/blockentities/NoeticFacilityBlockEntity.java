@@ -29,6 +29,11 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     private final BitSet farmActive=new BitSet(LIMIT), woodActive=new BitSet(LIMIT);
     private int gridSize=RiftsConfig.SPEC.isLoaded()?RiftsConfig.initialGrid():3;
     private int cursor;
+    private final com.arcanedomination.rifts.common.construction.FacilityConstruction construction=new com.arcanedomination.rifts.common.construction.FacilityConstruction();
+    public boolean beginConstruction(){boolean started=construction.begin(worldPosition);if(started)setChanged();return started;}
+    public String constructionStatus(){return construction.status();}
+    public int constructionPercent(){return construction.percent();}
+    public boolean constructing(){return construction.active();}
     private static final int ALCHEMY_LANES=8;
     private final int[] brewProgress=new int[ALCHEMY_LANES], brewHash=new int[ALCHEMY_LANES];
     private final ItemStacksResourceHandler alchemy=new ItemStacksResourceHandler(16){
@@ -154,6 +159,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     }
     @Override public void tick(){
         if(level==null||level.isClientSide()||!RiftsConfig.ENABLED.get())return;
+        if(construction.active()){if(level instanceof net.minecraft.server.level.ServerLevel server)construction.tick(server,this);return;}
         if(RiftsConfig.ENERGY_ENABLED.get())super.tick();
         if(level.getGameTime()%RiftsConfig.PROCESS_INTERVAL.get()!=0)return;
         for(int i=0;i<fluidOutputs.size();i++){
@@ -255,7 +261,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
         }
     }
     @Override protected void saveAdditional(ValueOutput out){
-        super.saveAdditional(out);out.putString("facility_id",facilityId);if(energyPortPosition!=null)out.store("energy_port",BlockPos.CODEC,energyPortPosition);out.putChild("agriculture",agriculture);out.putChild("woodworking",woodworking);out.putChild("products",product);out.putChild("noetic_tank",noeticTank);out.putChild("facility_energy",battery);out.putInt("grid_size",gridSize);out.putChild("alchemy",alchemy);out.putChild("recycle_filter",recycleFilter);out.putBoolean("recycling",recycling);out.store("brew_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(brewProgress));out.store("brew_hash",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(brewHash));
+        super.saveAdditional(out);construction.save(out);out.putString("facility_id",facilityId);if(energyPortPosition!=null)out.store("energy_port",BlockPos.CODEC,energyPortPosition);out.putChild("agriculture",agriculture);out.putChild("woodworking",woodworking);out.putChild("products",product);out.putChild("noetic_tank",noeticTank);out.putChild("facility_energy",battery);out.putInt("grid_size",gridSize);out.putChild("alchemy",alchemy);out.putChild("recycle_filter",recycleFilter);out.putBoolean("recycling",recycling);out.store("brew_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(brewProgress));out.store("brew_hash",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(brewHash));
         out.store("farm_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(farmProgress));
         out.store("wood_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(woodProgress));
         out.store("farm_hash",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(farmHash));
@@ -263,7 +269,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     }
     private static void restore(ValueInput in,String key,int[] dst){var data=in.read(key,com.mojang.serialization.Codec.INT_STREAM).map(java.util.stream.IntStream::toArray).orElse(new int[0]);System.arraycopy(data,0,dst,0,Math.min(data.length,dst.length));}
     @Override protected void loadAdditional(ValueInput in){
-        super.loadAdditional(in);facilityId=in.getStringOr("facility_id",facilityId);energyPortPosition=in.read("energy_port",BlockPos.CODEC).orElse(null);gridSize=Math.max(1,Math.min(RiftsConfig.GRID_LIMIT,in.getIntOr("grid_size",3)));
+        super.loadAdditional(in);construction.load(in);facilityId=in.getStringOr("facility_id",facilityId);energyPortPosition=in.read("energy_port",BlockPos.CODEC).orElse(null);gridSize=Math.max(1,Math.min(RiftsConfig.GRID_LIMIT,in.getIntOr("grid_size",3)));
         in.readChild("agriculture",agriculture);in.readChild("woodworking",woodworking);in.readChild("products",product);in.readChild("noetic_tank",noeticTank);in.readChild("facility_energy",battery);
         in.readChild("alchemy",alchemy);in.readChild("recycle_filter",recycleFilter);recycling=in.getBooleanOr("recycling",false);restore(in,"brew_progress",brewProgress);restore(in,"brew_hash",brewHash);
         restore(in,"farm_progress",farmProgress);restore(in,"wood_progress",woodProgress);restore(in,"farm_hash",farmHash);restore(in,"wood_hash",woodHash);

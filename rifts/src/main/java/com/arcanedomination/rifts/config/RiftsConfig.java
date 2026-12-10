@@ -12,6 +12,8 @@ public final class RiftsConfig {
     public static final ModConfigSpec.IntValue PRESS_TICKS, FLUID_PER_FRUIT;
     public static final ModConfigSpec.IntValue BASIC_MIXER_TIME_MULTIPLIER, FACILITY_MIXER_FE_PER_TICK;
     public static final ModConfigSpec.IntValue ALCHEMY_TICKS, ALCHEMY_FLUID;
+    public static final ModConfigSpec.BooleanValue CONSTRUCTION_ENABLED, CONSTRUCTION_CREATIVE_ONLY;
+    public static final ModConfigSpec.IntValue CONSTRUCTION_BUDGET;
     public static final ModConfigSpec SPEC;
     static {
         B.push("noetic_crafter");
@@ -40,6 +42,11 @@ public final class RiftsConfig {
         B.push("alchemy");
         ALCHEMY_TICKS=B.defineInRange("brewTicks",400,1,72000);
         ALCHEMY_FLUID=B.defineInRange("noeticPerPotion",100,1,100000000);
+        B.pop();
+        B.push("construction");
+        CONSTRUCTION_ENABLED=B.define("enabled",true);
+        CONSTRUCTION_CREATIVE_ONLY=B.comment("Keep enabled until claim integration and survival costs are finalized.").define("creativeOnly",true);
+        CONSTRUCTION_BUDGET=B.defineInRange("blocksPerTickPerDimension",128,1,1024);
         B.pop();
         SPEC=B.build();
     }

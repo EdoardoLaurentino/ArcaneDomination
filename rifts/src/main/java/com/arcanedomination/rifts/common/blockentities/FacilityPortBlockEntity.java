@@ -42,6 +42,13 @@ public final class FacilityPortBlockEntity extends BlockEntity {
         if(role()==FacilityPortBlock.Role.ENERGY)c.setEnergyPort(worldPosition);
         setChanged();player.sendOverlayMessage(Component.literal("Noetic port linked."));
     }
+    public boolean connectedTo(NoeticFacilityBlockEntity c){return target!=null&&target.equals(c.getBlockPos())&&targetId.equals(c.facilityId());}
+    public void linkGenerated(NoeticFacilityBlockEntity c){
+        if(c.getLevel()!=level||!withinRange(c.getBlockPos()))return;
+        target=c.getBlockPos().immutable();targetId=c.facilityId();
+        if(role()==FacilityPortBlock.Role.ENERGY)c.setEnergyPort(worldPosition);
+        setChanged();
+    }
     private boolean withinRange(BlockPos p){
         return Math.abs((long)p.getX()-worldPosition.getX())<=MAX_RANGE&&Math.abs((long)p.getY()-worldPosition.getY())<=MAX_RANGE&&Math.abs((long)p.getZ()-worldPosition.getZ())<=MAX_RANGE;
     }

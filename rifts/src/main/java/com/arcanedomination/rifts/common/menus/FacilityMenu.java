@@ -32,7 +32,7 @@ public final class FacilityMenu extends AbstractModContainerMenu<NoeticFacilityB
     private void slot(ItemStacksResourceHandler h,int index,int x,int y,java.util.function.BooleanSupplier visible,boolean output,boolean template){
         addSlot(new ResourceHandlerSlot(h,h::set,index,x,y){
             @Override public boolean isActive(){return visible.getAsBoolean();}
-            @Override public boolean mayPlace(ItemStack s){return isActive()&&!output&&(!template||h.isValid(index,ItemResource.of(s)));}
+            @Override public boolean mayPlace(ItemStack s){return isActive()&&!output&&(player.level().isClientSide()||h.isValid(index,ItemResource.of(s)));}
             @Override public boolean mayPickup(Player p){return isActive();}
             @Override public int getMaxStackSize(){return template?1:super.getMaxStackSize();}
             @Override public int getMaxStackSize(ItemStack s){return template?1:super.getMaxStackSize(s);}
