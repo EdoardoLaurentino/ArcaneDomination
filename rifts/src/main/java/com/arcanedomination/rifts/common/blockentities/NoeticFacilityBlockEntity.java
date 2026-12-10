@@ -209,7 +209,8 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
         try(Transaction tx=Transaction.openRoot()){
             if(extra>0&&battery.extract(extra*price,tx)!=extra*price)return;
             if(next>=duration){
-                if(!insertProduct(output,tx)||!insertProduct(net.neoforged.neoforge.common.CommonHooks.getCraftingRemainder(reagent.toStack(1)),tx))return;
+                var remainder=reagent.toStack(1).getCraftingRemainder();
+                if(!insertProduct(output,tx)||(remainder!=null&&!insertProduct(remainder.create(),tx)))return;
                 if(noeticTank.extract(0,noetic(),cost,tx)!=cost)return;
                 if(alchemy.extract(i,bottle,1,tx)!=1||alchemy.extract(i+ALCHEMY_LANES,reagent,1,tx)!=1)return;
                 next=0;
