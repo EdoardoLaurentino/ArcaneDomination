@@ -1,0 +1,15 @@
+{
+  "items_in": [
+    {
+      "id": "arcane_rifts:fruit_of_knowledge",
+      "amount": 1
+    }
+  ],
+  "fluids_out": [
+    {
+      "id": "arcane_rifts:noetic_fluid",
+      "amount": 1000
+    }
+  ],
+  "duration": 200
+}

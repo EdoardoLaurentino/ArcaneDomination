@@ -12,6 +12,7 @@ public final class ModCreativeTabs {
     public static final RegistryEntry<CreativeModeTab> TAB = CREATIVE_TABS.register("rifts", () -> CreativeModeTab.builder()
         .icon(() -> ModItems.NOETIC_CRAFTER.get().getDefaultInstance()).title(Component.translatable("itemGroup.arcane_rifts"))
         .displayItems((parameters, output) -> {
+            output.accept(ModItems.BASIC_MIXER.get());
             output.accept(ModItems.NOETIC_PRESS.get());
             output.accept(ModFluids.NOETIC_BUCKET.get());
             output.accept(ModItems.NOETIC_CRAFTER.get());

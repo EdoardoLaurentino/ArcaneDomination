@@ -1,0 +1,19 @@
+{
+  "items_in": [
+    {
+      "id": "arcane_rifts:fruit_of_knowledge",
+      "amount": 1
+    },
+    {
+      "id": "minecraft:bucket",
+      "amount": 1
+    }
+  ],
+  "items_out": [
+    {
+      "id": "arcane_rifts:noetic_fluid_bucket",
+      "amount": 1
+    }
+  ],
+  "duration": 200
+}

@@ -10,6 +10,13 @@ public final class ArcaneRifts {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.arcanedomination.rifts.common.recipe.NoeticMixingRecipes::register);
         ModBlocks.BLOCKS.init();
         ModItems.ITEMS.init();
+        ModBlockEntityTypes.TYPES.init();
+        ModMenuTypes.MENUS.init();
+        modBus.addListener(this::registerCapabilities);
         ModCreativeTabs.CREATIVE_TABS.init();
+    }
+    private void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event){
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,ModBlockEntityTypes.BASIC_MIXER.get(),(m,side)->m.automationItems(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK,ModBlockEntityTypes.BASIC_MIXER.get(),(m,side)->m.automationFluids(side));
     }
 }

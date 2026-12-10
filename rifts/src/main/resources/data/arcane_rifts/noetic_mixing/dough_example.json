@@ -1,0 +1,21 @@
+{
+  "items_in": [
+    {
+      "id": "minecraft:wheat",
+      "amount": 3
+    }
+  ],
+  "fluids_in": [
+    {
+      "id": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "items_out": [
+    {
+      "id": "minecraft:bread",
+      "amount": 1
+    }
+  ],
+  "duration": 100
+}
