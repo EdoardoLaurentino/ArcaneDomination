@@ -13,6 +13,7 @@ import net.neoforged.neoforge.client.fluid.FluidTintSources;
 @EventBusSubscriber(modid="arcane_rifts",value=Dist.CLIENT)
 public final class RiftsClient {
     @SubscribeEvent public static void registerMenuScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event){
+        event.register(com.arcanedomination.rifts.common.registries.minecraft.ModMenuTypes.FACILITY.get(),com.arcanedomination.rifts.client.screen.FacilityScreen::new);
         event.register(com.arcanedomination.rifts.common.registries.minecraft.ModMenuTypes.BASIC_MIXER.get(),com.arcanedomination.rifts.client.screen.BasicMixerScreen::new);
     }
     @SubscribeEvent public static void registerFluidModels(RegisterFluidModelsEvent event){

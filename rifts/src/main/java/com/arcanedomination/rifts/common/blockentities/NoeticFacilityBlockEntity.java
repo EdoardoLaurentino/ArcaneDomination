@@ -32,6 +32,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     private static final int ALCHEMY_LANES=8;
     private final int[] brewProgress=new int[ALCHEMY_LANES], brewHash=new int[ALCHEMY_LANES];
     private final ItemStacksResourceHandler alchemy=new ItemStacksResourceHandler(16){
+        @Override public boolean isValid(int i,ItemResource r){return !r.isEmpty()&&(i<ALCHEMY_LANES)==r.toStack(1).has(net.minecraft.core.component.DataComponents.POTION_CONTENTS);}
         @Override protected void onContentsChanged(int i,ItemStack previous){brewProgress[i%ALCHEMY_LANES]=0;brewHash[i%ALCHEMY_LANES]=0;setChanged();}
     };
     private final ResourceHandler<ItemResource> alchemyPort=itemPort(alchemy,true);
@@ -98,6 +99,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     private final ResourceHandler<ItemResource> farmPort=itemPort(agriculture,true), woodPort=itemPort(woodworking,true), productPort=itemPort(product,false);
     public NoeticFacilityBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntityTypes.NOETIC_FACILITY.get(),pos,state);}
     public int activeSlots(){return gridSize*gridSize;}
+    private boolean activeTemplate(int i){return i>=0&&i<LIMIT&&i/15<gridSize&&i%15<gridSize;}
     public int outputSlots(){return RiftsConfig.SPEC.isLoaded()?RiftsConfig.OUTPUT_SLOTS.get():27;}
     public ItemStacksResourceHandler agriculture(){return agriculture;}
     public ItemStacksResourceHandler woodworking(){return woodworking;}
@@ -111,11 +113,11 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     private ItemStacksResourceHandler templates(Identifier discipline,int[] progress,int[] hash,BitSet active){
         return new ItemStacksResourceHandler(LIMIT){
             @Override public boolean isValid(int i,ItemResource r){
-                if(i>=activeSlots()||r.isEmpty())return false;
+                if(!activeTemplate(i)||r.isEmpty())return false;
                 var recipe=NoeticRecipes.find(BuiltInRegistries.ITEM.getKey(r.toStack(1).getItem()));
                 return recipe!=null&&discipline.equals(recipe.discipline());
             }
-            @Override public long getCapacityAsLong(int i,ItemResource r){return i<activeSlots()?1:0;}
+            @Override public long getCapacityAsLong(int i,ItemResource r){return activeTemplate(i)?1:0;}
             @Override protected void onContentsChanged(int i,ItemStack previous){
                 progress[i]=0;hash[i]=0;active.set(i,!getResource(i).isEmpty());setChanged();
             }
@@ -169,7 +171,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
         if(noeticAmount()>0){
             int span=slots*2;
             for(int offset=0;offset<span;offset++){
-                int k=(cursor+offset)%span, i=k%slots;
+                int k=(cursor+offset)%span, logical=k%slots, i=(logical/gridSize)*15+logical%gridSize;
                 if(k<slots){if(farmActive.get(i))work(agriculture,i,farmProgress,farmHash,BOTANY,step);}
                 else if(woodActive.get(i))work(woodworking,i,woodProgress,woodHash,WOOD,step);
                 if(noeticAmount()==0)break;
@@ -270,5 +272,6 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){
         super.preRemoveSideEffects(pos,state);if(level!=null&&!level.isClientSide()){Containers.dropContents(level,pos,agriculture.copyToList());Containers.dropContents(level,pos,woodworking.copyToList());Containers.dropContents(level,pos,product.copyToList());Containers.dropContents(level,pos,alchemy.copyToList());Containers.dropContents(level,pos,recycleFilter.copyToList());}
     }
+    @Override public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id,net.minecraft.world.entity.player.Inventory inv,net.minecraft.world.entity.player.Player player){return new com.arcanedomination.rifts.common.menus.FacilityMenu(id,inv,this);}
     @Override public Component getDisplayName(){return Component.translatable("block.arcane_rifts.noetic_crafter");}
 }
