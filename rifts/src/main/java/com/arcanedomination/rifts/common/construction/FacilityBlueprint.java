@@ -52,9 +52,19 @@ public final class FacilityBlueprint {
             var states=new ArrayList<BlockState>(palette.size());
             for(int i=0;i<palette.size();i++){
                 var state=palette.getCompoundOrEmpty(i);
-                var id=Identifier.tryParse(state.getStringOr("Name",""));
-                if(id==null||!id.getNamespace().equals("minecraft")||!BuiltInRegistries.BLOCK.containsKey(id))throw new IllegalArgumentException("Unknown or non-vanilla palette entry: "+id);
-                states.add(NbtUtils.readBlockState(BuiltInRegistries.BLOCK,state));
+                // The structure data fixer migrates Name/Properties to id/properties in 26.3.
+                String name=state.getStringOr("id",state.getStringOr("Name",""));
+                if(name.isBlank())throw new IllegalArgumentException("Missing block id in palette entry "+i+": "+state);
+                var id=Identifier.tryParse(name);
+                if(id==null||!id.getNamespace().equals("minecraft")||!BuiltInRegistries.BLOCK.containsKey(id))
+                    throw new IllegalArgumentException("Unknown or non-vanilla block at palette index "+i+": "+name);
+                var normalized=new CompoundTag();
+                normalized.putString("id",id.toString());
+                normalized.put("properties",state.getCompoundOrEmpty("properties").isEmpty()?state.getCompoundOrEmpty("Properties"):state.getCompoundOrEmpty("properties"));
+                var decoded=NbtUtils.readBlockState(BuiltInRegistries.BLOCK,normalized);
+                if(!BuiltInRegistries.BLOCK.getKey(decoded.getBlock()).equals(id))
+                    throw new IllegalArgumentException("Unable to decode palette entry "+i+": "+name);
+                states.add(decoded);
             }
             var entries=new ArrayList<Entry>(blocks.size());var seen=new HashSet<BlockPos>();
             for(int i=0;i<blocks.size();i++){
