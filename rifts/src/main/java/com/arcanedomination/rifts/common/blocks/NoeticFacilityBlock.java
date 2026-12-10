@@ -15,6 +15,14 @@ public final class NoeticFacilityBlock extends BasicMixerBlock {
     public NoeticFacilityBlock(Properties p){super(p);}
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new NoeticFacilityBlockEntity(pos,state);}
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,BlockState state,BlockEntityType<T> type){return level.isClientSide()?null:createTickerHelper(type,ModBlockEntityTypes.NOETIC_FACILITY.get(),NoeticFacilityBlockEntity::tick);}
+    @Override public InteractionResult useWithoutItem(BlockState state,Level level,BlockPos pos,Player player,BlockHitResult hit){
+        if(player.isShiftKeyDown()){
+            if(!level.isClientSide()&&level.getBlockEntity(pos) instanceof NoeticFacilityBlockEntity facility)
+                com.arcanedomination.rifts.common.blockentities.FacilityPortBlockEntity.select(player,facility);
+            return InteractionResult.SUCCESS;
+        }
+        return super.useWithoutItem(state,level,pos,player,hit);
+    }
     @Override protected InteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         if(stack.is(ModItems.NOETIC_EXPANSION.get())){
             if(level.isClientSide())return InteractionResult.SUCCESS;

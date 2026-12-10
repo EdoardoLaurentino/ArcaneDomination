@@ -11,5 +11,13 @@
   "fluid_type.arcane_rifts.noetic_fluid": "Noetic Fluid",
   "block.arcane_rifts.noetic_fluid": "Noetic Fluid",
   "item.arcane_rifts.noetic_fluid_bucket": "Noetic Fluid Bucket",
-  "block.arcane_rifts.basic_mixer": "Basic Noetic Mixer"
+  "block.arcane_rifts.basic_mixer": "Basic Noetic Mixer",
+  "block.arcane_rifts.port_energy": "Noetic Energy Input",
+  "block.arcane_rifts.port_agriculture": "Noetic Agriculture Input",
+  "block.arcane_rifts.port_woodworking": "Noetic Woodworking Input",
+  "block.arcane_rifts.port_item_input": "Noetic Mixer Item Input",
+  "block.arcane_rifts.port_item_output": "Noetic Item Output",
+  "block.arcane_rifts.port_fluid_input": "Noetic Mixer Fluid Input",
+  "block.arcane_rifts.port_fluid_output": "Noetic Mixer Fluid Output",
+  "block.arcane_rifts.port_noetic_input": "Noetic Noetic Fluid Input"
 }

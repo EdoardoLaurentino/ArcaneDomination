@@ -29,6 +29,23 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     private final BitSet farmActive=new BitSet(LIMIT), woodActive=new BitSet(LIMIT);
     private int gridSize=RiftsConfig.SPEC.isLoaded()?RiftsConfig.initialGrid():3;
     private int cursor;
+    private String facilityId=UUID.randomUUID().toString();
+    private BlockPos energyPortPosition;
+    public String facilityId(){return facilityId;}
+    public void setEnergyPort(BlockPos pos){energyPortPosition=pos.immutable();setChanged();}
+    public boolean isEnergyPort(BlockPos pos){return pos.equals(energyPortPosition);}
+    private final ResourceHandler<ItemResource> combinedOutput=new ResourceHandler<>(){
+        private ResourceHandler<ItemResource> handler(int i){return i<product.size()?productPort:mixerOutput();}
+        private int index(int i){return i<product.size()?i:i-product.size();}
+        public int size(){return product.size()+mixerOutput().size();}
+        public ItemResource getResource(int i){return handler(i).getResource(index(i));}
+        public long getAmountAsLong(int i){return handler(i).getAmountAsLong(index(i));}
+        public long getCapacityAsLong(int i,ItemResource r){return 0;}
+        public boolean isValid(int i,ItemResource r){return false;}
+        public int insert(int i,ItemResource r,int n,TransactionContext tx){return 0;}
+        public int extract(int i,ItemResource r,int n,TransactionContext tx){return handler(i).extract(index(i),r,n,tx);}
+    };
+    public ResourceHandler<ItemResource> allItemOutputs(){return combinedOutput;}
     private final ItemStacksResourceHandler agriculture=templates(BOTANY,farmProgress,farmHash,farmActive);
     private final ItemStacksResourceHandler woodworking=templates(WOOD,woodProgress,woodHash,woodActive);
     private final ItemStacksResourceHandler product=new ItemStacksResourceHandler(108){
@@ -157,7 +174,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
         }
     }
     @Override protected void saveAdditional(ValueOutput out){
-        super.saveAdditional(out);out.putChild("agriculture",agriculture);out.putChild("woodworking",woodworking);out.putChild("products",product);out.putChild("noetic_tank",noeticTank);out.putChild("facility_energy",battery);out.putInt("grid_size",gridSize);
+        super.saveAdditional(out);out.putString("facility_id",facilityId);if(energyPortPosition!=null)out.store("energy_port",BlockPos.CODEC,energyPortPosition);out.putChild("agriculture",agriculture);out.putChild("woodworking",woodworking);out.putChild("products",product);out.putChild("noetic_tank",noeticTank);out.putChild("facility_energy",battery);out.putInt("grid_size",gridSize);
         out.store("farm_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(farmProgress));
         out.store("wood_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(woodProgress));
         out.store("farm_hash",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(farmHash));
@@ -165,7 +182,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     }
     private static void restore(ValueInput in,String key,int[] dst){var data=in.read(key,com.mojang.serialization.Codec.INT_STREAM).map(java.util.stream.IntStream::toArray).orElse(new int[0]);System.arraycopy(data,0,dst,0,Math.min(data.length,dst.length));}
     @Override protected void loadAdditional(ValueInput in){
-        super.loadAdditional(in);gridSize=Math.max(1,Math.min(RiftsConfig.GRID_LIMIT,in.getIntOr("grid_size",3)));
+        super.loadAdditional(in);facilityId=in.getStringOr("facility_id",facilityId);energyPortPosition=in.read("energy_port",BlockPos.CODEC).orElse(null);gridSize=Math.max(1,Math.min(RiftsConfig.GRID_LIMIT,in.getIntOr("grid_size",3)));
         in.readChild("agriculture",agriculture);in.readChild("woodworking",woodworking);in.readChild("products",product);in.readChild("noetic_tank",noeticTank);in.readChild("facility_energy",battery);
         restore(in,"farm_progress",farmProgress);restore(in,"wood_progress",woodProgress);restore(in,"farm_hash",farmHash);restore(in,"wood_hash",woodHash);
         farmActive.clear();woodActive.clear();for(int i=0;i<LIMIT;i++){farmActive.set(i,!agriculture.getResource(i).isEmpty());woodActive.set(i,!woodworking.getResource(i).isEmpty());}
