@@ -91,7 +91,7 @@ public final class FacilityMenu extends AbstractModContainerMenu<NoeticFacilityB
         else return false;
         broadcastChanges();return true;
     }
-    @Override public void clicked(int index,int button,ClickType type,Player player){
+    @Override public void clicked(int index,int button,ContainerInput type,Player player){
         if(index>=0&&index<MACHINE_SLOTS&&!slots.get(index).isActive())return;
         super.clicked(index,button,type,player);
     }
