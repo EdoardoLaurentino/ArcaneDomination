@@ -58,9 +58,18 @@ public final class FacilityConstruction {
         if(phase==CHECK||phase==BUILD){
             while(cursor<entries.size()&&budget.left>0){
                 var entry=entries.get(cursor);BlockPos pos=origin.offset(entry.relative());
+                // Superflat worlds can have fewer underground layers than the imported foundation.
+                // Clip only buried foundation entries; never clip the building above its ground plane.
+                boolean foundation=entry.relative().getY()<=4;
+                if(level.isOutsideBuildHeight(pos)){
+                    if(foundation&&pos.getY()<controller.getBlockPos().getY()){cursor++;budget.left--;controller.setChanged();continue;}
+                    status="Outside world height at "+pos.toShortString();return;
+                }
                 if(!level.hasChunkAt(pos)){status="Waiting for loaded chunk at "+pos.toShortString();return;}
+                if(foundation&&level.getBlockState(pos).is(Blocks.BEDROCK)){cursor++;budget.left--;controller.setChanged();continue;}
+                status=phase==CHECK?"Checking site "+(100L*cursor/entries.size())+"%":"Building";
                 if(phase==BUILD&&level.getBlockState(pos).equals(entry.state())){cursor++;budget.left--;controller.setChanged();continue;}
-                if(!allowed(level,pos,entry.state(),entry.relative().getY()<=4)){status="Obstructed at "+pos.toShortString();return;}
+                if(!allowed(level,pos,entry.state(),foundation)){status="Obstructed at "+pos.toShortString();return;}
                 if(phase==BUILD&&!level.setBlock(pos,entry.state(),FLAGS)){status="Unable to place at "+pos.toShortString();return;}
                 cursor++;budget.left--;controller.setChanged();
             }
