@@ -16,6 +16,9 @@ public final class ArcaneRifts {
         ModCreativeTabs.CREATIVE_TABS.init();
     }
     private void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event){
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,ModBlockEntityTypes.NOETIC_FACILITY.get(),(m,side)->m.automationItems(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK,ModBlockEntityTypes.NOETIC_FACILITY.get(),(m,side)->m.automationFluids(side));
+        event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Energy.BLOCK,ModBlockEntityTypes.NOETIC_FACILITY.get(),(m,side)->m.energyInput());
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK,ModBlockEntityTypes.BASIC_MIXER.get(),(m,side)->m.automationItems(side));
         event.registerBlockEntity(net.neoforged.neoforge.capabilities.Capabilities.Fluid.BLOCK,ModBlockEntityTypes.BASIC_MIXER.get(),(m,side)->m.automationFluids(side));
     }

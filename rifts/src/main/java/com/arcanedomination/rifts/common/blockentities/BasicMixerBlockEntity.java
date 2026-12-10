@@ -113,7 +113,7 @@ public class BasicMixerBlockEntity extends BlockEntity implements ContentContain
         if(!ready||active==null)return;
         int fe=fePerWorkTick();
         var energy=mixingEnergy();
-        if(fe>0&&(energy==null||energy.getAmountAsLong()<fe))return;
+        if(fe>0&&(energy==null||energy.getAmountAsInt()<fe))return;
         if(progress+1<savedDuration){
             if(fe>0)try(var tx=net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()){
                 if(energy.extract(fe,tx)!=fe)return;tx.commit();
@@ -138,7 +138,7 @@ public class BasicMixerBlockEntity extends BlockEntity implements ContentContain
     @Override public Component getDisplayName(){return Component.translatable("block.arcane_rifts.basic_mixer");}
     @Override public PositionContent createContent(ServerPlayer player){return new PositionContent(getBlockPos());}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inv,Player player){return new BasicMixerMenu(id,inv,this);}
-    private static ResourceHandler<ItemResource> itemPort(ResourceHandler<ItemResource> h,boolean input){
+    protected static ResourceHandler<ItemResource> itemPort(ResourceHandler<ItemResource> h,boolean input){
         return new ResourceHandler<>(){
             public int size(){return h.size();}
             public ItemResource getResource(int i){return h.getResource(i);}
