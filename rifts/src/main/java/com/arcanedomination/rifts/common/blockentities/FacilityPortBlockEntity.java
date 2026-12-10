@@ -55,7 +55,7 @@ public final class FacilityPortBlockEntity extends BlockEntity {
         var c=controller();if(c==null)return null;
         return switch(role()){
             case AGRICULTURE->c.farmInput();case WOODWORKING->c.woodInput();
-            case ITEM_INPUT->c.mixerInput();case ITEM_OUTPUT->c.allItemOutputs();default->null;
+            case ALCHEMY->c.alchemyInput();case ITEM_INPUT->c.mixerInput();case ITEM_OUTPUT->c.allItemOutputs();default->null;
         };
     }
     private ResourceHandler<FluidResource> fluidTarget(){
@@ -71,7 +71,7 @@ public final class FacilityPortBlockEntity extends BlockEntity {
         public int insert(int n,TransactionContext tx){var h=energyTarget();return h==null?0:h.insert(n,tx);}
         public int extract(int n,TransactionContext tx){return 0;}
     };
-    public ResourceHandler<ItemResource> itemCapability(){return switch(role()){case AGRICULTURE,WOODWORKING,ITEM_INPUT,ITEM_OUTPUT->itemProxy;default->null;};}
+    public ResourceHandler<ItemResource> itemCapability(){return switch(role()){case AGRICULTURE,WOODWORKING,ALCHEMY,ITEM_INPUT,ITEM_OUTPUT->itemProxy;default->null;};}
     public ResourceHandler<FluidResource> fluidCapability(){return switch(role()){case FLUID_INPUT,FLUID_OUTPUT,NOETIC_INPUT->fluidProxy;default->null;};}
     public EnergyHandler energyCapability(){return role()==FacilityPortBlock.Role.ENERGY?energyProxy:null;}
     private static <R extends Resource> ResourceHandler<R> proxy(Supplier<ResourceHandler<R>> supplier,R empty){

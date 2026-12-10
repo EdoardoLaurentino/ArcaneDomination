@@ -19,5 +19,6 @@
   "block.arcane_rifts.port_item_output": "Noetic Item Output",
   "block.arcane_rifts.port_fluid_input": "Noetic Mixer Fluid Input",
   "block.arcane_rifts.port_fluid_output": "Noetic Mixer Fluid Output",
-  "block.arcane_rifts.port_noetic_input": "Noetic Noetic Fluid Input"
+  "block.arcane_rifts.port_noetic_input": "Noetic Noetic Fluid Input",
+  "block.arcane_rifts.port_alchemy": "Noetic Alchemy Input"
 }

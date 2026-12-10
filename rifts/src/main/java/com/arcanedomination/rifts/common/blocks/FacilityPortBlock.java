@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class FacilityPortBlock extends RenderingBaseEntityBlock {
-    public enum Role { ENERGY, AGRICULTURE, WOODWORKING, ITEM_INPUT, ITEM_OUTPUT, FLUID_INPUT, FLUID_OUTPUT, NOETIC_INPUT }
+    public enum Role { ENERGY, AGRICULTURE, WOODWORKING, ALCHEMY, ITEM_INPUT, ITEM_OUTPUT, FLUID_INPUT, FLUID_OUTPUT, NOETIC_INPUT }
     private final Role role;
     public FacilityPortBlock(Properties properties,Role role){super(properties);this.role=role;}
     public Role role(){return role;}

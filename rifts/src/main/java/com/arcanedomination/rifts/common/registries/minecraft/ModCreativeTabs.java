@@ -20,6 +20,7 @@ public final class ModCreativeTabs {
             output.accept(ModItems.PORT_FLUID_INPUT.get());
             output.accept(ModItems.PORT_FLUID_OUTPUT.get());
             output.accept(ModItems.PORT_NOETIC_INPUT.get());
+            output.accept(ModItems.PORT_ALCHEMY.get());
             output.accept(ModItems.BASIC_MIXER.get());
             output.accept(ModItems.NOETIC_PRESS.get());
             output.accept(ModFluids.NOETIC_BUCKET.get());

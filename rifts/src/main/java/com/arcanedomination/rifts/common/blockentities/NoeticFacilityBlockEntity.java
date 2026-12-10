@@ -29,6 +29,31 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     private final BitSet farmActive=new BitSet(LIMIT), woodActive=new BitSet(LIMIT);
     private int gridSize=RiftsConfig.SPEC.isLoaded()?RiftsConfig.initialGrid():3;
     private int cursor;
+    private static final int ALCHEMY_LANES=8;
+    private final int[] brewProgress=new int[ALCHEMY_LANES], brewHash=new int[ALCHEMY_LANES];
+    private final ItemStacksResourceHandler alchemy=new ItemStacksResourceHandler(16){
+        @Override protected void onContentsChanged(int i,ItemStack previous){brewProgress[i%ALCHEMY_LANES]=0;brewHash[i%ALCHEMY_LANES]=0;setChanged();}
+    };
+    private final ResourceHandler<ItemResource> alchemyPort=itemPort(alchemy,true);
+    private final ItemStacksResourceHandler recycleFilter=new ItemStacksResourceHandler(1){
+        @Override public long getCapacityAsLong(int i,ItemResource r){return 1;}
+        @Override protected void onContentsChanged(int i,ItemStack previous){setChanged();}
+    };
+    private boolean recycling;
+    public ItemStacksResourceHandler alchemy(){return alchemy;}
+    public ResourceHandler<ItemResource> alchemyInput(){return alchemyPort;}
+    public ItemStacksResourceHandler recycleFilter(){return recycleFilter;}
+    public boolean recycling(){return recycling;}
+    public void toggleRecycling(){recycling=!recycling;setChanged();}
+    public int brewPercent(int i){return (int)Math.min(100,100L*brewProgress[i]/RiftsConfig.ALCHEMY_TICKS.get());}
+    public int energyCapacity(){return battery.getCapacityAsInt();}
+    public int noeticCapacity(){return (int)noeticTank.getCapacityAsLong(0,noetic());}
+    public int templateProgress(boolean wood,int i){
+        var h=wood?woodworking:agriculture;
+        var item=h.getResource(i);if(item.isEmpty())return 0;
+        var recipe=NoeticRecipes.find(BuiltInRegistries.ITEM.getKey(item.toStack(1).getItem()));
+        return recipe==null?0:(int)Math.min(100,100L*(wood?woodProgress[i]:farmProgress[i])/recipe.duration());
+    }
     private String facilityId=UUID.randomUUID().toString();
     private BlockPos energyPortPosition;
     public String facilityId(){return facilityId;}
@@ -137,6 +162,10 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
             }
         }
         int slots=activeSlots(), step=RiftsConfig.PROCESS_INTERVAL.get();
+        if(level instanceof net.minecraft.server.level.ServerLevel server){
+            for(int i=0;i<ALCHEMY_LANES;i++)brew(server,i,step);
+        }
+        if(recycling&&RiftsConfig.ENERGY_ENABLED.get()&&noeticAmount()<noeticCapacity()/2)recycle();
         if(noeticAmount()>0){
             int span=slots*2;
             for(int offset=0;offset<span;offset++){
@@ -146,6 +175,56 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
                 if(noeticAmount()==0)break;
             }
             cursor=(cursor+1)%span;
+        }
+    }
+    private boolean insertProduct(ItemStack stack,TransactionContext tx){
+        if(stack.isEmpty())return true;
+        var r=ItemResource.of(stack);int n=stack.getCount();
+        for(int i=0;i<outputSlots()&&n>0;i++)n-=product.insert(i,r,n,tx);
+        return n==0;
+    }
+    private void brew(net.minecraft.server.level.ServerLevel server,int i,int step){
+        var bottle=alchemy.getResource(i);var reagent=alchemy.getResource(i+ALCHEMY_LANES);
+        if(bottle.isEmpty()||reagent.isEmpty())return;
+        int cost=RiftsConfig.ALCHEMY_FLUID.get(), duration=RiftsConfig.ALCHEMY_TICKS.get();
+        if(noeticAmount()<cost)return;
+        var input=new net.minecraft.world.item.crafting.BrewingInput(bottle.toStack(1),reagent.toStack(1));
+        var match=server.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.BREWING,input,server);
+        if(match.isEmpty()){brewProgress[i]=0;brewHash[i]=0;return;}
+        var output=match.get().value().assemble(input);
+        if(output.isEmpty())return;
+        int signature=Objects.hash(bottle,reagent,ItemStack.hashItemAndComponents(output),duration,cost);
+        if(brewHash[i]!=signature){brewHash[i]=signature;brewProgress[i]=0;}
+        int base=Math.min(step,Math.max(0,duration-brewProgress[i])),price=RiftsConfig.FE_PER_EXTRA_WORK.get();
+        int extra=RiftsConfig.ENERGY_ENABLED.get()?Math.min(Math.max(0,duration-brewProgress[i]-base),Math.min(base*(RiftsConfig.MAX_SPEED.get()-1),battery.getAmountAsInt()/price)):0;
+        int next=brewProgress[i]+base+extra;
+        try(Transaction tx=Transaction.openRoot()){
+            if(extra>0&&battery.extract(extra*price,tx)!=extra*price)return;
+            if(next>=duration){
+                if(!insertProduct(output,tx)||!insertProduct(net.neoforged.neoforge.common.CommonHooks.getCraftingRemainder(reagent.toStack(1)),tx))return;
+                if(noeticTank.extract(0,noetic(),cost,tx)!=cost)return;
+                if(alchemy.extract(i,bottle,1,tx)!=1||alchemy.extract(i+ALCHEMY_LANES,reagent,1,tx)!=1)return;
+                next=0;
+            }
+            tx.commit();brewProgress[i]=next;setChanged();
+        }
+    }
+    private void recycle(){
+        var filter=recycleFilter.getResource(0);if(filter.isEmpty())return;
+        // Only route resources with a dedicated, one-solid-input Noetic Fluid recipe.
+        var id=BuiltInRegistries.ITEM.getKey(filter.toStack(1).getItem());
+        var recipe=NoeticMixingRecipes.snapshot().values().stream().filter(r->r.itemsIn().size()==1&&r.itemsIn().getFirst().id().equals(id)&&r.fluidsIn().isEmpty()&&r.itemsOut().isEmpty()&&r.fluidsOut().size()==1&&r.fluidsOut().getFirst().id().equals(Identifier.fromNamespaceAndPath("arcane_rifts","noetic_fluid"))).findFirst().orElse(null);
+        if(recipe==null)return;
+        int need=recipe.itemsIn().getFirst().amount();
+        for(int i=0;i<inputs().size();i++)if(!inputs().getResource(i).isEmpty())return;
+        try(Transaction tx=Transaction.openRoot()){
+            int remaining=need;
+            for(int i=0;i<product.size()&&remaining>0;i++){
+                var item=product.getResource(i);if(item.equals(filter))remaining-=product.extract(i,item,remaining,tx);
+            }
+            if(remaining!=0)return;
+            for(int i=0;i<inputs().size()&&need>0;i++)need-=inputs().insert(i,filter,need,tx);
+            if(need==0)tx.commit();
         }
     }
     private void work(ItemStacksResourceHandler templates,int i,int[] progress,int[] hash,Identifier discipline,int step){
@@ -174,7 +253,7 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
         }
     }
     @Override protected void saveAdditional(ValueOutput out){
-        super.saveAdditional(out);out.putString("facility_id",facilityId);if(energyPortPosition!=null)out.store("energy_port",BlockPos.CODEC,energyPortPosition);out.putChild("agriculture",agriculture);out.putChild("woodworking",woodworking);out.putChild("products",product);out.putChild("noetic_tank",noeticTank);out.putChild("facility_energy",battery);out.putInt("grid_size",gridSize);
+        super.saveAdditional(out);out.putString("facility_id",facilityId);if(energyPortPosition!=null)out.store("energy_port",BlockPos.CODEC,energyPortPosition);out.putChild("agriculture",agriculture);out.putChild("woodworking",woodworking);out.putChild("products",product);out.putChild("noetic_tank",noeticTank);out.putChild("facility_energy",battery);out.putInt("grid_size",gridSize);out.putChild("alchemy",alchemy);out.putChild("recycle_filter",recycleFilter);out.putBoolean("recycling",recycling);out.store("brew_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(brewProgress));out.store("brew_hash",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(brewHash));
         out.store("farm_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(farmProgress));
         out.store("wood_progress",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(woodProgress));
         out.store("farm_hash",com.mojang.serialization.Codec.INT_STREAM,java.util.Arrays.stream(farmHash));
@@ -184,11 +263,12 @@ public final class NoeticFacilityBlockEntity extends BasicMixerBlockEntity {
     @Override protected void loadAdditional(ValueInput in){
         super.loadAdditional(in);facilityId=in.getStringOr("facility_id",facilityId);energyPortPosition=in.read("energy_port",BlockPos.CODEC).orElse(null);gridSize=Math.max(1,Math.min(RiftsConfig.GRID_LIMIT,in.getIntOr("grid_size",3)));
         in.readChild("agriculture",agriculture);in.readChild("woodworking",woodworking);in.readChild("products",product);in.readChild("noetic_tank",noeticTank);in.readChild("facility_energy",battery);
+        in.readChild("alchemy",alchemy);in.readChild("recycle_filter",recycleFilter);recycling=in.getBooleanOr("recycling",false);restore(in,"brew_progress",brewProgress);restore(in,"brew_hash",brewHash);
         restore(in,"farm_progress",farmProgress);restore(in,"wood_progress",woodProgress);restore(in,"farm_hash",farmHash);restore(in,"wood_hash",woodHash);
         farmActive.clear();woodActive.clear();for(int i=0;i<LIMIT;i++){farmActive.set(i,!agriculture.getResource(i).isEmpty());woodActive.set(i,!woodworking.getResource(i).isEmpty());}
     }
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state){
-        super.preRemoveSideEffects(pos,state);if(level!=null&&!level.isClientSide()){Containers.dropContents(level,pos,agriculture.copyToList());Containers.dropContents(level,pos,woodworking.copyToList());Containers.dropContents(level,pos,product.copyToList());}
+        super.preRemoveSideEffects(pos,state);if(level!=null&&!level.isClientSide()){Containers.dropContents(level,pos,agriculture.copyToList());Containers.dropContents(level,pos,woodworking.copyToList());Containers.dropContents(level,pos,product.copyToList());Containers.dropContents(level,pos,alchemy.copyToList());Containers.dropContents(level,pos,recycleFilter.copyToList());}
     }
     @Override public Component getDisplayName(){return Component.translatable("block.arcane_rifts.noetic_crafter");}
 }

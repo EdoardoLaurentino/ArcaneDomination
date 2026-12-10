@@ -11,6 +11,7 @@ public final class RiftsConfig {
     public static final ModConfigSpec.IntValue ENERGY_CAPACITY, MAX_RECEIVE, FE_PER_EXTRA_WORK, MAX_SPEED;
     public static final ModConfigSpec.IntValue PRESS_TICKS, FLUID_PER_FRUIT;
     public static final ModConfigSpec.IntValue BASIC_MIXER_TIME_MULTIPLIER, FACILITY_MIXER_FE_PER_TICK;
+    public static final ModConfigSpec.IntValue ALCHEMY_TICKS, ALCHEMY_FLUID;
     public static final ModConfigSpec SPEC;
     static {
         B.push("noetic_crafter");
@@ -35,6 +36,10 @@ public final class RiftsConfig {
         B.push("mixing");
         BASIC_MIXER_TIME_MULTIPLIER=B.defineInRange("basicTimeMultiplier",8,1,100);
         FACILITY_MIXER_FE_PER_TICK=B.defineInRange("facilityFePerWorkTick",40,1,1000000);
+        B.pop();
+        B.push("alchemy");
+        ALCHEMY_TICKS=B.defineInRange("brewTicks",400,1,72000);
+        ALCHEMY_FLUID=B.defineInRange("noeticPerPotion",100,1,100000000);
         B.pop();
         SPEC=B.build();
     }

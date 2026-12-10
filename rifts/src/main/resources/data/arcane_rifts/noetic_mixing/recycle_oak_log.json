@@ -1,0 +1,15 @@
+{
+  "items_in": [
+    {
+      "id": "minecraft:oak_log",
+      "amount": 4
+    }
+  ],
+  "fluids_out": [
+    {
+      "id": "arcane_rifts:noetic_fluid",
+      "amount": 125
+    }
+  ],
+  "duration": 200
+}
