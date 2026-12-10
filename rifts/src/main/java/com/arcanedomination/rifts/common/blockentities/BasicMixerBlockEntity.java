@@ -31,11 +31,11 @@ import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import java.util.*;
 
-public final class BasicMixerBlockEntity extends BlockEntity implements ContentContainerBlock<PositionContent> {
+public class BasicMixerBlockEntity extends BlockEntity implements ContentContainerBlock<PositionContent> {
     public static final int SLOTS=16, TANKS=6, TANK_CAPACITY=8000;
     private boolean dirty=true;
     private final ItemStacksResourceHandler inputs=items(), outputs=items();
-    private final FluidStacksResourceHandler fluidInputs=fluids(), fluidOutputs=fluids();
+    protected final FluidStacksResourceHandler fluidInputs=fluids(), fluidOutputs=fluids();
     private final ResourceHandler<ItemResource> itemInPort=itemPort(inputs,true), itemOutPort=itemPort(outputs,false);
     private final ResourceHandler<FluidResource> fluidInPort=fluidPort(fluidInputs,true), fluidOutPort=fluidPort(fluidOutputs,false);
     private Map<Identifier,NoeticMixingRecipe> cachedIndex;
@@ -43,7 +43,8 @@ public final class BasicMixerBlockEntity extends BlockEntity implements ContentC
     private NoeticMixingRecipe active;
     private int progress, savedRecipeHash, savedDuration;
     private boolean ready;
-    public BasicMixerBlockEntity(BlockPos pos,BlockState state){super(ModBlockEntityTypes.BASIC_MIXER.get(),pos,state);}
+    public BasicMixerBlockEntity(BlockPos pos,BlockState state){this(ModBlockEntityTypes.BASIC_MIXER.get(),pos,state);}
+    protected BasicMixerBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,BlockPos pos,BlockState state){super(type,pos,state);}
     private ItemStacksResourceHandler items(){
         return new ItemStacksResourceHandler(SLOTS){
             @Override protected void onContentsChanged(int index,ItemStack previous){dirty=true;setChanged();}
@@ -62,7 +63,33 @@ public final class BasicMixerBlockEntity extends BlockEntity implements ContentC
     public int inputFluid(){return amount(fluidInputs);}
     public int outputFluid(){return amount(fluidOutputs);}
     private int amount(FluidStacksResourceHandler h){int n=0;for(int i=0;i<h.size();i++)n+=h.getAmountAsInt(i);return n;}
-    private int duration(NoeticMixingRecipe recipe){return recipe.duration()*RiftsConfig.BASIC_MIXER_TIME_MULTIPLIER.get();}
+    protected int duration(NoeticMixingRecipe recipe){return recipe.duration()*RiftsConfig.BASIC_MIXER_TIME_MULTIPLIER.get();}
+    protected net.neoforged.neoforge.transfer.energy.EnergyHandler mixingEnergy(){return null;}
+    protected int fePerWorkTick(){return 0;}
+    public ItemStack exchangeBucket(ItemStack held){
+        if(held.is(net.minecraft.world.item.Items.BUCKET)){
+            for(int i=0;i<fluidOutputs.size();i++){
+                var r=fluidOutputs.getResource(i);
+                if(r.isEmpty()||fluidOutputs.getAmountAsInt(i)<1000)continue;
+                var bucket=r.toStack(1).getFluid().getBucket();
+                if(bucket==net.minecraft.world.item.Items.AIR)continue;
+                try(var tx=net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()){
+                    if(fluidOutputs.extract(i,r,1000,tx)!=1000)continue;
+                    tx.commit();return new ItemStack(bucket);
+                }
+            }
+        }else if(held.getItem() instanceof net.minecraft.world.item.BucketItem b && !(held.getItem() instanceof net.minecraft.world.item.MobBucketItem)){
+            var fluid=b.getContent();
+            if(fluid==net.minecraft.world.level.material.Fluids.EMPTY)return ItemStack.EMPTY;
+            var r=FluidResource.of(new FluidStack(fluid,1000));
+            try(var tx=net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()){
+                int remaining=1000;
+                for(int i=0;i<fluidInputs.size()&&remaining>0;i++)remaining-=fluidInputs.insert(i,r,remaining,tx);
+                if(remaining==0){tx.commit();return new ItemStack(net.minecraft.world.item.Items.BUCKET);}
+            }
+        }
+        return ItemStack.EMPTY;
+    }
     private boolean fits(NoeticMixingRecipe r){return MixingEngine.canProcess(r,inputs,fluidInputs,outputs,fluidOutputs);}
     public void tick(){
         if(level==null||level.isClientSide()||!RiftsConfig.ENABLED.get())return;
@@ -84,8 +111,16 @@ public final class BasicMixerBlockEntity extends BlockEntity implements ContentC
             }
         }
         if(!ready||active==null)return;
-        if(progress+1<savedDuration){progress++;setChanged();return;}
-        if(MixingEngine.finish(active,inputs,fluidInputs,outputs,fluidOutputs,null,0)){progress=0;dirty=true;setChanged();}
+        int fe=fePerWorkTick();
+        var energy=mixingEnergy();
+        if(fe>0&&(energy==null||energy.getAmountAsLong()<fe))return;
+        if(progress+1<savedDuration){
+            if(fe>0)try(var tx=net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()){
+                if(energy.extract(fe,tx)!=fe)return;tx.commit();
+            }
+            progress++;setChanged();return;
+        }
+        if(MixingEngine.finish(active,inputs,fluidInputs,outputs,fluidOutputs,energy,fe)){progress=0;dirty=true;setChanged();}
         else {dirty=true;ready=false;}
     }
     @Override protected void saveAdditional(ValueOutput out){
