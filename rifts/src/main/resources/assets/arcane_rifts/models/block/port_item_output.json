@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "minecraft:block/amethyst_block"
+    "side": "arcane_rifts:block/port_item_output",
+    "top": "arcane_rifts:block/port_top",
+    "bottom": "arcane_rifts:block/machine_base"
   }
 }
