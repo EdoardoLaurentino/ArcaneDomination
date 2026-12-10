@@ -18,9 +18,9 @@ public final class RiftsClient {
     }
     @SubscribeEvent public static void registerFluidModels(RegisterFluidModelsEvent event){
         event.register(new FluidModel.Unbaked(
-            new Material(Identifier.withDefaultNamespace("block/water_still"),true),
-            new Material(Identifier.withDefaultNamespace("block/water_flow"),true),
-            null,FluidTintSources.constant(0xff267d88,0xff267d88)),
+            new Material(Identifier.fromNamespaceAndPath("arcane_rifts","block/noetic_still"),true),
+            new Material(Identifier.fromNamespaceAndPath("arcane_rifts","block/noetic_flow"),true),
+            null,FluidTintSources.constant(0xffffffff,0xffffffff)),
             ModFluids.NOETIC_FLUID,ModFluids.FLOWING_NOETIC_FLUID);
     }
 }
